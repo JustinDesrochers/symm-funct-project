@@ -1,0 +1,261 @@
+
+
+\RequirePackage{amssymb, amstext, amsthm, amscd, amsmath,color}
+\RequirePackage{mathtools}
+\RequirePackage{hyperref}
+\RequirePackage{xcolor}
+\definecolor{darkgreen}{rgb}{0,0.45,0}
+\hypersetup{colorlinks,urlcolor=blue,citecolor=darkgreen,linkcolor=darkgreen,linktocpage}
+
+\RequirePackage{mathbbol}
+\RequirePackage{float}
+
+
+% images
+\usepackage{graphicx}
+
+% for tikz.cd
+\RequirePackage{mathrsfs}
+\RequirePackage{tikz-cd}
+
+%for including pdfs
+%\includepdf[pages=-]{myfile.pdf} %to include all pages
+%\includepdf[pages={1}]{myfile.pdf} %to include page 1
+\RequirePackage{pdfpages}
+
+%mapsfrom
+\RequirePackage{ stmaryrd }
+
+
+%for fancy enums
+\RequirePackage[shortlabels]{enumitem}
+
+
+\newcommand{\comment}[1]{}
+
+% not very clever ref
+\newcommand{\prpref}[1]{Proposition~\ref{#1}}
+\newcommand{\corref}[1]{Corollary~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\defref}[1]{Definition~\ref{#1}}
+\newcommand{\remref}[1]{Remark~\ref{#1}}
+\newcommand{\exref}[1]{Example~\ref{#1}}
+\newcommand{\figureref}[1]{Figure~\ref{#1}}
+\newcommand{\constrref}[1]{Construction~\ref{#1}}
+\newcommand{\asnref}[1]{Assumptions~\ref{#1}}
+\newcommand{\conjref}[1]{Conjecture~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+
+
+
+
+
+
+\newcommand{\id}{\mathrm{id}}
+
+%arrow laziness
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+
+
+
+% caligraphic laziness
+\newcommand{\ca}{\mathcal{A}}
+\newcommand{\cb}{\mathcal{B}}
+\newcommand{\cc}{\mathcal{C}}
+\newcommand{\cd}{\mathcal{D}}
+\newcommand{\ce}{\mathcal{E}}
+\newcommand{\cf}{\mathcal{F}}
+\newcommand{\cg}{\mathcal{G}}
+\newcommand{\cl}{\mathcal{L}}
+\newcommand{\ct}{\mathcal{T}}
+\newcommand{\cu}{\mathcal{U}}
+\newcommand{\cs}{\mathcal{S}}
+\newcommand{\cp}{\mathcal{P}}
+\newcommand{\cq}{\mathcal{Q}}
+\newcommand{\calr}{\mathcal{R}}
+\newcommand{\cw}{\mathcal{W}}
+\newcommand{\cx}{\mathcal{X}}
+\newcommand{\cy}{\mathcal{Y}}
+\newcommand{\cz}{\mathcal{Z}}
+
+
+
+% greek laziness
+\newcommand{\al}{\alpha}
+\newcommand{\bgam}{\Gamma}
+\newcommand{\gam}{\gamma}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sig}{\sigma}
+\newcommand{\vph}{\varphi}
+\newcommand{\blam}{\Lambda}
+\newcommand{\om}{\omega}
+
+
+% *Justin* some basic laziness i tend to use
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\F}{\mathbb{F}_p}
+\newcommand{\K}{\mathbb{k}}
+
+
+
+
+% *Justin* some linear algebra laziness
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\im}{\mathrm{im }}
+\DeclareMathOperator*{\coker}{coker}
+\DeclareMathOperator*{\trace}{Tr}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\newcommand{\ext}{\mathrm{Ext}}
+
+\newcommand{\modcat}[1]{{#1\mathrm{-mod}}}
+\DeclareMathOperator{\fmod}{mod}
+\newcommand{\kvec}{{\mathrm{vec}_\K}}
+\newcommand{\kVec}{{\mathrm{Vec}_\K}}
+\newcommand{\algcat}[1]{{#1\mathrm{-alg}}}
+\newcommand{\cat}{{\mathrm{cat}}}
+\newcommand{\Ab}{\mathrm{Ab}}
+
+\DeclareMathOperator{\cring}{CRing}
+\newcommand{\grcring}{{\cring^\gr}}
+\newcommand{\grmod}[1]{{#1\mathrm{-mod}^\gr}}
+
+\DeclareMathOperator{\rep}{rep}
+\newcommand{\repp}{{\rep \cp}}
+\newcommand{\repq}{{\rep \cq}}
+\newcommand{\Rep}[1]{{\mathrm{Rep}#1}}
+\newcommand{\reppq}[1]{{\mathrm{rep}_{fp}(\mathcal{\cp};#1)}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\ev}{{\mathrm{ev}_x}}
+
+\newcommand{\proj}[1]{{\mathrm{proj} (#1)}}
+\newcommand{\inj}[1]{{\mathrm{inj} (#1)}}
+\newcommand{\add}[1]{{\mathrm{add} (#1)}}
+\DeclareMathOperator{\spread}{sprd}
+\newcommand{\addspread}[1]{\add{\spread #1}}
+\newcommand{\fpspread}[1]{{\mathrm{spread}_{fp} (#1)}}
+
+\newcommand{\acx}{{\mathrm{add}(\mathcal{X})}}
+\newcommand{\acy}{{\mathrm{add}(\mathcal{Y})}}
+
+\newcommand{\irr}{\mathrm{Irr}}
+\newcommand{\Top}{\mathrm{top}\,}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\width}{width}
+
+\newcommand{\gldim}[2]{\mathrm{gl.dim}_{#1}\!\left(#2\right)}
+\newcommand{\pdim}[2]{\mathrm{p.dim}_{#1}\!\left(#2\right)}
+
+%%%% [Luis] custom symbol definitions
+\newcommand{\radapp}{\mathrm{rad.app}}
+\newcommand{\Csf}{\mathrm{C}}
+\newcommand{\sfmod}{\mathrm{mod}}
+\newcommand{\floor}[1]{{\lfloor #1 \rfloor}}
+%%%%
+%induction with respect to iota
+\newcommand{\indi}[1]{{\iota_!\, #1}}
+\newcommand{\indis}[2]{{\iota_{{#1}!}\, #2}}
+\newcommand{\lanfl}[1]{{\iota^!\,#1}}
+\newcommand{\iotas}{{\iota^*}}
+\newcommand{\stretchf}{\mathsf{stch}_\iota}
+\newcommand{\contractf}{\mathsf{ctrt}_\iota}
+\newcommand{\contract}{\mathsf{ctrt}}
+\newcommand{\Ran}{\mathsf{Ran}}
+\newcommand{\Lan}{\mathsf{Lan}}
+\newcommand{\coind}{\mathsf{Coind}}
+\newcommand{\ind}{\mathsf{Ind}}
+\newcommand{\res}{\mathsf{Res}}
+\DeclareMathOperator{\pad}{pad}
+
+\newcommand{\lan}[2]{\mathrm{Lan}_{#1} #2}
+\newcommand{\ran}[2]{\mathrm{Ran}_{#1} #2}
+\DeclareMathOperator*{\colim}{colim}
+
+\newcommand{\onemorphism}{\mathbb{1}}
+
+%%%%
+
+%Poset lazinesss
+\DeclareMathOperator{\cover}{cov}
+\DeclareMathOperator{\cocover}{cocov}
+\DeclareMathOperator{\incomp}{incomp}
+\DeclareMathOperator{\minimal}{min}
+\DeclareMathOperator{\maximal}{max}
+
+\newcommand{\ds}[1]{{{\downarrow}#1}}
+\newcommand{\us}[1]{{{\uparrow}#1}}
+\newcommand{\iprod}[2]{{\langle #1, #2 \rangle}}
+\newcommand{\dsminus}[2]{{{\downarrow}#1 \setminus {\downarrow}#2}}% > D, x>
+\newcommand{\usminus}[2]{{{\uparrow}#1 \setminus {\uparrow}#2}}
+
+\newcommand{\usiq}{{\us{\iota\cq}}}
+
+%%%%
+
+%Pretty letters
+\renewcommand{\phi}{\varphi}
+\renewcommand{\epsilon}{\varepsilon}
+
+%
+% %%%%%%%%%%%%%%   begin macros   %%%%%%%%%%%%%%
+
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{letterthm}{Theorem}
+\renewcommand*{\theletterthm}{\Alph{letterthm}}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem*{lem*}{Lemma}
+\newtheorem{prp}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lettercor}[letterthm]{Corollary}
+\renewcommand*{\thelettercor}{\Alph{lettercor}}
+\newtheorem{clm}{Claim}
+\newtheorem{conj}{Conjecture}
+\renewcommand*{\theclm}{\Alph{clm}}
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{asn}[thm]{Assumption}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{hyp}[thm]{Hypothesis}
+
+\newtheorem{lettercon}[letterthm]{Construction}
+\renewcommand*{\thelettercon}{\Alph{lettercon}}
+
+
+\newtheorem{letterprp}[letterthm]{Proposition}
+\renewcommand*{\theletterprp}{\Alph{letterprp}}
+
+
+% numbering is section> thm> equation
+%\numberwithin{equation}{thm}
+
+%\numberwithin{equation}{section}
+% \numberwithin{equation}{subsection}
+
+%%%% notes for drafts
+\def\noteson{%
+\gdef\luis##1{\noindent{\color{blue}[Luis: ##1]}}%
+\gdef\justin##1{\noindent{\color{red}[Justin: ##1]}}%
+\gdef\ben##1{\noindent{\color{darkgreen}[Ben: ##1]}}%
+\gdef\eric##1{\noindent{\color{orange}[Eric: ##1]}}%
+\gdef\todo##1{\noindent{\color{violet}[to do: ##1]}}}
+\def\notesoff{%
+\gdef\luis##1{}%
+\gdef\justin##1{}%
+\gdef\ben##1{}%
+\gdef\eric##1{}}
+\noteson
+
+%%%% end notes for drafts
