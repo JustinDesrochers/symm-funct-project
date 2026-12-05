@@ -41,9 +41,9 @@ However, if the reader prefers, everything we say is true is one instead conside
 
 \subsection{Flags}
 %%%%%%%%
-A complete flag $F_\bullet$ on $\C^m$ is an increasing sequence of vector spaces
+A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
 \begin{equation}
-    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{m-1} \subset F_m = \C^m
+    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{m-1} \subset F_m =
     \label{eq:complete-flag}
 \end{equation}
 such that $i=\dim F_i$.
@@ -51,25 +51,96 @@ such that $i=\dim F_i$.
 \subsection{Grassmanians}
 %%%%%%%%
 
-The \emph{Grassmannian} $\gr k \C^m = \cogr{m-k}\C^m$ is the parameter space of $k$-dimensional subspaces of $\C^m$.
-Such a subspace $V\subseteq \C^m$ corresponds to choosing an $m\times k$-matrix whose columns are a basis for $V$.
+The \emph{Grassmannian} 
+$\gr k = \cogr{m-k}E$
+is the parameter space of $k$-dimensional subspaces of $E\cong \C^m$.
+Such a subspace $V\subseteq$ corresponds to choosing an $m\times k$-matrix whose columns are a basis for $V$.
 The choice of matrix is unique of to columns operations.
 We may therefore identify the Grassmanian with the set of orbits 
 %(i.e. \emph{moduli space})
+\justin{should eventually just write $\C^n$ instead of $E$}
 \begin{equation}
-    \gr k \C^m = \{ M\cdot \gl \C^k ~:~ M\in \mat_{m\times k} \text{of rank } k \}.
+    \gr k \cong \{ M\cdot \gl \C^k ~:~ M\in \mat_{m\times k} ~\text{of rank } k \}.
 \end{equation}
 
-We want to endow $\gr k \C^m$ with the topology of a $k(m-k)$-dimensional \emph{smooth complex manifold}.
+We want to endow $\gr k$ with the topology of a $k(m-k)$-dimensional \emph{smooth complex manifold}.
+\justin{sheaf might be easier than manifold}
 That is, we want \emph{charts} $U_I$, each homeomorphic to the Euclidean space $\C^{k(m-k)}$,
-which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr k \C^m$.
+which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr k$.
 
-Write $\binom{[m]}{k}$ for the set of $k$-element subsets of $[n]:=\{1,\dots,n\}$.
+Let $v_1,\dots,v_k \in E$ be a basis for $V\in \gr k$.
+Then corresponds to the orbit
+\begin{align}
+    \begin{bmatrix}
+        v_1 & \cdots & v_k
+    \end{bmatrix}_{m\times k} 
+    \,\cdot \gl\C^k
+    = P_{m\times m}\,
+    \begin{bmatrix}
+        \id_{k\times k} \\ \tilde M_V
+    \end{bmatrix}_{m\times k} 
+    \,\cdot \gl\C^k
+\end{align}
+where $P_{m\times m}$ is a permutation of the rows.
+
+
+
 Following \cite[Section~2]{WY23}, 
+every matrix $M\in \mat_{m\times k}$ of rank $k$ has a unique \emph{(column) echelon form}, of the form 
+\comment{
+$\left[\begin{smallmatrix}
+    \id_{k\times k} \\ \tilde M_{(m-k)\times k}
+\end{smallmatrix}\right],$ 
+up to a unique permutation of the rows, 
+}
+\begin{equation}
+    \begin{bmatrix}
+        %*   &*  &\cdots &*\\
+        \vdots&\ddots   &\vdots\\
+        *&*&\cdots &*\\
+        1   &0  &\cdots &0\\
+        *   &*  &\cdots &*\\
+        \vdots&\ddots   &\vdots\\
+        *&*&\cdots &*\\
+        0&1&\cdots &0\\
+        0&*&\cdots &*\\
+        \vdots&\ddots&\vdots\\
+    \end{bmatrix}
+\end{equation}
+The following shows that each choice of pivot rows determines a chart of $\gr k$.
+Write $\binom{[m]}{k}$ for the set of $k$-element subsets of $[m]:=\{1,\dots,m\}$.
+\begin{prp}\label{prp:pivot-atlas-gr}
+    For each $I\in \binom{[m]}{k}$, let $U_I \subset \gr k$ of orbits with pivot rows $I$.
+    Then, $U_I \cong \C^{(m-k)k}$ and $\{U_I ~:~ I\in \binom{[m]}{k}\}$ is an atlas for $\gr k$.
+\end{prp}
+\begin{proof}
+Selecting and orbit $M\cdot \gl\C^k$ in $\gr k$ is equivalent to selecting a subset $I\in \binom{[m]}{k}$ of indices for the pivot rows and selecting an $(m-k)\times k$ matrix for the remaining entries in the echelon form.
+
+Now $U_I \cap U_J\neq \emptyset$ if and only if $I \cap J\neq \emptyset$.
+In this case, the transition maps are the bijections $U_I\to U_J$ given by permuting the pivot rows of each orbit.
+\end{proof}
+
+Another useful atlas is given in \cite[Section~2.2.2]{3264EH}.
+
+\comment{
+Following \cite[Section~2.2.2]{3264EH}, these charts are indexed by the $(n-k)$-dimensional subspaces $\bgam$ of $E$.
+Consider the set of $k$-dimensional subspaces complement to $\bgam$:
+\begin{equation}
+    U_\bgam := \{\blam \in \gr k ~:~ \bom \cap \bgam = 0\} .
+    %= \grof{k}{(\bgam^\bot)} ?????
+    \label{eq:chart-gr}
+\end{equation}
+Let $v_{k+1},\dots,v_n\in V$ be a basis for $\bgam$.
+Then a subspace $\blam\in U_\bgam$ is determined by a choice of vectors $v_1,\dots,v_k\in V$ which 
+and a basis $v_{k+1},\dots,v_n\in V$ for $\bgam$.
+}
+
+
 \justin{use the interpretation in \cite[section 2.2]{3264EH}. 
 save plucker coordinates for a differrent section, if we include them at all}
 \begin{rmk}\label{rmk:grass-zariski}
-    
+    The isomorphism $U_I \cong \C^{(m-k)k}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
+    \justin{todo}
 \end{rmk}
 
 \subsection{Bundles}
@@ -83,7 +154,7 @@ Fix a complete flag $F_\bullet$ on $E:=\C^m$.
     For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert variety} is the variety 
     \begin{equation}
         \svar\lam F_\bullet = 
-    \{V\in \cogr n E~:~ i\leq \dim(V \cap F_{n+i - \lam_j}),~ 1\leq i\leq r\}.
+    \{V\in \cogr n~:~ i\leq \dim(V \cap F_{n+i - \lam_j}),~ 1\leq i\leq r\}.
     \label{eq:schu-var}
     \end{equation}
 \end{dfn}
@@ -98,7 +169,7 @@ they also give several examples}
     For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert cell} is the locus 
     \begin{align}
         \scell\lam F_\bullet & = 
-    \{V\in \cogr n E~:~ i\leq \dim(V \cap F_{k}) \text{ for } n+i - \lam_i\leq k \leq n+i - \lam_{i+1},~ 1\leq i\leq r\}.
+    \{V\in \cogr n~:~ i\leq \dim(V \cap F_{k}) \text{ for } n+i - \lam_i\leq k \leq n+i - \lam_{i+1},~ 1\leq i\leq r\}.
     \label{eq:schu-cell}
     \end{align}
 \end{dfn}
@@ -112,12 +183,12 @@ they also give several examples}
 \end{lem}
 
 
-Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr n E$ depends only on $\lambda$.
-\justin{since $\gl E$ acts transitively on the set of flags.}
+Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr n$ depends only on $\lambda$.
+\justin{since $\gl$ acts transitively on the set of flags.}
 We write $\svar\lam$ instead of $\svar\lam F_\bullet$ when the choice of flag does not matter.
 
 \begin{lem}\cite[Section~9.4]{fulton-young}
-    $\svar \lam F_\bullet$ is an irreducible closed subvariety of $\cogr n E$ with codimension $|\lam|$.
+    $\svar \lam F_\bullet$ is an irreducible closed subvariety of $\cogr n$ with codimension $|\lam|$.
 \end{lem}
 
 \justin{
