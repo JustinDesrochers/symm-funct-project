@@ -91,6 +91,7 @@
 \newcommand{\vph}{\varphi}
 \newcommand{\blam}{\Lambda}
 \newcommand{\om}{\omega}
+\newcommand{\lam}{\lambda}
 
 
 % *Justin* some basic laziness i tend to use
@@ -113,6 +114,9 @@
 \DeclareMathOperator*{\coker}{coker}
 \DeclareMathOperator*{\trace}{Tr}
 
+
+\DeclareMathOperator{\gl}{GL}
+\DeclareMathOperator{\mat}{Mat}
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\End}{End}
 \newcommand{\ext}{\mathrm{Ext}}
@@ -126,8 +130,17 @@
 \newcommand{\Ab}{\mathrm{Ab}}
 
 \DeclareMathOperator{\cring}{CRing}
-\newcommand{\grcring}{{\cring^\gr}}
-\newcommand{\grmod}[1]{{#1\mathrm{-mod}^\gr}}
+\newcommand{\grcring}{{\cring^\mathrm{gr}}}
+\newcommand{\grmod}[1]{{#1\mathrm{-mod}^\mathrm{\gr}}}
+
+% grassmanians
+\newcommand{\gr}[1]{\mathrm{Gr}_{#1}}
+\newcommand{\cogr}[1]{\mathrm{Gr}^{#1}}
+
+% schubert stuff
+\newcommand{\svar}[1]{\mathrm{Sch}_\lambda}
+\newcommand{\scell}[1]{\mathrm{Sch}_\lambda^\circ}
+\newcommand{\young}[2]{{\mathrm{Young}_{#1\times#2}}}
 
 \DeclareMathOperator{\rep}{rep}
 \newcommand{\repp}{{\rep \cp}}
@@ -136,7 +149,6 @@
 \newcommand{\reppq}[1]{{\mathrm{rep}_{fp}(\mathcal{\cp};#1)}}
 \newcommand{\fp}{\mathrm{fp}}
 \newcommand{\op}{\mathrm{op}}
-\newcommand{\gr}{\mathrm{gr}}
 \newcommand{\ev}{{\mathrm{ev}_x}}
 
 \newcommand{\proj}[1]{{\mathrm{proj} (#1)}}
