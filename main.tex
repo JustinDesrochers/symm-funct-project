@@ -32,41 +32,41 @@ All vector spaces are over $\C$.
 We will provide citations for relevant background throughout. 
 We will assume basic familiarity with symmetric functions \cite{macdonald}.
 
-\section{Flags and Grassmanians}
+\section{Flags and Grassmannians}
 %%%%%%%%%%%%%%%%
 
 \begin{ex}
-Let $e_1,\dots, e_m$ be the standard basis for $E=\C^m$. The \emph{standard flag} $E_\bullet$ is given by $E_i = \spn\{e_1,\dots,e_i\}$ for all $1\leq i\leq m$.
+Let $e_1,\dots, e_n$ be the standard basis for $E=\C^n$. The \emph{standard flag} $E_\bullet$ is given by $E_i = \spn\{e_1,\dots,e_i\}$ for all $1\leq i\leq n$.
 \end{ex}
 \subsection{Grassmanians}
 %%%%%%%%
 
 The \emph{Grassmannian} 
-$\gr k = \cogr{m-k}E$
-is the parameter space of $k$-dimensional subspaces of $E\cong \C^m$.
-Such a subspace $V\subseteq$ corresponds to choosing an $m\times k$-matrix whose columns are a basis for $V$.
-The choice of matrix is unique of to columns operations.
+$\gr r = \cogr{n-r}$
+is the parameter space of $r$-dimensional subspaces of $E\cong \C^n$.
+Such a subspace $V\subseteq$ corresponds to choosing an $r\times n$-matrix whose rows are a basis for $V$.
+The choice of matrix is unique up to rows operations.
 We may therefore identify the Grassmanian with the set of orbits 
 %(i.e. \emph{moduli space})
 \justin{should eventually just write $\C^n$ instead of $E$}
 \begin{equation}
-    \gr k \cong \{ M\cdot \gl \C^k ~:~ M\in \mat_{m\times k} ~\text{of rank } k \}.
+    \gr r \cong \{ \gl \C^r \cdot M ~:~ M\in \mat_{r\times n} ~\text{of rank } r \}.
 \end{equation}
 
-We want to endow $\gr k$ with the topology of a $k(m-k)$-dimensional \emph{smooth complex manifold}.
+We want to endow $\gr r$ with the topology of a $r(n-r)$-dimensional \emph{smooth complex manifold}.
 \justin{sheaf might be easier than manifold}
-That is, we want \emph{charts} $U_I$, each homeomorphic to the Euclidean space $\C^{k(m-k)}$,
-which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr k$.
+That is, we want \emph{charts} $U_I$, each homeomorphic to the Euclidean space $\C^{n(n- r)}$,
+which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr r$.
 
 
 Following \cite[Section~2]{WY23}, 
-every matrix $M\in \mat_{m\times k}$ of rank $k$ has a unique \emph{(column) echelon form}, of the form 
+every matrix $M\in \mat_{r\times n}$ of rank $r$ has a unique \emph{reduced row echelon form}, of the form 
 \comment{
 $\left[\begin{smallmatrix}
-    \id_{k\times k} \\ \tilde M_{(m-k)\times k}
+    \id_{r\times r} \\ \tilde M_{r \times (n-r)}
 \end{smallmatrix}\right],$ 
 up to a unique permutation of the rows, 
-}
+
 \begin{equation}
     \begin{bmatrix}
         %*   &*  &\cdots &*\\
@@ -81,19 +81,20 @@ up to a unique permutation of the rows,
         \vdots&\ddots&\vdots\\
     \end{bmatrix}
 \end{equation}
-The following shows that each choice of pivot rows determines a chart of $\gr k$.
-Write $\binom{[m]}{k}$ for the set of $k$-element subsets of $[m]:=\{1,\dots,m\}$.
+}
+The following shows that each choice of pivot rows determines a chart of $\gr r$.
+Write $\binom{[n]}{r}$ for the set of $r$-element subsets of $[n]:=\{1,\dots,n\}$.
 \begin{prp}\label{prp:pivot-atlas-gr}
-    For each $I\in \binom{[m]}{k}$, let $U_I \subset \gr k$ of orbits with pivot rows $I$.
-    Then, $U_I \cong \C^{(m-k)k}$ and $\{U_I ~:~ I\in \binom{[m]}{k}\}$ is an atlas for $\gr k$.
+    For each $I\in \binom{[n]}{r}$, let $U_I \subset \gr r$ of orbits with pivot rows $I$.
+    Then, $U_I \cong \C^{(n-r)r}$ and $\{U_I ~:~ I\in \binom{[n]}{r}\}$ is an atlas for $\gr r$.
 \end{prp}
 \begin{rmk}\label{rmk:grass-zariski}
-    The isomorphism $U_I \cong \C^{(m-k)k}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
-    Throughout, we choose to view it as a homeomorphism onto the Euclidean topology of $\C^{(m-k)k}$, e.g., with the $2$-norm.
+    The isomorphism $U_I \cong \C^{(n-r)r}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
+    Throughout, we choose to view it as a homeomorphism onto the Euclidean topology of $\C^{(n-r)r}$, e.g., with the $2$-norm.
     The Grassmanian therefore becomes a smooth complex manifold.
     \justin{todo}
 
-    However, if the reader prefers, $U_I \cong \C^{(m-k)k}$ is also a homeomorphism onto the Zariski topology for the affine variety $\C^{(m-k)k}$.
+    However, if the reader prefers, $U_I \cong \C^{(n-r)r}$ is also a homeomorphism onto the Zariski topology for the affine variety $\C^{(n-r)r}$.
     This is the approach taken in \cite[Section~2.2.2]{3264EH} and \cite[Chapter 9]{fulton-young}.
 
     Everything we say in this text, will be true regardless of the chosen topology for the Grassmanian.
@@ -101,7 +102,7 @@ Write $\binom{[m]}{k}$ for the set of $k$-element subsets of $[m]:=\{1,\dots,m\}
 \end{rmk}
 \begin{proof}[{\textit{Proof. \prpref{prp:pivot-atlas-gr}.}}]
 
-Selecting and orbit $M\cdot \gl\C^k$ in $\gr k$ is equivalent to selecting a subset $I\in \binom{[m]}{k}$ of indices for the pivot rows and selecting an $(m-k)\times k$ matrix for the remaining entries in the echelon form.
+Selecting and orbit $\gl \C^r \cdot M$ in $\gr r$ is equivalent to selecting a subset $I\in \binom{[n]}{r}$ of indices for the pivot rows and selecting an $(n-r)\times r$ matrix for the remaining entries in the echelon form.
 
 Now $U_I \cap U_J\neq \emptyset$ if and only if $I \cap J\neq \emptyset$.
 In this case, the transition maps are the bijections $U_I\to U_J$ given by permuting the pivot rows of each orbit.
@@ -109,61 +110,71 @@ These bijections are clearly rational functions, and are therefore smooth.
 \end{proof}
 
 \comment{
-Let $v_1,\dots,v_k \in E$ be a basis for $V\in \gr k$.
+Let $v_1,\dots,v_r \in E$ be a basis for $V\in \gr r$.
 Then corresponds to the orbit
 \begin{align}
     \begin{bmatrix}
-        v_1 & \cdots & v_k
-    \end{bmatrix}_{m\times k} 
-    \,\cdot \gl\C^k
-    = P_{m\times m}\,
+        v_1 & \cdots & v_r
+    \end{bmatrix}_{r\times n} 
+    \,\cdot \gl\C^r
+    = P_{n\times n}\,
     \begin{bmatrix}
-        \id_{k\times k} \\ \tilde M_V
-    \end{bmatrix}_{m\times k} 
-    \,\cdot \gl\C^k
+        \id_{r\times r} \\ \tilde M_V
+    \end{bmatrix}_{r\times n} 
+    \,\cdot \gl\C^r
 \end{align}
-where $P_{m\times m}$ is a permutation of the rows.
+\justin{change sides}
+where $P_{n\times n}$ is a permutation of the rows.
 
 !!!!!!!!!
 
-Following \cite[Section~2.2.2]{3264EH}, these charts are indexed by the $(n-k)$-dimensional subspaces $\bgam$ of $E$.
-Consider the set of $k$-dimensional subspaces complement to $\bgam$:
+Following \cite[Section~2.2.2]{3264EH}, these charts are indexed by the $(n-r)$-dimensional subspaces $\bgam$ of $E$.
+Consider the set of $r$-dimensional subspaces complement to $\bgam$:
 \begin{equation}
-    U_\bgam := \{\blam \in \gr k ~:~ \bom \cap \bgam = 0\} .
-    %= \grof{k}{(\bgam^\bot)} ?????
+    U_\bgam := \{\blam \in \gr r ~:~ \bom \cap \bgam = 0\} .
+    %= \grof{r}{(\bgam^\bot)} ?????
     \label{eq:chart-gr}
 \end{equation}
-Let $v_{k+1},\dots,v_n\in V$ be a basis for $\bgam$.
-Then a subspace $\blam\in U_\bgam$ is determined by a choice of vectors $v_1,\dots,v_k\in V$ which 
-and a basis $v_{k+1},\dots,v_n\in V$ for $\bgam$.
+Let $v_{r+1},\dots,v_n\in V$ be a basis for $\bgam$.
+Then a subspace $\blam\in U_\bgam$ is determined by a choice of vectors $v_1,\dots,v_r\in V$ which 
+and a basis $v_{r+1},\dots,v_n\in V$ for $\bgam$.
 }
 
 
 
 \begin{rmk}
-    The atlas in \prpref{prp:pivot-atlas-gr} contains $\binom{m}{k}$ charts.
+    The atlas in \prpref{prp:pivot-atlas-gr} contains $\binom{n}{r}$ charts.
 \end{rmk}
 \begin{rmk}
-    For each $I\in \binom{[m]}{k}$, and any $M\in \mat_{m\times k}$ let $M_{I,\bullet}$ denote the submatrix of rows with index contained in $I$.
-    Define a function $p_I:\mat_{m\times k} \to \C$ via 
+    For each $I\in \binom{[n]}{r}$, and any $M\in \mat_{r\times n}$ let $M_{I,\bullet}$ denote the submatrix of rows with index contained in $I$.
+    Define a function $p_I:\mat_{r\times n} \to \C$ via 
     \[M ~\mapsto~ 
-    \frac{\det M_{I,\bullet}}{\det M_{\{1,\dots,k\},\bullet}}\,.\]
-    Then $p_I$ is clearly constant on orbits $\gl \C^m \cdot M$ and $M \cdot \gl\C^k$.
+    \frac{\det M_{I,\bullet}}{\det M_{\{1,\dots,r\},\bullet}}\,.\]
+    Then $p_I$ is clearly constant on orbits $\gl \C^r \cdot M$ and $M\cdot \gl \C^n$.
 \end{rmk}
 
 \justin{use the interpretation in \cite[section 2.2]{3264EH}. 
 save plucker coordinates for a differrent section, if we include them at all}
-
-
+\begin{rmk}
+The matrices used to describe the charts $U_I$ are not, in general,
+in reduced row echelon form. They are normalized so that the columns
+indexed by $I$ form the identity matrix. The distinction is useful:
+the sets $U_I$ are affine open charts, whereas the reduced row
+echelon forms will describe the Schubert cells below.
+\end{rmk}
 
 \subsection{Flags}
 %%%%%%%%
 A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
 \begin{equation}
-    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{m-1} \subset F_m =
+    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{n-1} \subset F_n =
     \label{eq:complete-flag}
 \end{equation}
 such that $i=\dim F_i$.
+\begin{ex}\label{ex-standard-flag}
+    The \emph{last vectors flag} $L_\bullet$ is given by $L_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
+\end{ex}
+
 
 
 \subsection{Bundles}
@@ -172,7 +183,11 @@ such that $i=\dim F_i$.
 
 \section{Schubert Varieties}
 %%%%%%%%%%%%%%%%
-Fix a complete flag $F_\bullet$ on $E:=\C^m$.
+
+Throughout this section, let $E=\C^n$, and consider the Grassmannian $\gr r$. 
+%\subsection{Schubert varieties and cells}
+Fix a complete flag $F_\bullet$ on $E:=\C^n$.
+
 \begin{dfn}\cite[Section~9.4]{fulton-young}
     For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert variety} is the variety 
     \begin{equation}
@@ -182,15 +197,15 @@ Fix a complete flag $F_\bullet$ on $E:=\C^m$.
     \end{equation}
 \end{dfn}
 
-
-
 \justin{\cite[Section~3.1]{3264EH} give some geometric intuition. understanding and explaining this would be good.
 they also give several examples}
+The corresponding Schubert cell is the locus where all the
+inequalities in the definition of the Schubert variety are equalities.
 
 \begin{dfn}\cite[Section~9.4]{fulton-young}\cite[Section~3.1]{3264EH}
-
-    For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert cell} is the locus 
-    \begin{align}
+For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns,
+define the \emph{Schubert cell}
+\begin{align}
         \scell\lam F_\bullet & = 
     \{V\in \cogr n:\, i\leq \dim(V \cap F_{k}) \text{ for } n+i - \lam_i\leq k \leq n+i - \lam_{i+1},\, 1\leq i\leq r\}.
     \label{eq:schu-cell}
@@ -198,13 +213,11 @@ they also give several examples}
 \end{dfn}
 
 
-We can associate a set $I\in \binom{[m]}{k}$ with a young diagram $\lam_I := (i_k -k,\dots, i_2 -2, i_1-1)$
-where $I=\{i_1 <i_2<\cdots<i_k\}$.
-Then $\lam_I$ has at most $k$ rows and $m-k$ columns.
+
 \begin{lem}\label{lem:scell-pivot}\cite[Section~9.4]{fulton-young}
     Let $E_\bullet$ be the standard flag on $E$. 
-    Then $\scell{\lam_I}E_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{E}$ 
-    with pivot rows $I$ in the reduced column echelon form.
+    Then $\scell{\lam_I}E_\bullet$ is the set of orbits $\gl \C^r \cdot M$ in $ \grof{r}{E}$ 
+    with pivot columns $I$ in the reduced row echelon form.
 \end{lem}
 \begin{proof}
     Let $V$ be the span of the columns of $M$.
@@ -213,7 +226,7 @@ Then $\lam_I$ has at most $k$ rows and $m-k$ columns.
 \begin{rmk}
     We can generalize \lemref{lem:scell-pivot} to other flags, 
     \justin{not sure how this work. could probably just cut this rmk}
-    %$\scell{\lam_I}F_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{F_m}$ such that $M_{I,\bullet}$
+    %$\scell{\lam_I}F_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{F_n}$ such that $M_{I,\bullet}$
 \end{rmk}
 
 \begin{lem}
@@ -230,7 +243,7 @@ Although the Schubert variety depends on the choice of flag, its class in the co
 We write $\svar\lam$ instead of $\svar\lam F_\bullet$ when the choice of flag does not matter.
 
 \begin{lem}\cite[Section~9.4]{fulton-young}
-    $\svar \lam F_\bullet$ is an irreducible closed subvariety of $\cogr n$ with codimension $|\lam|$.
+    $\svar \lam F_\bullet$ is an irreducible closed subvariety of $\cogr{n-r}$ with codimension $|\lam|$.
 \end{lem}
 
 \justin{
@@ -245,10 +258,16 @@ $\svar \lam \supset \svar \mu$ if and only if $\lam \subset \mu$.
 
 Let $Z \subseteq Y$ be an irreducible subvariety of codimension $d$.
 Then $Z$ determines a cohomology class $[Z]$ in $H^{2d}Y$ via \justin{todo}
-
-In particular, we have the following.
+In particular, the Schubert classes form an additive basis for the cohomology of the Grassmannian.
 \begin{thm}\cite[Excercise~9.4.13]{fulton-young}
-    The classes $[\svar \lam]$ form a basis for $H^*\cogr n $.
+    The classes $[\svar \lam]$ form a basis for the $\Z$-module
+    \[
+    H^*\gr r =
+    \bigoplus_{\lambda\subseteq(n-r)^r}
+    \Z[\Omega_\lambda],
+    \qquad
+    \deg[\Omega_\lambda]=2|\lambda|.
+    \]
 \end{thm}
 \justin{what is the cohomology class determined by an irreducible}
 
@@ -256,12 +275,12 @@ In particular, we have the following.
 
 \begin{prp}
     Let $E_\bullet$ be the standard flag on $E$. Then 
-    $\grof{k}E = \bigsqcup_\lam \scell{\lam} E_\bullet$,
-    where $\lam$ ranges over all partitions with at most $k$ rows and $m-k$ columns.
+    $\grof{r}E = \bigsqcup_\lam \scell{\lam} E_\bullet$,
+    where $\lam$ ranges over all partitions with at most $r$ rows and $n-r$ columns.
 \end{prp}
 \begin{proof}
     \justin{
-    The proof proceeds by associating a reduced column echelon form with a young tableau.
+    The proof proceeds by associating a reduced row echelon form with a young tableau.
     need to figure out the details
     }
 \end{proof}
@@ -368,7 +387,7 @@ In this case the pivots are
 
 \begin{prp}
     \justin{Conjecture}
-    $s_\lam(x_1,\dots,x_m) = \frac{\det [x_i^{\lam_j+n-j}]}{\det[x_i^{n-j}]}$ is a ratio of plucker coordinates.
+    $s_\lam(x_1,\dots,x_n) = \frac{\det [x_i^{\lam_j+n-j}]}{\det[x_i^{n-j}]}$ is a ratio of plucker coordinates.
 \end{prp}
 
 \section{Cohomology}
@@ -376,9 +395,9 @@ In this case the pivots are
 
 \begin{thm}\cite[Theorem~7.17]{3264EH}
     We have an isomorphism of rings
-    $H^*\cogr n\C^m \cong \Lambda(n)/I(m,n)$
+    $H^*\cogr k\C^n \cong \Lambda(k)/I(n,k)$
     where
-    \[I(m,n) = \langle h_i, e_j ~:~ ???? \rangle\] 
+    \[I(n,k) = \langle h_i, e_j ~:~ ???? \rangle\] 
 \end{thm}
 
 
