@@ -34,20 +34,10 @@ We will assume basic familiarity with symmetric functions \cite{macdonald}.
 
 \section{Flags and Grassmanians}
 %%%%%%%%%%%%%%%%
-\begin{rmk}
-The geometric objects of choice throughout are manifolds. 
-However, if the reader prefers, everything we say is true is one instead considers the Zariski topology \cite{todo}.
-\end{rmk}
 
-\subsection{Flags}
-%%%%%%%%
-A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
-\begin{equation}
-    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{m-1} \subset F_m =
-    \label{eq:complete-flag}
-\end{equation}
-such that $i=\dim F_i$.
-
+\begin{ex}
+Let $e_1,\dots, e_m$ be the standard basis for $E=\C^m$. The \emph{standard flag} $E_\bullet$ is given by $E_i = \spn\{e_1,\dots,e_i\}$ for all $1\leq i\leq m$.
+\end{ex}
 \subsection{Grassmanians}
 %%%%%%%%
 
@@ -67,22 +57,6 @@ We want to endow $\gr k$ with the topology of a $k(m-k)$-dimensional \emph{smoot
 \justin{sheaf might be easier than manifold}
 That is, we want \emph{charts} $U_I$, each homeomorphic to the Euclidean space $\C^{k(m-k)}$,
 which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr k$.
-
-Let $v_1,\dots,v_k \in E$ be a basis for $V\in \gr k$.
-Then corresponds to the orbit
-\begin{align}
-    \begin{bmatrix}
-        v_1 & \cdots & v_k
-    \end{bmatrix}_{m\times k} 
-    \,\cdot \gl\C^k
-    = P_{m\times m}\,
-    \begin{bmatrix}
-        \id_{k\times k} \\ \tilde M_V
-    \end{bmatrix}_{m\times k} 
-    \,\cdot \gl\C^k
-\end{align}
-where $P_{m\times m}$ is a permutation of the rows.
-
 
 
 Following \cite[Section~2]{WY23}, 
@@ -113,16 +87,45 @@ Write $\binom{[m]}{k}$ for the set of $k$-element subsets of $[m]:=\{1,\dots,m\}
     For each $I\in \binom{[m]}{k}$, let $U_I \subset \gr k$ of orbits with pivot rows $I$.
     Then, $U_I \cong \C^{(m-k)k}$ and $\{U_I ~:~ I\in \binom{[m]}{k}\}$ is an atlas for $\gr k$.
 \end{prp}
-\begin{proof}
+\begin{rmk}\label{rmk:grass-zariski}
+    The isomorphism $U_I \cong \C^{(m-k)k}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
+    Throughout, we choose to view it as a homeomorphism onto the Euclidean topology of $\C^{(m-k)k}$, e.g., with the $2$-norm.
+    The Grassmanian therefore becomes a smooth complex manifold.
+    \justin{todo}
+
+    However, if the reader prefers, $U_I \cong \C^{(m-k)k}$ is also a homeomorphism onto the Zariski topology for the affine variety $\C^{(m-k)k}$.
+    This is the approach taken in \cite[Section~2.2.2]{3264EH} and \cite[Chapter 9]{fulton-young}.
+
+    Everything we say in this text, will be true regardless of the chosen topology for the Grassmanian.
+    \cite{todo}.
+\end{rmk}
+\begin{proof}[{\textit{Proof. \prpref{prp:pivot-atlas-gr}.}}]
+
 Selecting and orbit $M\cdot \gl\C^k$ in $\gr k$ is equivalent to selecting a subset $I\in \binom{[m]}{k}$ of indices for the pivot rows and selecting an $(m-k)\times k$ matrix for the remaining entries in the echelon form.
 
 Now $U_I \cap U_J\neq \emptyset$ if and only if $I \cap J\neq \emptyset$.
 In this case, the transition maps are the bijections $U_I\to U_J$ given by permuting the pivot rows of each orbit.
+These bijections are clearly rational functions, and are therefore smooth.
 \end{proof}
 
-Another useful atlas is given in \cite[Section~2.2.2]{3264EH}.
-
 \comment{
+Let $v_1,\dots,v_k \in E$ be a basis for $V\in \gr k$.
+Then corresponds to the orbit
+\begin{align}
+    \begin{bmatrix}
+        v_1 & \cdots & v_k
+    \end{bmatrix}_{m\times k} 
+    \,\cdot \gl\C^k
+    = P_{m\times m}\,
+    \begin{bmatrix}
+        \id_{k\times k} \\ \tilde M_V
+    \end{bmatrix}_{m\times k} 
+    \,\cdot \gl\C^k
+\end{align}
+where $P_{m\times m}$ is a permutation of the rows.
+
+!!!!!!!!!
+
 Following \cite[Section~2.2.2]{3264EH}, these charts are indexed by the $(n-k)$-dimensional subspaces $\bgam$ of $E$.
 Consider the set of $k$-dimensional subspaces complement to $\bgam$:
 \begin{equation}
@@ -136,12 +139,32 @@ and a basis $v_{k+1},\dots,v_n\in V$ for $\bgam$.
 }
 
 
+
+\begin{rmk}
+    The atlas in \prpref{prp:pivot-atlas-gr} contains $\binom{m}{k}$ charts.
+\end{rmk}
+\begin{rmk}
+    For each $I\in \binom{[m]}{k}$, and any $M\in \mat_{m\times k}$ let $M_{I,\bullet}$ denote the submatrix of rows with index contained in $I$.
+    Define a function $p_I:\mat_{m\times k} \to \C$ via 
+    \[M ~\mapsto~ 
+    \frac{\det M_{I,\bullet}}{\det M_{\{1,\dots,k\},\bullet}}\,.\]
+    Then $p_I$ is clearly constant on orbits $\gl \C^m \cdot M$ and $M \cdot \gl\C^k$.
+\end{rmk}
+
 \justin{use the interpretation in \cite[section 2.2]{3264EH}. 
 save plucker coordinates for a differrent section, if we include them at all}
-\begin{rmk}\label{rmk:grass-zariski}
-    The isomorphism $U_I \cong \C^{(m-k)k}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
-    \justin{todo}
-\end{rmk}
+
+
+
+\subsection{Flags}
+%%%%%%%%
+A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
+\begin{equation}
+    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{m-1} \subset F_m =
+    \label{eq:complete-flag}
+\end{equation}
+such that $i=\dim F_i$.
+
 
 \subsection{Bundles}
 \justin{maybe}
@@ -154,7 +177,7 @@ Fix a complete flag $F_\bullet$ on $E:=\C^m$.
     For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert variety} is the variety 
     \begin{equation}
         \svar\lam F_\bullet = 
-    \{V\in \cogr n~:~ i\leq \dim(V \cap F_{n+i - \lam_j}),~ 1\leq i\leq r\}.
+    \{V\in \cogr n~:~ i\leq \dim(V \cap F_{n+i - \lam_i}),~ 1\leq i\leq r\}.
     \label{eq:schu-var}
     \end{equation}
 \end{dfn}
@@ -169,10 +192,29 @@ they also give several examples}
     For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert cell} is the locus 
     \begin{align}
         \scell\lam F_\bullet & = 
-    \{V\in \cogr n~:~ i\leq \dim(V \cap F_{k}) \text{ for } n+i - \lam_i\leq k \leq n+i - \lam_{i+1},~ 1\leq i\leq r\}.
+    \{V\in \cogr n:\, i\leq \dim(V \cap F_{k}) \text{ for } n+i - \lam_i\leq k \leq n+i - \lam_{i+1},\, 1\leq i\leq r\}.
     \label{eq:schu-cell}
     \end{align}
 \end{dfn}
+
+
+We can associate a set $I\in \binom{[m]}{k}$ with a young diagram $\lam_I := (i_k -k,\dots, i_2 -2, i_1-1)$
+where $I=\{i_1 <i_2<\cdots<i_k\}$.
+Then $\lam_I$ has at most $k$ rows and $m-k$ columns.
+\begin{lem}\label{lem:scell-pivot}\cite[Section~9.4]{fulton-young}
+    Let $E_\bullet$ be the standard flag on $E$. 
+    Then $\scell{\lam_I}E_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{E}$ 
+    with pivot rows $I$ in the reduced column echelon form.
+\end{lem}
+\begin{proof}
+    Let $V$ be the span of the columns of $M$.
+\end{proof}
+
+\begin{rmk}
+    We can generalize \lemref{lem:scell-pivot} to other flags, 
+    \justin{not sure how this work. could probably just cut this rmk}
+    %$\scell{\lam_I}F_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{F_m}$ such that $M_{I,\bullet}$
+\end{rmk}
 
 \begin{lem}
     The closure of $\scell\lam F_\bullet$ is the variety $\svar \lam F_\bullet$.
@@ -206,18 +248,128 @@ Then $Z$ determines a cohomology class $[Z]$ in $H^{2d}Y$ via \justin{todo}
 
 In particular, we have the following.
 \begin{thm}\cite[Excercise~9.4.13]{fulton-young}
-    The classes $[\svar \lam]$ form a basis for $H^*\cogr n \C^m$.
+    The classes $[\svar \lam]$ form a basis for $H^*\cogr n $.
 \end{thm}
 \justin{what is the cohomology class determined by an irreducible}
 
+
+
+\begin{prp}
+    Let $E_\bullet$ be the standard flag on $E$. Then 
+    $\grof{k}E = \bigsqcup_\lam \scell{\lam} E_\bullet$,
+    where $\lam$ ranges over all partitions with at most $k$ rows and $m-k$ columns.
+\end{prp}
+\begin{proof}
+    \justin{
+    The proof proceeds by associating a reduced column echelon form with a young tableau.
+    need to figure out the details
+    }
+\end{proof}
+
 \subsection{Column Operations and Young Diagrammes}
 %%%%%%%%
+\begin{align}
+\begin{bmatrix}
+0& 0& 0& 0& 0& 0& 0\\
+1& 0& 0& 0& 0& 0& 0\\
+0& 1& 0& 0& 0& 0& 0\\
+*& *& 0& 0& 0& 0& 0\\
+*& *& 0& 0& 0& 0& 0\\
+0& 0& 1& 0& 0& 0& 0\\
+0& 0& 0& 1& 0& 0& 0\\
+0& 0& 0& 0& 1& 0& 0\\
+*& *& *& *& *& 0& 0\\
+0& 0& 0& 0& 0& 1& 0\\
+*& *& *& *& *& *& 0\\
+*& *& *& *& *& *& 0\\
+0& 0& 0& 0& 0& 0& 1
+\end{bmatrix}
+\qquad\qquad
+\stackrel{\lam =(5,5,3,3,3,2,0)}{
+\tableau{
+~&~&~&~&~&\\
+~&~&~&~&~&\\
+~&~&~&\\
+~&~&~&\\
+~&~&~&\\
+~&~&}}
+~
+\end{align}
+\newpage 
+The pivot in the $j$-th column appears in the $j+\lam_{k-j+1}$ row.
+All entries above or to the left of a pivot must be zero.
+%The pivot in the $j$-th column appears in the $m-k+j-\lam_j$ row.
+There are $\lam_j$ in the $j$-th column.
+
+\begin{ex}
+\begin{align}
+\begin{bmatrix}
+1& 0& 0& 0& 0& 0& 0\\
+0& 1& 0& 0& 0& 0& 0\\
+*& *& 0& 0& 0& 0& 0\\
+0& 0& 1& 0& 0& 0& 0\\
+*& *& *& 0& 0& 0& 0\\
+0& 0& 0& 1& 0& 0& 0\\
+0& 0& 0& 0& 1& 0& 0\\
+*& *& *& *& *& 0& 0\\
+0& 0& 0& 0& 0& 1& 0\\
+*& *& *& *& *& *& 0\\
+*& *& *& *& *& *& 0\\
+0& 0& 0& 0& 0& 0& 1
+\end{bmatrix}
+\qquad\qquad
+\stackrel{\lam =(5,3,2,2,1,0,0)}{
+\tableau{
+~&~&~&~&~&\\
+~&~&~&\\
+~&~&\\
+~&~&\\
+~&}}
+~
+\end{align}
+We have $k=5$ columns and $m=12$ rows.
+In this case the pivots are
+\begin{align*}
+    1 =1+\lam_{7-1+1} =1+0\\
+    2 =2+\lam_{7-2+1} =2+0\\
+    4 =3+\lam_{7-3+1} =3+\lam_5\\
+    6 =4+\lam_{7-4+1} =4+\lam_4\\
+    7 =5+\lam_{7-5+1} =5+\lam_3\\
+    9 =6+\lam_{7-6+1} =6+\lam_2\\
+    12 =7+\lam_{7-7+1} =7+\lam_1\\
+\end{align*}
+\end{ex}
+\comment{
+\begin{align*}
+    2&=m-k+1-\lam_1 =13-7+1-\lam_1\\
+    3&=6+2-\lam_2\\
+    6&=6+3-\lam_3\\
+    7&=6+4-\lam_4\\
+    8&=6+5-\lam_5\\
+    10&=6+6-\lam_6\\
+    13&=6+7-\lam_7\\
+\end{align*}
+}
+\begin{align*}
+    5=-2+(13-7)+1=\lam_1 \\
+    5=-3+6+2=\lam_2\\
+    3=-6+6+3=\lam_3\\
+    3=-7+6+4=\lam_4\\
+    3=-8+6+5=\lam_5\\
+    2=-10+6+6=\lam_6\\
+    0=-13+6+7=\lam_7\\
+\end{align*}
 
 %For our purposes, a \emph{Young Diagram} is a matrix of the form:
 
 \subsection{P\"{u}cker Coordinates}
 \justin{maybe}
 %%%%%%%%
+
+\begin{prp}
+    \justin{Conjecture}
+    $s_\lam(x_1,\dots,x_m) = \frac{\det [x_i^{\lam_j+n-j}]}{\det[x_i^{n-j}]}$ is a ratio of plucker coordinates.
+\end{prp}
 
 \section{Cohomology}
 %%%%%%%%%%%%%%%%
