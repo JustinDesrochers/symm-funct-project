@@ -1,0 +1,155 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[10pt, aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{SimpleDarkBlue}
+
+\usepackage{hyperref}
+\usepackage{graphicx} % Allows including images
+\usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
+
+% for tikz.cd
+\usepackage{mathrsfs}
+\usepackage{tikz-cd}
+
+
+\input{macros}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title[
+% Text entered here will appear in the bottom middle
+]{Relative Homological Algebra}
+
+\subtitle{}
+
+\author[
+% Text entered here will appear in the bottom left corner
+]{
+    Justin Desrochers
+}
+
+\institute{}
+\date{\today}
+
+
+\begin{document}
+
+% Generate title page
+{
+\setbeamertemplate{footline}{} 
+\begin{frame}
+  \titlepage
+\end{frame}
+}
+\addtocounter{framenumber}{-1}
+
+%\makepart{Kac's theorem presentation}
+
+%%%%%%%%%%%%%%%%%% CONTENT %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{frame}{abstract 3}
+    The representation theory of posets holds great potential for applications in topological data analysis. In traditional persistent homology, a data set is associated with a representation M of a type A\_n poset, and topological information is extracted from the indecomposable summands of M. However, in data sets with varying densities or time dependence, it is natural to consider two-dimensional grid posets.
+
+Two-dimensional grid posets typically have wild representation type, and representations arising from data often exhibit complicated indecomposable summands. Rather than focusing directly on indecomposable modules, we seek to approximate representations using sequences of simpler, well-understood ones.
+
+A relative projective resolution of a representation M expresses it as part of a sequence of more tractable modules, analogous to projective resolutions in classical homological algebra. These resolutions offer insights into the structure of M without requiring a full decomposition into indecomposables.
+
+In this presentation, we introduce the theory of resolutions and approximations in the context grid posets. We demonstrate that the relative global dimension can be computed using Auslander-Reiten theory. Along the way, we highlight foundational techniques in representation theory, including projectivization, relative simple modules, and relative homological algebra.
+Emphasis is placed on a well-behaved subclass of representations known as spread modules.
+
+This presentation is based on the article: 
+Approximation by interval-decomposables and interval resolutions of persistence modules by Asashiba, Escolar, Nakashima,and Yoshiwaki.
+\end{frame}
+
+
+
+\begin{frame}{Grassmannian as a set}
+    
+\end{frame}
+
+\begin{frame}{Schubert Cells}
+    
+\end{frame}
+
+\begin{frame}{Grassmannian is Disjoint Union of Schubert Cells}
+    
+\begin{prp}
+    \label{prp:grass-union-of-scell}
+    The Grassmannian admits a decomposition into Schubert cells:
+    \[
+    \gr r=
+    \bigsqcup_{\lambda\subseteq(n-r)^r}
+    \scell\lam F_\bullet,
+    \]
+    where the union ranges over all partitions with at most $r$ rows
+    and at most $n-r$ columns.
+\end{prp}
+
+\begin{proof}
+        Every matrix has a unique RREF
+    \end{proof}
+\end{frame}
+
+\begin{frame}{schubert Varieties}
+\end{frame}
+
+\begin{frame}{Schubert Variety is Disjoint Union of Schubert Cells}
+    
+\begin{prp}
+    \label{prp:grass-union-of-scell}
+    \[
+    \svar \lam =
+    \bigsqcup_{\mu \leq_{lex} \lambda}
+    \scell\mu F_\bullet,
+    \]
+    
+\end{prp}
+\justin{define lexicographic order}
+\end{frame}
+
+\begin{frame}{Intuition CW-complexs}
+    
+\end{frame}
+
+\begin{frame}{Grassmanian as CW-complex}
+    
+\end{frame}
+
+\begin{frame}{Cohomology counts the number of holes in each dimension}
+    
+\end{frame}
+
+\begin{frame}{Cell Complex}
+    
+\end{frame}
+
+\begin{frame}{Cohomology is boundaries mod cycles}
+    
+\end{frame}
+\begin{frame}{Schur polynomials arise from schubert Varieties}
+\justin{How???
+probably giambelli's formula?}
+    
+\end{frame}
+
+\begin{frame}{Cup Product}
+    
+\end{frame}
+
+
+\begin{frame}{Intersection of Schubert Varieties}
+    
+\end{frame}
+
+
+
+\begin{frame}[allowframebreaks]{References}
+%\begin{frame}{References}
+    \footnotesize
+    \bibliography{reference.bib}
+    \bibliographystyle{apalike}
+\end{frame}
+
+\end{document} 
