@@ -20,17 +20,21 @@
 \put(\cellsize,0){\line(0,1){\cellsize}}
 \put(0,\cellsize){\line(1,0){\cellsize}}
 \end{picture}}
-\newcommand\cellify[1]{\def\thearg{#1}\def\nothing{}%
+\newcommand\cellify[1]{
+\def\thearg{#1}\def\nothing{}%
 \ifx\thearg\nothing
 \vrule width0pt height\cellsz depth0pt\else
 \hbox to 0pt{\usebox{\cell} \hss}\fi%
 \vbox to \cellsz{
 \vss
 \hbox to \cellsz{\hss$#1$\hss}
-\vss}}
-\newcommand\tableau[1]{\vtop{\let\\\cr
+\vss}
+}
+\newcommand\tableau[1]{
+\vtop{\let\\\cr
 \baselineskip -16000pt \lineskiplimit 16000pt \lineskip 0pt
-\ialign{&\cellify{##}\cr#1\crcr}}}
+\ialign{&\cellify{##}\cr#1\crcr}}
+}
 
 
 % images

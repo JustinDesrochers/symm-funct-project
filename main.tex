@@ -188,11 +188,45 @@ Throughout this section, let $E=\C^n$, and consider the Grassmannian $\gr r$.
 %\subsection{Schubert varieties and cells}
 Fix a complete flag $F_\bullet$ on $E:=\C^n$.
 
-\begin{dfn}\cite[Section~9.4]{fulton-young}
-    For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns, the \emph{Schubert variety} is the variety 
+\begin{dfn}\cite[Section~9.4]{fulton-young}\cite[Section~3.1]{3264EH}
+For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n-r$ columns,
+define the \emph{Schubert cell}
+as the set of all $\gl E \cdot M$ in $\gr r$ 
+such that the pivot columns in the (bottom-right) reduced row echelon form of $M$
+have indices $\lam_r , \lam_{r-1}, \dots, \lam_1 $.
+\begin{align}
+        \scell\lam F_\bullet & = 
+    \{V\in \gr r:\, i= \dim(V \cap F_{n-r+i - \lam_i}) \text{ for } 1\leq i\leq r\}.
+    %\{V\in \gr r:\, i= \dim(V \cap F_{k}) \text{ for } n-r+i - \lam_i\leq k \leq n+i - \lam_{i+1},\, 1\leq i\leq r\}.
+    \label{eq:schu-cell}
+    \end{align}
+\end{dfn}
+
+For example, we have 
+\begin{equation}
+    \scell_{0^r} = \gr r 
+    \qquad \text{and} \qquad
+    \scell_{(n-r)^r} = \{ \spn\{e_{n-r+1},\dots, e_n\}\}\,.
+\end{equation}
+
+
+To give intuition for the definition of Schubert cell, consider the sequence 
+\begin{equation}
+    0= (V \cap F_0) \subseteq (V \cap F_1) \subseteq \cdots \subseteq (V\cap F_{n-1}) \subseteq (V \cap F_n) =\C^n \,.
+    \label{eq:subspace-cap-flag}
+\end{equation}
+Each ``$\subseteq$'' in this sequence is either an equality, or decreases dimension by 1.
+Since $r=\dim V$, the dimension decreases exactly $r$ times.
+$V \in\,\scell\lam F_\bullet$ if and only if each $F_{n-r+i-\lam_i}$ has strictly greater dimension than the earlier subspaces.
+
+The closure of a Schubert cell in $\gr r$ is the corresponding Schubert variety.
+This will be proven in \lemref{lem:closure-scell}.
+\begin{dfn}
+    %\cite[Section~9.4]{fulton-young}
+    For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n-r$ columns, the \emph{Schubert variety} is the variety 
     \begin{equation}
         \svar\lam F_\bullet = 
-    \{V\in \cogr n~:~ i\leq \dim(V \cap F_{n+i - \lam_i}),~ 1\leq i\leq r\}.
+    \{V\in \gr r~:~ i\leq \dim(V \cap F_{n-r+i - \lam_i}),~ 1\leq i\leq r\}.
     \label{eq:schu-var}
     \end{equation}
 \end{dfn}
@@ -202,25 +236,135 @@ they also give several examples}
 The corresponding Schubert cell is the locus where all the
 inequalities in the definition of the Schubert variety are equalities.
 
-\begin{dfn}\cite[Section~9.4]{fulton-young}\cite[Section~3.1]{3264EH}
-For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n$ columns,
-define the \emph{Schubert cell}
+\subsection{The Grassmannian as a CW-complex}
+%%%%%%%%
+
+A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces $X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with $U\subseteq X$ open if and only if $U\cap X^k$ is open in $X^k$ for all $k\in \N$.
+Each $X^k$ is obtained from $X^{k-1}$ by 
+As a set $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each $e_\alpha^n$ homeomorphic to an open ball $S^n=\{x\in \R^n : \|x\| =1\}$.
+These cells are glued together along continuos maps $\phi^k_\alpha: \partial \bar e^k_\alpha \to X^{k-1}$ such that the closure $\bar e^k_\alpha$ is homeomorphic to the closed ball $S^n \cup \partial S^n$.
+
+For the Grassmannian $X=\gr r$, the open cells are the Schubert cells. 
+Since $\gr r$ is a complex manifold, there are no cells of odd dimension over the reals.
+\justin{do these as highlighted matrices instead}
 \begin{align}
-        \scell\lam F_\bullet & = 
-    \{V\in \cogr n:\, i\leq \dim(V \cap F_{k}) \text{ for } n+i - \lam_i\leq k \leq n+i - \lam_{i+1},\, 1\leq i\leq r\}.
-    \label{eq:schu-cell}
-    \end{align}
-\end{dfn}
+X^0 = \scell{(n-r)^r} & 
+\tableau{
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\}
+\nonumber\\
+X^2 = \scell{(n-r,\dots,n-r,n-r-1)} & 
+\tableau{
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&\\}
+\nonumber\\
+X^4 =  &
+\tableau{
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&\\} ~\cup~
+\tableau{
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&~&\\
+~&~&~&\\
+~&~&~&\\}
+\nonumber\\
+\vdots &\nonumber\\
+X^{2r(n-r)-2}= \scell{(1,0,\dots,0)} &\nonumber\\
+X= X^{2r(n-r)}= \scell{(0^r)} = \gr r &
+\end{align}
 
 
+\subsection{Column Operations and Young Diagrammes}
+%%%%%%%%
 
-\begin{lem}\label{lem:scell-pivot}\cite[Section~9.4]{fulton-young}
-    Let $E_\bullet$ be the standard flag on $E$. 
-    Then $\scell{\lam_I}E_\bullet$ is the set of orbits $\gl \C^r \cdot M$ in $ \grof{r}{E}$ 
-    with pivot columns $I$ in the reduced row echelon form.
+    There is a bijection between $\binom{[n]}{r}$ and young diagrams (i.e. partitions) with at most $r$ rows and $n-r$ columns, given by 
+    \justin{should it be $n$ columns?}
+    \begin{equation}
+    I=\{i_r > \cdots >i_2> i_1\}
+    ~\mapsto~
+    \Lambda^I := (i_r -r,\dots, i_2 -2, i_1-1).
+    \label{eq:set-young-bijection}
+    \end{equation}
+In general $X^{2k} = \bigsqcup_{|\lam|=r(n-r)-k}$
+
+\begin{lem}\label{lem:scell-pivot}
+    \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
+    Let $L_\bullet$ be the last vectors flag on $E$. 
+    Then $\scell{\Lambda^I}L_\bullet$ is the set of orbits $\gl \C^r \cdot M$ in $ \grof{r}{E}$ 
+    such that $q_i:=i+\lam_{r+1-i}$ is the  
+    pivot column for the $i$-th row in the reduced row echelon form.
 \end{lem}
+
 \begin{proof}
-    Let $V$ be the span of the columns of $M$.
+    \justin{check this before push}
+    Our proof is adapted from \cite[Theorem~3.1]{3264EH}.
+%Choose a basis $\{f_1,\dots,f_n\}$ for $F_n =E$ such that $F_i = \spn \{f_{n-i+1},\dots, f_n\}$.
+Recall $L_j = \spn \{e_{n-j+1},\dots, e_n\}$ is the last $j$ columns of the identity matrix.
+In the sequence 
+%from \eqref{eq:subspace-cap-flag},
+\begin{equation}
+    0= (V \cap L_0) \subseteq (V \cap L_1) \subseteq \cdots \subseteq (V\cap L_{n-1}) \subseteq (V \cap L_n) =\C^n \,.
+\end{equation}
+%the left-most nonzero subspace is $V_{n-r+1-\lam_1}$.
+The right-most proper subspace is $V\cap L_{n-r+1-\lam_r}$, 
+the next is $V\cap L_{n-r+2-\lam_{r-2}}$, and so on.
+Choose a basis $\{v_1,\dots,v_r\}$ for $V$ such that $v_{r-i+1},\dots,v_r\, \in L_{n-r+i-\lam_i}$.
+
+Suppose $M\in \mat_{r\times n}$ has row space $V$.
+Let $1\leq q_1<\cdots<q_r \leq n$ be the pivot columns.
+Then $V\cap L_j$ is spanned by the last $j$ pivot 
+
+
+Let $M$ be a reduced row echelon matrix with pivot columns
+$1\leq q_1<\cdots<q_r \leq n$, and let $V$ be its row space. 
+Since the pivot columns of $M$ are the columns of the
+identity matrix. 
+
+Then $e_{q_i}$ is not in the kernel of the surjection $M: E\to V$.
+Therefore, $V \cap L_{j} = \spn \{e_{q_i}:q_i\geq n-j+1\}$
+
+
+It follows that
+\[
+\dim(V\cap L_j)
+=
+\#\{i:q_i\geq n-j+1\}.
+\]
+\justin{check this against \cite[2.17 and 2.20]{WY23}}
+In particular, for $1\leq i\leq r$, taking
+\[
+j=n-r+i-\lambda_i
+\]
+gives
+\[
+n-j+1=r-i+\lambda_i+1
+=q_{r+1-i}.
+\]
+There are exactly $i$ pivot columns greater than or equal to
+$q_{r+1-i}$. Hence
+\[
+\dim\bigl(V\cap F_{n-r+i-\lambda_i}\bigr)=i.
+\]
+Thus $V\in \scell\lam F_\bullet$.
+
+Conversely, the dimensions of the intersections $V\cap F_j$
+determine the pivot columns of the reduced row echelon form of $V$.
+The equalities defining $\scell\lam F_\bullet$ therefore force
+the pivot columns to be $q_i=i+\lambda_{r+1-i}$.
 \end{proof}
 
 \begin{rmk}
@@ -229,7 +373,111 @@ define the \emph{Schubert cell}
     %$\scell{\lam_I}F_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{F_n}$ such that $M_{I,\bullet}$
 \end{rmk}
 
+
+For a partition $\lambda$ with at most $r$ rows and $n-r$ columns, the
+pivot in row $i$ occurs in column
+\[
+q_i=i+\lambda_{r+1-i}.
+\]
+\justin{by \eqref{eq:lam-pivot}}
+
+The number of free entries in row $i$ is
+\[
+n-q_i-(r-i)
+=
+n-r-\lambda_{r+1-i}.
+\]
+Consequently, the total number of free entries is
+\[
+\sum_{i=1}^r
+\bigl(n-r-\lambda_{r+1-i}\bigr)
+=
+r(n-r)-|\lambda|.
+\]
+This gives the dimension of the Schubert cell.
+
+\begin{ex}
+Take $n=12$, $r=7$, and
+\[
+\lambda=(5,3,2,2,1,0,0).
+\]
+The pivot columns are
+\begin{align}
+q_1&=1+\lambda_7=1,\\
+q_2&=2+\lambda_6=2,\\
+q_3&=3+\lambda_5=4,\\
+q_4&=4+\lambda_4=6,\\
+q_5&=5+\lambda_3=7,\\
+q_6&=6+\lambda_2=9,\\
+q_7&=7+\lambda_1=12.
+\end{align}
+A reduced row echelon matrix representing a point in
+$\scell\lam F_\bullet$ therefore has the form
+\comment{
+\begin{align}
+\begin{bmatrix}
+1&0&*&0&*&0&*&0&*&0&*&0\\
+0&1&*&0&*&0&*&0&*&0&*&0\\
+0&0&0&1&*&0&*&0&*&0&*&0\\
+0&0&0&0&0&1&*&0&*&0&*&0\\
+0&0&0&0&0&0&1&0&*&0&*&0\\
+0&0&0&0&0&0&0&0&1&0&*&0\\
+0&0&0&0&0&0&0&0&0&0&0&1
+\end{bmatrix}.
+\end{align}
+}\justin{fix me!}
+There are
+\[
+7\cdot5-|\lambda|
+=35-15=20
+\]
+free entries, so
+\[
+\scell\lam F_\bullet\cong\C^{20}.
+\]
+\end{ex}
+
+
+
+\subsection{Geometry of Schubert varieties}
+%%%%%%%%%%%
+
+
+
+\begin{prp}
+    \label{prp:grass-union-of-scell}
+    The Grassmannian admits a decomposition into Schubert cells:
+    \[
+    \gr r=
+    \bigsqcup_{\lambda\subseteq(n-r)^r}
+    \scell\lam F_\bullet,
+    \]
+    where the union ranges over all partitions with at most $r$ rows
+    and at most $n-r$ columns.
+\end{prp}
+
+\begin{proof}
+    Every $r$-dimensional subspace has a unique reduced row echelon
+    matrix. Its pivot columns form a strictly increasing sequence of indices 
+    $1\leq q_1<\cdots<q_r\leq n$.
+    Consider the partition $\lam = (\lam_1,\lam_2,\dots)$ with 
+    \begin{equation}
+        \lambda_{r+1-i}=q_i-i.
+        \label{eq:lam-pivot}
+    \end{equation}
+    The inequalities on the pivot columns imply
+    $n-r\geq\lambda_1\geq\cdots\geq\lambda_r\geq0$.
+    
+    Thus the pivot columns determine a unique partition with at most $r$ rows and $n-r$ columns.
+    By Lemma~\ref{lem:scell-pivot}, the
+    corresponding subspace belongs to $\scell\lam F_\bullet$.
+    Uniqueness of reduced row echelon form shows that the cells are
+    pairwise disjoint.
+    \justin{need explanation}
+\end{proof}
+
 \begin{lem}
+    \label{lem:closure-scell}
     The closure of $\scell\lam F_\bullet$ is the variety $\svar \lam F_\bullet$.
     In particular
     \[ \scell\lam F_\bullet 
@@ -238,7 +486,7 @@ define the \emph{Schubert cell}
 \end{lem}
 
 
-Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr n$ depends only on $\lambda$.
+Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr{n-r}$ depends only on $\lambda$.
 \justin{since $\gl$ acts transitively on the set of flags.}
 We write $\svar\lam$ instead of $\svar\lam F_\bullet$ when the choice of flag does not matter.
 
@@ -285,101 +533,7 @@ In particular, the Schubert classes form an additive basis for the cohomology of
     }
 \end{proof}
 
-\subsection{Column Operations and Young Diagrammes}
-%%%%%%%%
-\begin{align}
-\begin{bmatrix}
-0& 0& 0& 0& 0& 0& 0\\
-1& 0& 0& 0& 0& 0& 0\\
-0& 1& 0& 0& 0& 0& 0\\
-*& *& 0& 0& 0& 0& 0\\
-*& *& 0& 0& 0& 0& 0\\
-0& 0& 1& 0& 0& 0& 0\\
-0& 0& 0& 1& 0& 0& 0\\
-0& 0& 0& 0& 1& 0& 0\\
-*& *& *& *& *& 0& 0\\
-0& 0& 0& 0& 0& 1& 0\\
-*& *& *& *& *& *& 0\\
-*& *& *& *& *& *& 0\\
-0& 0& 0& 0& 0& 0& 1
-\end{bmatrix}
-\qquad\qquad
-\stackrel{\lam =(5,5,3,3,3,2,0)}{
-\tableau{
-~&~&~&~&~&\\
-~&~&~&~&~&\\
-~&~&~&\\
-~&~&~&\\
-~&~&~&\\
-~&~&}}
-~
-\end{align}
-\newpage 
-The pivot in the $j$-th column appears in the $j+\lam_{k-j+1}$ row.
-All entries above or to the left of a pivot must be zero.
-%The pivot in the $j$-th column appears in the $m-k+j-\lam_j$ row.
-There are $\lam_j$ in the $j$-th column.
-
-\begin{ex}
-\begin{align}
-\begin{bmatrix}
-1& 0& 0& 0& 0& 0& 0\\
-0& 1& 0& 0& 0& 0& 0\\
-*& *& 0& 0& 0& 0& 0\\
-0& 0& 1& 0& 0& 0& 0\\
-*& *& *& 0& 0& 0& 0\\
-0& 0& 0& 1& 0& 0& 0\\
-0& 0& 0& 0& 1& 0& 0\\
-*& *& *& *& *& 0& 0\\
-0& 0& 0& 0& 0& 1& 0\\
-*& *& *& *& *& *& 0\\
-*& *& *& *& *& *& 0\\
-0& 0& 0& 0& 0& 0& 1
-\end{bmatrix}
-\qquad\qquad
-\stackrel{\lam =(5,3,2,2,1,0,0)}{
-\tableau{
-~&~&~&~&~&\\
-~&~&~&\\
-~&~&\\
-~&~&\\
-~&}}
-~
-\end{align}
-We have $k=5$ columns and $m=12$ rows.
-In this case the pivots are
-\begin{align*}
-    1 =1+\lam_{7-1+1} =1+0\\
-    2 =2+\lam_{7-2+1} =2+0\\
-    4 =3+\lam_{7-3+1} =3+\lam_5\\
-    6 =4+\lam_{7-4+1} =4+\lam_4\\
-    7 =5+\lam_{7-5+1} =5+\lam_3\\
-    9 =6+\lam_{7-6+1} =6+\lam_2\\
-    12 =7+\lam_{7-7+1} =7+\lam_1\\
-\end{align*}
-\end{ex}
-\comment{
-\begin{align*}
-    2&=m-k+1-\lam_1 =13-7+1-\lam_1\\
-    3&=6+2-\lam_2\\
-    6&=6+3-\lam_3\\
-    7&=6+4-\lam_4\\
-    8&=6+5-\lam_5\\
-    10&=6+6-\lam_6\\
-    13&=6+7-\lam_7\\
-\end{align*}
-}
-\begin{align*}
-    5=-2+(13-7)+1=\lam_1 \\
-    5=-3+6+2=\lam_2\\
-    3=-6+6+3=\lam_3\\
-    3=-7+6+4=\lam_4\\
-    3=-8+6+5=\lam_5\\
-    2=-10+6+6=\lam_6\\
-    0=-13+6+7=\lam_7\\
-\end{align*}
-
-%For our purposes, a \emph{Young Diagram} is a matrix of the form:
+\newpage
 
 \subsection{P\"{u}cker Coordinates}
 \justin{maybe}
@@ -390,9 +544,17 @@ In this case the pivots are
     $s_\lam(x_1,\dots,x_n) = \frac{\det [x_i^{\lam_j+n-j}]}{\det[x_i^{n-j}]}$ is a ratio of plucker coordinates.
 \end{prp}
 
+
 \section{Cohomology}
 %%%%%%%%%%%%%%%%
 
+We briefly recall the construction of \emph{cellular cohomology} \cite[Theorem~3.5]{hatcher} of a CW-complex $X = \cup_n X^k$.
+The \emph{cellular cochain complex} is the cochain complex 
+\[\cdots \xrightarrow{d^{k-1}} H^{k}(X^k,X^{k-1})
+\xrightarrow{d^{k}} H^{k+1}(X^k,X^{k-1})
+\xrightarrow{d^{k+1}}\cdots \]
+By \cite[Lemma~2.34]{hatcher}, each $H^{k}(X^k,X^{k-1})$ is isomorphic to a free $\Z$-module generated by the set of $k$-cells in $X$.
+By \cite[Theorem~2.35]{hatcher}, the $k$-th cellular and simplical homology groups are isomorphic, with dimension equal to the number of $k$-dimensional holes in $X$.
 \begin{thm}\cite[Theorem~7.17]{3264EH}
     We have an isomorphism of rings
     $H^*\cogr k\C^n \cong \Lambda(k)/I(n,k)$
