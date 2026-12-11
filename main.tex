@@ -1,7 +1,6 @@
 \documentclass[a4paper,11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 
-\usepackage[OT1]{fontenc}
 \input{macros}
 
 % image path
@@ -246,6 +245,7 @@ These cells are glued together along continuos maps $\phi^k_\alpha: \partial \ba
 For the Grassmannian $X=\gr r$, the open cells are the Schubert cells. 
 Since $\gr r$ is a complex manifold, there are no cells of odd dimension over the reals.
 \justin{do these as highlighted matrices instead}
+\comment{
 \begin{align}
 X^0 =\scell{(n-r)^r} \qquad& 
 X^2 =\scell{(n-r,\dots,n-r,n-r-1)} &X^4 
@@ -281,10 +281,150 @@ X^2 =\scell{(n-r,\dots,n-r,n-r-1)} &X^4
 ~&~&~&\\
 ~&~&~&\\}
 \end{align}
-In general $
-X^{2r(n-r)-2}= \scell{(1,0,\dots,0)}$
+}
+
+\begin{ex}[naughton's convention standard flag]
+    Let $E_i = \spn\{e_{1},\dots,e_i\}$ be the standard flag.
+    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
+    Consider $\scell{(5,3,2,2,1)}E_\bullet$ in $\grof{5}{\C^12}$.
+    In the $i$-th row (from the top), 
+    the pivot column has column index $n+1-i-\lam_{r+1-i}$ (from the left).
+    %Equivalently, the pivot in the $k$-th row from the bottom has a pivot in the $p_i=n-r-\lam_i+i$ 
+
+    \comment{
+    $j=r+1-i$ so $i=r+1-j$ and 
+    $n+1-i-\lam_{r+1-i} 
+    = n+1-(r+1-j)-\lam_{r+1-(r+1-j)}
+    = n-r+j-\lam_{j}$
+    }
+
+    In this case, the pivots are in columns $11,9,8,6,3$.
+
+    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+\[\left[
+\begin{array}{ccc|ccc|ccc|ccc}
+*   &*   &0   &*   &*   &0   &
+*   &0   &0   &0   &\bb1&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &0   &\bb1&\bb0&\rb0&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &\bb1&\bb0&\rb0&\rb0&\rb0
+\\
+*   &*   &0  &*   &*   &\bb1&
+\bb0&\bb0&\rb0&\rb0&\rb0&\rb0
+\\
+*   &*   &\bb1&\bb0&\bb0&\bb0&
+\bb0&\rb0&\rb0&\rb0&\rb0&\rb0
+\end{array}
+\right]\]
+where the $*$s can be any complex number.
+There are $n-r-\lam_i$ stars in the $i$-th row.
+
+
+\end{ex}
+
+\begin{ex}[naughton's convention reverse flag]
+    Let $L_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
+    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
+    Consider $\scell{(5,3,2,2,1)}L_\bullet$ in $\grof{5}{\C^12}$.
+    In the $i$-th row (from the top), 
+    the pivot column has column index $r+1-i+\lam_i$ (from the left).
+    In this case, the pivots are in columns $3,6,8,9,11$.
+    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+\[
+\left[
+\begin{array}{ccc|ccc|ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
+\bb0&\bb0&\bb0&\bb1&*   &*
+\\
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
+\bb1&*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb1&
+0   &*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\bb0&\bb1&*   &0   &
+0   &*   &*   &0   &*   &*
+\\
+\rb0&\bb1&  * &0   &*   &0   &
+0   &*  &*    &0   &*   &*
+\end{array}
+\right]
+\qquad
+\begin{array}{cccccccc}
+5&\bb{~}&\bb{~}&\bb{~}&\bb{~}&\bb{~}&*&*\\
+3&\bb{~}&\bb{~}&\bb{~}&*&*&*&*\\
+2&\bb{~}&\bb{~}&*&*&*&*&*\\
+2&\bb{~}&\bb{~}&*&*&*&*&*\\
+1&\bb{~}&*&*&*&*&*&*\\
+\end{array}
+\]
+where the $*$s can be any complex number.
+On the right, we see that 
+$\lambda$ is the Young diagram whose complement in the $r\times(n-r)$ grid is the set of $*$s in reduced row echelon form.
+\end{ex}
+
+\begin{align}
+X^0 =\scell{(n-r)^r} \qquad
+&\left[
+\begin{array}{ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\\
+\rb0&\rb0&\rb0&\bb0&\bb1&0
+\\
+\rb0&\rb0&\bb0&\bb1&0&0
+\\
+\rb0&\bb0&\bb1&0&0&0
+\end{array}
+\right]
+\nonumber\\
+X^2 =\scell{(n-r,\dots,n-r,n-r-1)}&
+\left[
+\begin{array}{ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\\
+\rb0&\rb0&\rb0&\bb0&\bb1&0
+\\
+\rb0&\rb0&\bb0&\bb1&0&0
+\\
+\rb0&\bb1&*&0&0&0
+\end{array}
+\right]
+\nonumber\\
+X^4 =&
+\left[
+\begin{array}{ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\\
+\rb0&\rb0&\rb0&\bb0&\bb1&0
+\\
+\rb0&\rb0&\bb0&\bb1&0&0
+\\
+\rb1&*&*&0&0&0
+\end{array}
+\right]
+\cup
+\left[
+\begin{array}{ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\\
+\rb0&\rb0&\rb0&\bb0&\bb1&0
+\\
+\rb0&\rb0&\bb1&*&0&0
+\\
+\rb0&\bb1&0&*&0&0
+\end{array}
+\right]
+\end{align}
+
+In general $X^{2k} = \bigsqcup_{|\lam|=r(n-r)-k} \scell \lam$,
+so 
+$X^{2r(n-r)-2}= \scell{(1,0,\dots,0)}$
 and 
-$X= X^{2r(n-r)}= \scell{(0^r)} = \gr r $
+$X= X^{2r(n-r)}= \scell{(0^r)} = \gr r $.
+
 
 \subsection{Column Operations and Young Diagrammes}
 %%%%%%%%
@@ -297,7 +437,6 @@ $X= X^{2r(n-r)}= \scell{(0^r)} = \gr r $
     \Lambda^I := (i_r -r,\dots, i_2 -2, i_1-1).
     \label{eq:set-young-bijection}
     \end{equation}
-In general $X^{2k} = \bigsqcup_{|\lam|=r(n-r)-k}$
 
 \begin{lem}\label{lem:scell-pivot}
     \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
@@ -581,7 +720,7 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
     $\svar \lam F_\bullet \cap \svar \mu G_\bullet$ 
     at the appropriate cohomological degree.
     In particular, we must choose the flags $F_\bullet$ and $G_\bullet$ such that the intersection is covered by open cells $\scell{\nu}H_\bullet$ of degree $2|\lam|+2|\mu|$, meaning the codimension of the cells is 
-    $|\nu|= r(n-r)- |\lam|-|\mu|$.
+    $|\nu|= |\lam|-|\mu|$.
 \end{rmk}
 
 \begin{dfn}
@@ -590,7 +729,7 @@ Two flags $F_\bullet$ and $G_\bullet$ on $\C^n$ are \emph{transerve} if for all 
 \end{dfn}
 
 \begin{ex}
-    The standard flag $E_\bullet$ and the opposite standard flag $\tilde E_\bullet$ are transverse.
+    The standard flag $E_\bullet$ and the reverse standard flag $\tilde E_\bullet$ are transverse.
     Indeed, for all $i$ we have 
     \[\spn\{e_1,\dots,e_i\} \cap \spn\{e_{n-i+1},\dots,e_{n}\}
     =\spn \{e_j : 1\leq j +i-n \leq 2i-n\}\]
