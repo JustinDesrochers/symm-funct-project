@@ -10,6 +10,27 @@
 \RequirePackage{mathbbol}
 \RequirePackage{float}
 
+%multiline comments
+\newcommand{\comment}[1]{}
+
+%for \smile 
+\usepackage[OT1]{fontenc}
+
+%for matrix highlighting
+\newcommand{\rb}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{2pt}%
+  \fcolorbox{red}{white}{$\displaystyle #1$}%
+  \endgroup
+}
+%\renewcommand{\rb}[1]{}
+\newcommand{\bb}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{2pt}%
+  \fcolorbox{blue}{white}{$\displaystyle #1$}%
+  \endgroup
+}
+
 % for young tableu - macros by arXiv:2303.01436
 \RequirePackage{ytableau}\newcommand{\cellsize}{12}
 \newlength{\cellsz} \setlength{\cellsz}{\cellsize\unitlength}
@@ -56,8 +77,6 @@
 %for fancy enums
 \RequirePackage[shortlabels]{enumitem}
 
-
-\newcommand{\comment}[1]{}
 
 % not very clever ref
 \newcommand{\prpref}[1]{Proposition~\ref{#1}}
