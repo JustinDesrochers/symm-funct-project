@@ -204,9 +204,9 @@ have indices $\lam_r , \lam_{r-1}, \dots, \lam_1 $.
 
 For example, we have 
 \begin{equation}
-    \scell_{0^r} = \gr r 
+    \scell{0^r} = \gr r 
     \qquad \text{and} \qquad
-    \scell_{(n-r)^r} = \{ \spn\{e_{n-r+1},\dots, e_n\}\}\,.
+    \scell{(n-r)^r} = \{ \spn\{e_{n-r+1},\dots, e_n\}\}\,.
 \end{equation}
 
 
@@ -239,8 +239,7 @@ inequalities in the definition of the Schubert variety are equalities.
 \subsection{The Grassmannian as a CW-complex}
 %%%%%%%%
 
-A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces $X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with $U\subseteq X$ open if and only if $U\cap X^k$ is open in $X^k$ for all $k\in \N$.
-Each $X^k$ is obtained from $X^{k-1}$ by 
+A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces $X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with $U\subseteq X$ open if and only if $U\cap X^k$ is open in $X^k$ for all $k\in \N$. 
 As a set $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each $e_\alpha^n$ homeomorphic to an open ball $S^n=\{x\in \R^n : \|x\| =1\}$.
 These cells are glued together along continuos maps $\phi^k_\alpha: \partial \bar e^k_\alpha \to X^{k-1}$ such that the closure $\bar e^k_\alpha$ is homeomorphic to the closed ball $S^n \cup \partial S^n$.
 
@@ -248,7 +247,9 @@ For the Grassmannian $X=\gr r$, the open cells are the Schubert cells.
 Since $\gr r$ is a complex manifold, there are no cells of odd dimension over the reals.
 \justin{do these as highlighted matrices instead}
 \begin{align}
-X^0 = \scell{(n-r)^r} & 
+X^0 =\scell{(n-r)^r} \qquad& 
+X^2 =\scell{(n-r,\dots,n-r,n-r-1)} &X^4 
+\nonumber\\
 \tableau{
 ~&~&~&~&\\
 ~&~&~&~&\\
@@ -256,8 +257,7 @@ X^0 = \scell{(n-r)^r} &
 ~&~&~&~&\\
 ~&~&~&~&\\
 ~&~&~&~&\\}
-\nonumber\\
-X^2 = \scell{(n-r,\dots,n-r,n-r-1)} & 
+&
 \tableau{
 ~&~&~&~&\\
 ~&~&~&~&\\
@@ -265,15 +265,14 @@ X^2 = \scell{(n-r,\dots,n-r,n-r-1)} &
 ~&~&~&~&\\
 ~&~&~&~&\\
 ~&~&~&\\}
-\nonumber\\
-X^4 =  &
+&
 \tableau{
 ~&~&~&~&\\
 ~&~&~&~&\\
 ~&~&~&~&\\
 ~&~&~&~&\\
 ~&~&~&~&\\
-~&~&\\} ~\cup~
+~&~&\\} \cup
 \tableau{
 ~&~&~&~&\\
 ~&~&~&~&\\
@@ -281,12 +280,11 @@ X^4 =  &
 ~&~&~&~&\\
 ~&~&~&\\
 ~&~&~&\\}
-\nonumber\\
-\vdots &\nonumber\\
-X^{2r(n-r)-2}= \scell{(1,0,\dots,0)} &\nonumber\\
-X= X^{2r(n-r)}= \scell{(0^r)} = \gr r &
 \end{align}
-
+In general $
+X^{2r(n-r)-2}= \scell{(1,0,\dots,0)}$
+and 
+$X= X^{2r(n-r)}= \scell{(0^r)} = \gr r $
 
 \subsection{Column Operations and Young Diagrammes}
 %%%%%%%%
