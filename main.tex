@@ -283,6 +283,70 @@ X^2 =\scell{(n-r,\dots,n-r,n-r-1)} &X^4
 \end{align}
 }
 
+\comment{
+\begin{ex}[fulton's convention standard flag]
+    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
+    Consider $\scell{(5,3,2,2,1)}E_\bullet$ in $\grof{5}{\C^12}$.
+    In the $i$-th row (from the top), 
+    the pivot column has column index $p_i=n-r-\lam_i+i$ (from the left).
+    In this case, the pivots are in columns $3,6,8,9,11$.
+    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+\[\left[\begin{array}{ccc|ccc|ccc|ccc}
+*   &*   &\bb1&\bb0&\bb0&\bb0&
+\bb0&\rb0&\rb0&\rb0&\rb0&\rb0
+\\
+*   &*   &0  &*   &*   &\bb1&
+\bb0&\bb0&\rb0&\rb0&\rb0&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &\bb1&\bb0&\rb0&\rb0&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &0   &\bb1&\bb0&\rb0&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &0   &0   &0   &\bb1&\rb0
+\end{array}\right]\]
+
+where the $*$s can be any complex number.
+There are $n-r-\lam_i$ stars in the $i$-th row.
+\end{ex}
+
+\begin{ex}[fulton's convention reverse flag]
+    Let $L_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
+    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
+    Consider $\scell{(5,3,2,2,1)}E_\bullet$ in $\grof{5}{\C^12}$.
+    In the $i$-th row (from the top), 
+    the pivot column has column index $i+\lam_{r+1-i}$ (from the left).
+
+    In this case, the pivots are in columns $2,4,5,7,10$.
+
+    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+\[\left[
+\begin{array}{ccc|ccc|ccc|ccc}
+\rb0&\bb1&  * &0   &*   &0   &
+0   &*  &*    &0   &*   &*
+\\
+\rb0&\rb0&\bb0&\bb1&*   &0   &
+0   &*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb1&
+0   &*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
+\bb1&*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
+\bb0&\bb0&\bb0&\bb1&*   &*
+\end{array}
+\right]\]
+where the $*$s can be any complex number.
+There are $n-r-\lam_i$ stars in the $i$-th row.
+
+
+\end{ex}
+}
+
 \begin{ex}[naughton's convention standard flag]
     Let $E_i = \spn\{e_{1},\dots,e_i\}$ be the standard flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
