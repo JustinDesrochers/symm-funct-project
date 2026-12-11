@@ -66,11 +66,35 @@ Approximation by interval-decomposables and interval resolutions of persistence 
 
 
 \begin{frame}{Grassmannian as a set}
-    
+\begin{dfn}
+\[
+    \gr r := \{ \text{subspace spaces } V\subseteq \C^n ~:~ r = \dim V \}.
+\]
+\end{dfn}
+\pause
+Write $V$ as the row space of an $r\times n$ matrix $M$. 
+
+Then $V$ is also the row space of $AM$, for all $A\in \gl\C^r$.
+
+\pause
+Thus, the Grassmannian is the set of orbits
+    \[
+    \gr r \cong \{ \gl \C^r \cdot M ~:~ M\in \mat_{r\times n} ~\text{of rank } r \}.
+\]
 \end{frame}
 
 \begin{frame}{Schubert Cells}
-    
+    Given $\gl \C^r \cdot M ~\in \gr r$, we can find the unique reduced row echelon of $M$.
+\begin{dfn}
+    For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n-r$ columns,
+
+the \emph{Schubert cell} $\scell{\lam}$
+is the set of all $\gl E \cdot M$ in $\gr r$ 
+
+such that the $i$th pivot column in the (bottom-right) reduced row echelon form of $M$ has
+$ n+i -\lam_i$.
+
+\end{dfn}
 \end{frame}
 
 \begin{frame}{Grassmannian is Disjoint Union of Schubert Cells}
@@ -96,21 +120,33 @@ Approximation by interval-decomposables and interval resolutions of persistence 
 \end{frame}
 
 \begin{frame}{Schubert Variety is Disjoint Union of Schubert Cells}
-    
+    The lexicographic order on partitions is 
+$\mu \supseteq \lam $ $\iff$ for all $i$, $\mu_i \geq \lam_i$.
 \begin{prp}
-    \label{prp:grass-union-of-scell}
     \[
     \svar \lam =
-    \bigsqcup_{\mu \leq_{lex} \lambda}
+    \bigsqcup_{\mu \supseteq \lambda}
     \scell\mu F_\bullet,
     \]
-    
+    is made up of cells of dimension ${r(n-r)-|\lam|}$.
 \end{prp}
-\justin{define lexicographic order}
 \end{frame}
 
 \begin{frame}{Intuition CW-complexs}
+    We give $\gr r$ the topological structure of a CW-complex.
+
+    \begin{dfn}[{\cite{hatcher}}]
+        
+A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces $X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with 
+
+\begin{itemize}
+    \item[(1)] $U\subseteq X$ open $\iff$ $U\cap X^k$ is open in $X^k$ for all $k\in \N$.
     
+    \item[(2)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each $e_\alpha^n$ homeomorphic to an open ball $S^n$.
+    \item[(3)] cells are glued together along continuos maps $\phi^k_\alpha: \partial \bar e^k_\alpha \to X^{k-1}$ 
+    \item[(4)] the closure $\bar e^k_\alpha$ is homeomorphic to the closed ball $S^n \cup \partial S^n$
+\end{itemize}
+    \end{dfn}
 \end{frame}
 
 \begin{frame}{Grassmanian as CW-complex}
@@ -128,10 +164,25 @@ Approximation by interval-decomposables and interval resolutions of persistence 
 \begin{frame}{Cohomology is boundaries mod cycles}
     
 \end{frame}
+
+\begin{frame}{Grassmannian Cohomology Basis}
+
+\begin{thm}[{\cite[Excercise~9.4.13]{fulton-young}}]
+    The classes $[\svar \lam]$ form a basis for the $\Z$-module
+    \[
+    H^*\gr r =
+    \bigoplus_{\lambda\subseteq(n-r)^r}
+    \Z[\svar \lambda],
+    \qquad
+    \deg[\svar \lambda]=2|\lambda|
+    \]
+\end{thm}
+\end{frame}
+
 \begin{frame}{Schur polynomials arise from schubert Varieties}
 \justin{How???
 probably giambelli's formula?}
-    
+
 \end{frame}
 
 \begin{frame}{Cup Product}
@@ -148,7 +199,7 @@ probably giambelli's formula?}
 \begin{frame}[allowframebreaks]{References}
 %\begin{frame}{References}
     \footnotesize
-    \bibliography{reference.bib}
+    \bibliography{bib.bib}
     \bibliographystyle{apalike}
 \end{frame}
 
