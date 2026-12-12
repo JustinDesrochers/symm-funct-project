@@ -148,43 +148,6 @@ such that $r+1-i+\lam_i$ is the pivot column in the row $i$ of the reduced row e
     \end{proof}
 \end{frame}
 
-\begin{frame}{Another Description of Schubert Cells}
-    e.g. $\scell{(5,3,2,2,1)}$ in $\grof{5}{\C^12}$ is $\gl\C^5$ orbits of
-    \[
-\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb0&\bb1&*   &*
-\\
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&*   &*   &0   &*   &*
-\\
-\rb0&\rb0&\rb0&\bb0&\bb1&*  &
-0   &*   &*   &0   &*   &*
-\\
-\rb0&\rb0&\bb0&\bb1&0   &*   &
-0   &*   &*   &0   &*   &*
-\\
-\rb0&\bb1&  * &0   &0   &*   &
-0   &*  &*    &0   &*   &*
-\end{array}
-\right]
-\qquad
-\begin{array}{cccccccc}
-\bb{~}&\bb{~}&\bb{~}&\bb{~}&\bb{5}&*&*\\
-\bb{~}&\bb{~}&\bb{3}&*&*&*&*\\
-\bb{~}&\bb{2}&*&*&*&*&*\\
-\bb{~}&\bb{2}&*&*&*&*&*\\
-\bb{1}&*&*&*&*&*&*\\
-\end{array}
-\]
-
-Let $L_i :=\spn\{e_{n-i+1},\dots,e_n\}$ be the span of the last $i$ standard basis vectors for $\C^n$.
-    \begin{align}
-        \scell\lam F_\bullet & = 
-    \{V\in \gr r:\, i= \dim(V \cap L_i) \text{ for } 1\leq i\leq r\}.
-    \end{align}
-\end{frame}
 
 \begin{frame}{schubert Varieties}
 \end{frame}
@@ -325,4 +288,47 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
     \bibliographystyle{apalike}
 \end{frame}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{Another Description of Schubert Cells}
+    e.g. $\scell{(5,3,2,2,1)}$ in $\grof{5}{\C^12}$ is $\gl\C^5$ orbits of
+    \[
+\left[
+\begin{array}{ccc|ccc|ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
+\bb0&\bb0&\bb0&\bb1&*   &*
+\\
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
+\bb1&*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\rb0&\bb0&\bb1&*  &
+0   &*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\bb0&\bb1&0   &*   &
+0   &*   &*   &0   &*   &*
+\\
+\rb0&\bb1&  * &0   &0   &*   &
+0   &*  &*    &0   &*   &*
+\end{array}
+\right]
+\qquad
+\begin{array}{cccccccc}
+\bb{~}&\bb{~}&\bb{~}&\bb{~}&\bb{5}&*&*\\
+\bb{~}&\bb{~}&\bb{3}&*&*&*&*\\
+\bb{~}&\bb{2}&*&*&*&*&*\\
+\bb{~}&\bb{2}&*&*&*&*&*\\
+\bb{1}&*&*&*&*&*&*\\
+\end{array}
+\]
+
+$L_i :=\spn\{e_{n-i+1},\dots,e_n\}$ is the span of the last $i$ standard basis vectors for $\C^n$.
+    \begin{align}
+        \scell\lam F_\bullet & = 
+    \{V\in \gr r:\, i= \dim(V \cap L_{n-r+i - \lam_i}) \text{ for } 1\leq i\leq r\}.
+    \end{align}
+
+    $n-r+i - \lam_i$ is the $i$-th pivot column from the left
+    
+    \justin{maybe cut this}
+\end{frame}
 \end{document} 
