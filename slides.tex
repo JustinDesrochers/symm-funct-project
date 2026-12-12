@@ -19,17 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \title[
 % Text entered here will appear in the bottom middle
-]{Relative Homological Algebra}
+]{Grassmannian Cohomology and Schur Functions}
 
 \subtitle{}
 
 \author[
 % Text entered here will appear in the bottom left corner
 ]{
-    Justin Desrochers
+    Justin 
 }
 
-\institute{}
+\institute{Math 728 - Universit\'e de Sherbrooke}
 \date{\today}
 
 
@@ -49,20 +49,6 @@
 %%%%%%%%%%%%%%%%%% CONTENT %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\begin{frame}{abstract 3}
-    The representation theory of posets holds great potential for applications in topological data analysis. In traditional persistent homology, a data set is associated with a representation M of a type A\_n poset, and topological information is extracted from the indecomposable summands of M. However, in data sets with varying densities or time dependence, it is natural to consider two-dimensional grid posets.
-
-Two-dimensional grid posets typically have wild representation type, and representations arising from data often exhibit complicated indecomposable summands. Rather than focusing directly on indecomposable modules, we seek to approximate representations using sequences of simpler, well-understood ones.
-
-A relative projective resolution of a representation M expresses it as part of a sequence of more tractable modules, analogous to projective resolutions in classical homological algebra. These resolutions offer insights into the structure of M without requiring a full decomposition into indecomposables.
-
-In this presentation, we introduce the theory of resolutions and approximations in the context grid posets. We demonstrate that the relative global dimension can be computed using Auslander-Reiten theory. Along the way, we highlight foundational techniques in representation theory, including projectivization, relative simple modules, and relative homological algebra.
-Emphasis is placed on a well-behaved subclass of representations known as spread modules.
-
-This presentation is based on the article: 
-Approximation by interval-decomposables and interval resolutions of persistence modules by Asashiba, Escolar, Nakashima,and Yoshiwaki.
-\end{frame}
-
 
 
 \begin{frame}{Grassmannian as a set}
@@ -71,6 +57,13 @@ Approximation by interval-decomposables and interval resolutions of persistence 
     \gr r := \{ \text{subspace spaces } V\subseteq \C^n ~:~ r = \dim V \}.
 \]
 \end{dfn}
+
+\begin{example}
+If $r=1$, then $\gr 1$ is the set of lines through the origin. i.e.
+%This is the $n$-dimension complex projective space is
+\[ \gr 1 \cong~ \mathbb{P}^n ~= \frac{\C^{n+1}\setminus \vec{0}}{\vec x \sim c\vec x}\]
+\end{example}
+
 \pause
 Write $V$ as the row space of an $r\times n$ matrix $M$. 
 
@@ -84,7 +77,7 @@ Thus, the Grassmannian is the set of orbits
 \end{frame}
 
 \begin{frame}{Schubert Cells}
-    Given $\gl \C^r \cdot M ~\in \gr r$, we can find the unique (bottom-right) reduced row echelon of $M$.
+    Given and orbit $\gl \C^r \cdot M $ in $ \gr r$, we can find the unique (bottom-right) reduced row echelon of $M$.
 
     e.g. $r=5$, $n-r = 12 -5=7$
     \[
@@ -118,7 +111,7 @@ Thus, the Grassmannian is the set of orbits
 $\lam_i=$ distance from the left staircase to the pivot in row $i$ 
 
 \pause
-\begin{dfn}
+\begin{dfn}[{\cite[Def. 2.6]{naughton}}]
     Let $\lam=(\lam_1,\lam_2,\dots)$ be a Young diagram in the $r\times (n-r)$ grid.
 
 The \emph{Schubert cell}
@@ -136,7 +129,7 @@ such that $r+1-i+\lam_i$ is the pivot column in the row $i$ of the reduced row e
     The Grassmannian admits a decomposition into Schubert cells:
     \[
     \gr r=
-    \bigsqcup_{\lambda\subseteq(n-r)^r}
+    \bigsqcup_{\lambda\subseteq r\times(n-r)}
     \scell\lam F_\bullet,
     \]
     where the union ranges over all partitions with at most $r$ rows
@@ -149,7 +142,8 @@ such that $r+1-i+\lam_i$ is the pivot column in the row $i$ of the reduced row e
 \end{frame}
 
 
-\begin{frame}{schubert Varieties}
+\begin{frame}{Schubert Varieties}
+
 \end{frame}
 
 \begin{frame}{Schubert Variety is Disjoint Union of Schubert Cells}
@@ -204,7 +198,7 @@ A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces $X^0 \subse
     The classes $[\svar \lam]$ form a basis for the $\Z$-module
     \[
     H^*\gr r =
-    \bigoplus_{\lambda\subseteq(n-r)^r}
+    \bigoplus_{\lambda\subseteq r\times(n-r)}
     \Z[\svar \lambda],
     \qquad
     \deg[\svar \lambda]=2|\lambda|
@@ -263,12 +257,12 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
     \cite[Theorem~7.17]{3264EH}
     We have a graded ring isomorphism
     \[
-    H^*\cogr k\C^n \cong 
-    \frac{\Lambda}{\langle s_\lam : \lam \not\subseteq (n-r)^r\rangle}
+    H^*\gr r \cong 
+    \frac{\Lambda}{\langle s_\lam : \lam \not\subseteq r\times(n-r)\rangle}
     \qquad\text{via}\qquad
     [\svar\lam] \mapsto s_\lam
     \,.\]
-    %$H^*\cogr k\C^n \cong \Lambda/I(n,k)$
+    %$H^*\gr r \cong \Lambda/I(n,k)$
     %where
     %\[I(n,k) = \langle h_i, e_j ~:~ ???? \rangle\] 
 \end{thm}
@@ -291,7 +285,7 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{frame}{Another Description of Schubert Cells}
-    e.g. $\scell{(5,3,2,2,1)}$ in $\grof{5}{\C^12}$ is $\gl\C^5$ orbits of
+    e.g. $\scell{(5,3,2,2,1)}$ in $\grof{5}{\C^{12}}$ is $\gl\C^5$ orbits of
     \[
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
