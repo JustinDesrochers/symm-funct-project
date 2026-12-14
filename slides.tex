@@ -144,6 +144,44 @@ such that $r+1-i+\lam_i$ is the pivot column in the row $i$ of the reduced row e
 
 
 \begin{frame}{Schubert Varieties}
+\begin{dfn}
+The closure of $\scell\lam$ is the \emph{Schubert Variety} $\svar\lam$.
+
+$\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater than} $r+1-i+\lam_i$
+\end{dfn}
+
+    e.g. $r=5$, $n-r = 12 -5=7$
+
+    Then $M$ has rank $r$ and is row equivalent to 
+    \[
+\left[
+\begin{array}{ccc|ccc|ccc|ccc}
+\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
+\bb0&\bb0&\bb0&\bb*&\wb*&*
+\\
+\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
+\bb*&\wb*&\wb*&*   &\wb*&*
+\\
+\rb0&\rb0&\rb0&\bb0&\bb*&*  &
+*   &\wb*&\wb*&*   &\wb*&*
+\\
+\rb0&\rb0&\bb0&\bb*&*   &\wb*&
+*   &\wb*&\wb*&*   &\wb*&*
+\\
+\rb0&\bb*&  * &*   &*   &\wb*&
+*   &*  &*    &*   &\wb*&*
+\end{array}
+\right]
+\qquad
+\begin{array}{cccccccc}
+\bb~&\bb~&\bb~&\bb~&\bb5&\wb*&\wb*\\
+\bb~&\bb~&\bb3&\wb*&\wb*&\wb*&\wb*\\
+\bb~&\bb2&\wb*&\wb*&\wb*&\wb*&*\\
+\bb~&\bb2&\wb*&\wb*&\wb*&\wb*&*\\
+\bb{1}&\wb*&\wb*&\wb*&\wb*&\wb*&\wb*\\
+\end{array}
+\]
+{\color{blue}$\lam_i\leq$} distance from the left staircase to the pivot in row $i$ 
 
 \end{frame}
 
@@ -391,57 +429,57 @@ M =
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
 \rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb1&\wb*&0   &\bb1&\rb0
+\bb0&\bb0&\bb*&\wb*&*   &\bb*&\rb0
 \\
 \rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&\wb*&0   &\wb*&\bb1&\rb0&\rb0
+\bb*&\wb*&*   &\wb*&\bb*&\rb0&\rb0
 \\
-\rb0&\rb0&\bb0&\bb1&*   &0   &\wb*&\bb1&
+\rb0&\rb0&\bb0&\bb*&*   &*   &\wb*&\bb*&
 \bb0&\rb0&\rb0&\rb0
 \\
-\rb0&\bb0&\bb1&\wb0&\wb*&\bb1&\bb0&
+\rb0&\bb0&\bb*&\wb*&\wb*&\bb*&\bb0&
 \bb0&\rb0&\rb0&\rb0&\rb0
 \end{array}
 \right]
 & \quad 
 \begin{array}{cccccccc}
-\bb~&\bb~&\bb~&\bb~&\wb*&\bb~\\
-\bb~&\bb~&\bb\lam&\wb*&\wb*&\bb~\\
-\bb~&\bb~&*&*&\bb{\tilde\mu}&\bb~\\
-\bb~&\bb~&\wb*&\bb~&\bb~&\bb~\\
+\bb~&\bb~&\bb~&\bb~&\wb*&\wb*&\bb~\\
+\bb~&\bb~&\bb\lam&\wb*&\wb*&\wb*&\bb~\\
+\bb~&\bb~&*&\wb*&*&\bb{\tilde\mu}&\bb~\\
+\bb~&\bb~&\wb*&\wb*&\bb~&\bb~&\bb~\\
 \end{array}
 \\
-\scell{\lam}:
+\svar{\lam}:
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
 \rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb1&\wb*&\wb*&\wb*&\wb*
+\bb0&\bb0&\bb*&\wb*&\wb*&\wb*&\wb*
 \\
 \rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&\wb*&0   &\wb*&\wb*&\wb*&\wb*
+\bb*&\wb*&*   &\wb*&\wb*&\wb*&\wb*
 \\
-\rb0&\rb0&\bb0&\bb1&*  &
-0   &\wb*&0   &\wb*&\wb*&\wb*&\wb*
+\rb0&\rb0&\bb0&\bb*&*  &
+*   &\wb*&*   &\wb*&\wb*&\wb*&\wb*
 \\
-\rb0&\bb0&\bb1&\wb0&\wb*&
-0   &\wb*&0   &\wb*&\wb*&\wb*&\wb*
+\rb0&\bb0&\bb*&\wb*&\wb*&
+*   &\wb*&*   &\wb*&\wb*&\wb*&\wb*
 \end{array}
 \right]
 & 
 \\
-\tscell{\mu}:
+\tsvar{\mu}:
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
-\wb*&\wb*&\wb*&\wb*&\wb*&0   &\wb*&0   &
-\wb*&0   &\bb1&\rb0
+\wb*&\wb*&\wb*&\wb*&\wb*&*   &\wb*&*   &
+\wb*&*   &\bb*&\rb0
 \\
-\wb*&\wb*&\wb*&\wb*&\wb*&0   &\wb*&0   &
-\wb*&\bb1&\rb0&\rb0
+\wb*&\wb*&\wb*&\wb*&\wb*&*   &\wb*&*   &
+\wb*&\bb*&\rb0&\rb0
 \\
-\wb*&\wb*&\wb*&\wb*&\wb*&0   &\wb*&\bb1&
+\wb*&\wb*&\wb*&\wb*&\wb*&*   &\wb*&\bb*&
 \bb0&\rb0&\rb0&\rb0
 \\
-\wb*&\wb*&\wb*&\wb*&\wb*&\bb1&\bb0&
+\wb*&\wb*&\wb*&\wb*&\wb*&\bb*&\bb0&
 \bb0&\rb0&\rb0&\rb0&\rb0
 \end{array}
 \right]
