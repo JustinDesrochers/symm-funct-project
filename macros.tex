@@ -24,11 +24,16 @@
   \fcolorbox{red}{white}{$\displaystyle #1$}%
   \endgroup
 }
-%\renewcommand{\rb}[1]{}
 \newcommand{\bb}[1]{%
   \begingroup
   \setlength{\fboxsep}{2pt}%
   \fcolorbox{blue}{white}{$\displaystyle #1$}%
+  \endgroup
+}
+\newcommand{\wb}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{2pt}%
+  \fcolorbox{white}{white}{$\displaystyle #1$}%
   \endgroup
 }
 
