@@ -40,6 +40,8 @@
 \setbeamertemplate{footline}{} 
 \begin{frame}
   \titlepage
+
+  Slides and final paper will be available on \url{https://github.com/JustinDesrochers/symm-funct-project}
 \end{frame}
 }
 \addtocounter{framenumber}{-1}
@@ -349,26 +351,24 @@ $\svar \lam \cap \tsvar \mu$
 \end{frame}
 
 
-\begin{frame}{Rotated matrices}
-%$\Tilde M$ is the matrix obtained from $M$ by reversing each column, then reversing each row.
-    $\tilde M$ is the $180^\circ$ rotation of a matrix $M$.
-    $\tilde \lam$ is the $180^\circ$ rotation of a Young diagram $\lam$.
-\hspace{.5cm} e.g. $\lam=(5,3,2,2)$, $r=4$, $n=11$
+
+\begin{frame}{Reversed Schubert Cells}
+e.g. $\lam=(5,3,2,2)$, $r=4$, $n=11$
 \begin{align*}
 M=
 \left[
 \begin{array}{ccc|ccc|ccc|cc}
 \rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb1&\wb*&\wb*&*
+\bb0&\bb0&\bb0&\bb1&\wb*&\wb*
 \\
 \rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&\wb*&0   &\wb*&\wb*&*
+\bb1&\wb*&*   &\wb0&\wb*&*
 \\
 \rb0&\rb0&\bb0&\bb1&*  &
-0   &\wb*&0   &\wb*&\wb*&*
+0   &\wb*&*   &\wb0&\wb*&*
 \\
 \rb0&\bb0&\bb1&\wb*&\wb*&
-0   &\wb*&0   &\wb*&\wb*&*
+0   &\wb*&*   &\wb0&\wb*&*
 \end{array}
 \right]
 &\quad \lambda =
@@ -381,92 +381,18 @@ M=
 \\
 \Tilde M =
 \left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\wb*&\wb*&0   &\wb*&\wb*&0   &
-\wb*&0   &\bb1&\bb0&\rb0
-\\
-\wb*&\wb*&0   &\wb*&\wb*&0   &
-\wb*&\bb1&\bb0&\rb0&\rb0
-\\
-\wb*&\wb*&0  &\wb*&\wb*&\bb1&
-\bb0&\bb0&\rb0&\rb0&\rb0
-\\
-\wb*&\wb*&\bb1&\bb0&\bb0&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-& \quad \tilde \lambda ~=~
-\begin{array}{ccccccc}
-    *&\wb*&\wb*&\wb*&\wb*&\bb~&\bb~\\
-    *&\wb*&\wb*&\wb*&\wb*&\bb~&\bb~\\
-    *&\wb*&\wb*&*&\bb~&\bb~&\bb~\\
-    *&*&\bb~&\bb~&\bb~&\bb~&\bb~\\
-\end{array}
-\end{align*}
-\pause
-i.e
-\[
-\tilde M= 
-\left[\begin{smallmatrix}
-    &&1\\
-    &\iddots&\\
-    1&&
-\end{smallmatrix}\right]_{r\times r}
-\cdot M\cdot
-\left[\begin{smallmatrix}
-    &&1\\
-    &\iddots&\\
-    1&&
-\end{smallmatrix}\right]_{n\times n}
-\]
-\end{frame}
-
-\begin{frame}{Rotated Schubert Cells}
-
-%$\Tilde M$ is the matrix obtained from $M$ by reversing each column, then reversing each row.
-    $\tilde M$ is the $180^\circ$ rotation of a matrix $M$.
-    $\tilde \lam$ is the $180^\circ$ rotation of a Young diagram $\lam$.
-
-    e.g. $\lam=(5,3,2,2)$, $r=4$, $n=11$
-\begin{align*}
-M=
-\left[
 \begin{array}{ccc|ccc|ccc|cc}
-\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb1&\wb*&\wb*&*
+\wb*&\wb*&*&0   &\wb*&\wb*&0   &
+\wb*&0   &\bb1&\bb0
 \\
-\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&\wb*&0   &\wb*&\wb*&*
+\wb*&\wb*&*&0   &\wb*&\wb*&0   &
+\wb*&\bb1&\bb0&\rb0
 \\
-\rb0&\rb0&\bb0&\bb1&*  &
-0   &\wb*&0   &\wb*&\wb*&*
+\wb*&\wb*&*&0  &\wb*&\wb*&\bb1&
+\bb0&\bb0&\rb0&\rb0
 \\
-\rb0&\bb0&\bb1&\wb*&\wb*&
-0   &\wb*&0   &\wb*&\wb*&*
-\end{array}
-\right]
-&\quad \lambda =
-\begin{array}{cccccccc}
-\bb~&\bb~&\bb~&\bb~&\bb5&\wb*&\wb*\\
-\bb~&\bb~&\bb3&\wb*&\wb*&\wb*&\wb*\\
-\bb~&\bb2&\wb*&\wb*&\wb*&\wb*&*\\
-\bb~&\bb2&\wb*&\wb*&\wb*&\wb*&*\\
-\end{array}
-\\
-\Tilde M =
-\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\wb*&\wb*&0   &\wb*&\wb*&0   &
-\wb*&0   &\bb1&\bb0&\rb0
-\\
-\wb*&\wb*&0   &\wb*&\wb*&0   &
-\wb*&\bb1&\bb0&\rb0&\rb0
-\\
-\wb*&\wb*&0  &\wb*&\wb*&\bb1&
-\bb0&\bb0&\rb0&\rb0&\rb0
-\\
-\wb*&\wb*&\bb1&\bb0&\bb0&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0
+\wb*&\wb*&*&\bb1&\bb0&\bb0&\bb0&
+\bb0&\rb0&\rb0&\rb0
 \end{array}
 \right]
 & \quad \tilde \lambda ~=~
@@ -481,7 +407,7 @@ M=
 \begin{dfn}
     %Let $\lam=(\lam_1,\lam_2,\dots)$ be a Young diagram in the $r\times (n-r)$ grid.
 
-The \emph{rotated Schubert cell}
+The \emph{Reversed Schubert cell}
 is the subset $\tscell{\lam} \subseteq\gr r$ such that 
 
 \[\gl \C^r \cdot \tilde M ~\in~ \tscell \lam
@@ -499,18 +425,18 @@ $M$ is row equivalent to
 \begin{align*}
 M =
 \left[
-\begin{array}{ccc|ccc|ccc|ccc}
+\begin{array}{ccc|ccc|ccc|cc}
 \rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb*&\wb*&*   &\bb*&\rb0
+\bb0&\bb0&\bb*&\wb*&*   &\bb*
 \\
 \rb0&\rb0&\rb0&\bb0&\bb0&
-\bb*&\wb*&*   &\wb*&\bb*&\rb0&\rb0
+\bb*&\wb*&*   &\wb*&\bb*&\rb0
 \\
 \rb0&\rb0&\bb0&\bb*&*   &*   &\wb*&\bb*&
-\bb0&\rb0&\rb0&\rb0
+\bb0&\rb0&\rb0
 \\
 \rb0&\bb0&\bb*&\wb*&\wb*&\bb*&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0
+\bb0&\rb0&\rb0&\rb0
 \end{array}
 \right]
 & \quad 
@@ -525,36 +451,36 @@ M =
 \\
 \svar{\lam}:
 \left[
-\begin{array}{ccc|ccc|ccc|ccc}
+\begin{array}{ccc|ccc|ccc|cc}
 \rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb*&\wb*&\wb*&\wb*&\wb*
+\bb0&\bb0&\bb*&\wb*&\wb*&\wb*
 \\
 \rb0&\rb0&\rb0&\bb0&\bb0&
-\bb*&\wb*&*   &\wb*&\wb*&\wb*&\wb*
+\bb*&\wb*&*   &\wb*&\wb*&\wb*
 \\
 \rb0&\rb0&\bb0&\bb*&*  &
-*   &\wb*&*   &\wb*&\wb*&\wb*&\wb*
+*   &\wb*&*   &\wb*&\wb*&\wb*
 \\
 \rb0&\bb0&\bb*&\wb*&\wb*&
-*   &\wb*&*   &\wb*&\wb*&\wb*&\wb*
+*   &\wb*&*   &\wb*&\wb*&\wb*
 \end{array}
 \right]
 & 
 \\
 \tsvar{\mu}:
 \left[
-\begin{array}{ccc|ccc|ccc|ccc}
+\begin{array}{ccc|ccc|ccc|cc}
 \wb*&\wb*&\wb*&\wb*&\wb*&*   &\wb*&*   &
-\wb*&*   &\bb*&\rb0
+\wb*&*   &\bb*
 \\
 \wb*&\wb*&\wb*&\wb*&\wb*&*   &\wb*&*   &
-\wb*&\bb*&\rb0&\rb0
+\wb*&\bb*&\rb0
 \\
 \wb*&\wb*&\wb*&\wb*&\wb*&*   &\wb*&\bb*&
-\bb0&\rb0&\rb0&\rb0
+\bb0&\rb0&\rb0
 \\
 \wb*&\wb*&\wb*&\wb*&\wb*&\bb*&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0
+\bb0&\rb0&\rb0&\rb0
 \end{array}
 \right]
 &
@@ -562,63 +488,6 @@ M =
 \end{frame}
 
 
-\begin{frame}{Parameterizing $~[\svar \lam \cap \tsvar \mu] 
-~\in H^{2|\lam|+2|\mu|}(\gr r)$}
-\justin{new}
-    $k=5$,$|\lam|=4+3+2+2=11 $, so
-$r(n-r)-|\lam|-5=28-11-5 = 12 =|\mu|$
-
-\begin{align*}
-M =
-\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb*&\gb*&\gb0&\rb0
-\\
-\rb0&\rb0&\rb0&\bb0&\bb0&\bb*&
-\wb*&\gb*&\gb0&\rb0&\rb0
-\\
-\rb0&\rb0&\bb0&\bb*&\gb*&\gb0&
-\gb0&\gb0&\rb0&\rb0&\rb0
-\\
-\rb0&\bb0&\bb*&\gb*&\gb0&\gb0&
-\gb0&\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-\\
-\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb*&*&\gb*&\gb0
-\\
-\rb0&\rb0&\rb0&\bb0&\bb0&\bb*&
-\wb*&\wb*&\gb*&\gb0&\rb0
-\\
-\rb0&\rb0&\bb0&\bb*&*&\gb*&\gb0&
-\gb0&\gb0&\rb0&\rb0
-\\
-\rb0&\bb0&\bb*&*&\gb*&\gb0&\gb0&
-\gb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-\\
-\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb0&\gb0&\bb1&\rb0
-\\
-\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb*&\wb*&\wb*&\bb1&\rb0&\rb0
-\\
-\rb0&\rb0&\bb0&\bb*&*   &\wb*&\bb1&
-\bb0&\rb0&\rb0&\rb0
-\\
-\rb0&\bb0&\bb*&\wb*&\bb*&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-\end{align*}
-\end{frame}
 
 \begin{frame}{Cohomology Generated by Schur Functions}
     
@@ -726,71 +595,74 @@ for all $|\mu|= r(n-r)-|\lam| -|(k)|$
     Otherwise 
     $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \,=\emptyset$
 \end{thm}
-If $|\mu| = r(n-r) -k - |\lam|$, then 
-the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes
+%If $|\mu| = r(n-r) -k - |\lam|$, then the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes
+
+\begin{example}[{$n=12$, $r=4$, $\lam=(4,3,2,2)$, $\mu = (4,4,2,2)$ }]
+    we have $r(n-r)-|\lam|-|\mu|=28-11-12 =5=k$
+\end{example}
+
+    \begin{align*}
+    \tsvar{\mu} \cap \svar\lam =
+    \left[
+    \begin{array}{ccc|ccc|ccc|ccc}
+    \rb0&\rb0&\rb0&\rb0&\bb0&
+    \bb0&\bb0&\bb*&*&\gb*&\gb0
+    \\
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb*&
+    \wb*&\wb*&\gb*&\gb0&\rb0
+    \\
+    \rb0&\rb0&\bb0&\bb*&*&\gb*&\gb0&
+    \gb0&\gb0&\rb0&\rb0
+    \\
+    \rb0&\bb0&\bb*&*&\gb*&\gb0&\gb0&
+    \gb0&\rb0&\rb0&\rb0
+    \end{array}
+    \right]
+    \end{align*}
+$\gl\C^r M \in \svar{(k)}$ $\iff$ the pivot in the top row is right of $r+1-1+k =9$. 
+
+Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \neq \emptyset$
 \end{frame}
 
-% proof pieri's
-\begin{frame}{Can't Overlap}
-    \begin{lem}
-        If $\lam$ and $\tilde \mu$ overlap, then $\svar\lam \cap \tsvar\mu = \emptyset$.
-    \end{lem}
-    If there is overlap, then some row would not a pivot, contradicting rank$M=r$.
-    e.g. $k=3$
-\begin{align*}
-\svar{\lam}:
-\left[
-\begin{array}{ccc|ccc|cc}
-\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb*&\wb*
-\\
-\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb*&\wb*&*   
-\\
-\rb0&\rb0&\bb0&\bb*&*  &
-*   &\wb*&*   
-\\
-\rb0&\bb0&\bb*&\wb*&\wb*&
-*   &\wb*&*   
-\end{array}
-\right]
-& 
-\\
-\tsvar{\mu}:
-\left[
-\begin{array}{ccc|ccc|cc}
-\wb*&\wb0&\wb*&*   &
-\wb*&\wb*&\wb0&\rb1
-\\
-\wb*&\wb0&\wb*&*   &
-\wb*&\wb*&\rb1&\rb0
-\\
-\wb*&\wb0&*   &\wb*&
-\wb*&\rb1&\rb0&\rb0
-\\
-\wb*&\gb1&\gb0&\gb0&
-\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-&
-\\\svar{\lam}:
-\left[
-\begin{array}{ccc|ccc|cc}
-\rb0&\rb0&\rb0&\rb0&
-\bb0&\bb0&\bb0&\rb1
-\\
-\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\rb1&\rb0  
-\\
-\rb0&\rb0&\bb0&\bb*&
-*   &\rb1&\rb0&\rb0  
-\\
-\rb0&\gb{????}&\gb0&\gb0&
-\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-\end{align*}
+
+\begin{frame}
+    \begin{thm}[{\cite[Eq.~5.16]{macdonald}}]
+    Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
+    Suppose $|\mu|= r(n-r)-|\lam| -|(k)|$ 
+    Then 
+    \[\tsvar{\mu} \cap \svar\lam \cap \svar{(k)}\]
+    contains 1 point if the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
+
+    Otherwise 
+    $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \,=\emptyset$
+\end{thm}
+%If $|\mu| = r(n-r) -k - |\lam|$, then the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes
+
+\begin{example}[{$\mu = (6,3,1,0)$,$\lam=(4,3,2,2)$}]
+    we have $r(n-r)-|\lam|-|\mu|=28-11-10 =7=k$
+\end{example}
+
+    \begin{align*}
+    \tsvar{\mu} \cap \svar\lam =
+    \left[
+    \begin{array}{ccc|ccc|ccc|ccc}
+    \rb0&\rb0&\rb0&\rb0&\bb0&
+    \bb0&\bb0&\bb*&*&\wb*&\gb*
+    \\
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb*&
+    \wb*&\wb*&\wb*&\gb0&\rb0
+    \\
+    \rb0&\rb0&\bb0&\bb*&*&\wb*&\gb*&\gb0&\gb0&\rb0&\rb0
+    \\
+    \rb0&\bb0&\gb*&\gb*&\gb*&\gb0&\gb0&\gb0&\rb0&\rb0&\rb0
+    \end{array}
+    \right]
+    \end{align*}
+$\gl\C^r M \in \tsvar{(k)}$ $\iff$ the pivot in the bottom row the far right, which is impossible
+
+Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} = \emptyset$
 \end{frame}
+
 
 \begin{frame}[allowframebreaks]{References}
 %\begin{frame}{References}
@@ -873,4 +745,69 @@ e.g.
 \[C^{2k+1}\gr r =0\]
 
 \end{frame}
+
+
+
+% proof pieri's
+\begin{frame}{Can't Overlap}
+    \begin{lem}
+        If $\lam$ and $\tilde \mu$ overlap, then $\svar\lam \cap \tsvar\mu = \emptyset$.
+    \end{lem}
+    If there is overlap, then some row would not a pivot, contradicting rank$M=r$.
+    e.g. $k=3$
+\begin{align*}
+\svar{\lam}:
+\left[
+\begin{array}{ccc|ccc|cc}
+\rb0&\rb0&\rb0&\rb0&\bb0&
+\bb0&\bb*&\wb*
+\\
+\rb0&\rb0&\rb0&\bb0&\bb0&
+\bb*&\wb*&*   
+\\
+\rb0&\rb0&\bb0&\bb*&*  &
+*   &\wb*&*   
+\\
+\rb0&\bb0&\bb*&\wb*&\wb*&
+*   &\wb*&*   
+\end{array}
+\right]
+& 
+\\
+\tsvar{\mu}:
+\left[
+\begin{array}{ccc|ccc|cc}
+\wb*&\wb0&\wb*&*   &
+\wb*&\wb*&\wb0&\rb1
+\\
+\wb*&\wb0&\wb*&*   &
+\wb*&\wb*&\rb1&\rb0
+\\
+\wb*&\wb0&*   &\wb*&
+\wb*&\rb1&\rb0&\rb0
+\\
+\wb*&\gb1&\gb0&\gb0&
+\rb0&\rb0&\rb0&\rb0
+\end{array}
+\right]
+&
+\\\svar{\lam}:
+\left[
+\begin{array}{ccc|ccc|cc}
+\rb0&\rb0&\rb0&\rb0&
+\bb0&\bb0&\bb0&\rb1
+\\
+\rb0&\rb0&\rb0&\bb0&
+\bb0&\bb0&\rb1&\rb0  
+\\
+\rb0&\rb0&\bb0&\bb*&
+*   &\rb1&\rb0&\rb0  
+\\
+\rb0&\gb{????}&\gb0&\gb0&
+\rb0&\rb0&\rb0&\rb0
+\end{array}
+\right]
+\end{align*}
+\end{frame}
+
 \end{document} 
