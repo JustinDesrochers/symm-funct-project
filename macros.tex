@@ -3,9 +3,11 @@
 \RequirePackage{amssymb, amstext, amsthm, amscd, amsmath,color}
 \RequirePackage{mathtools}
 \RequirePackage{hyperref}
+
+
 \RequirePackage{xcolor}
 \definecolor{darkgreen}{rgb}{0,0.45,0}
-\hypersetup{colorlinks,urlcolor=blue,citecolor=darkgreen,linkcolor=darkgreen,linktocpage}
+\hypersetup{colorlinks,urlcolor=red,citecolor=red,linkcolor=red,linktocpage}
 
 \RequirePackage{mathbbol}
 \RequirePackage{float}
@@ -18,10 +20,11 @@
 \usepackage[OT1]{fontenc}
 
 %for matrix highlighting
+\definecolor{MediumRed}{rgb}{0.925, 0.345, 0.345}
 \newcommand{\rb}[1]{%
   \begingroup
   \setlength{\fboxsep}{2pt}%
-  \fcolorbox{red}{white}{$\displaystyle #1$}%
+  \fcolorbox{red}{MediumRed}{$\displaystyle #1$}%
   \endgroup
 }
 \newcommand{\bb}[1]{%
