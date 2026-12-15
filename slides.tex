@@ -116,10 +116,10 @@ $\lam_i=$ distance from the left staircase to the pivot in row $i$
 \begin{dfn}[{\cite[Def. 2.6]{naughton}}]
     Let $\lam=(\lam_1,\lam_2,\dots)$ be a Young diagram in the $r\times (n-r)$ grid.
 
-The \emph{Schubert cell}
+The \textbf{Schubert cell}
 is the subset $\scell{\lam} \subseteq\gr r$ of all $\gl \C^r \cdot M$ 
 
-such that $r+1-i+\lam_i$ is the pivot column in the row $i$ of the reduced row echelon form of $M$
+such that $r+1-i+\lam_i$ is the pivot column in row $i$ of the RREF of $M$
 
 \end{dfn}
 \end{frame}
@@ -136,22 +136,20 @@ such that $r+1-i+\lam_i$ is the pivot column in the row $i$ of the reduced row e
     \bigsqcup_{\lambda\subseteq r\times(n-r)}
     \scell\lam ,
     \]
-    where the union ranges over all partitions with at most $r$ rows
-    and at most $n-r$ columns.
+    %where the union ranges over all partitions with at most $r$ rows
+    %and at most $n-r$ columns.
 \end{prp}
 
 \begin{proof}
         Every matrix has a unique RREF
     \end{proof}
 
-    
-    We give $\gr r$ the topological structure of a CW-complex.
 \end{frame}
 
 
 \begin{frame}{Schubert Varieties}
 \begin{dfn}
-The \emph{Schubert Variety} $\svar\lam$ is the closure of $\scell\lam$.
+The \textbf{Schubert Variety} $\svar\lam$ is the closure of $\scell\lam$.
 
 $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater than} $r+1-i+\lam_i$
 \end{dfn}
@@ -194,7 +192,7 @@ $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater th
 
 \begin{frame}{Schubert varieties- Example 2}
     \begin{dfn}
-The \emph{Schubert Variety} $\svar\lam$ is the closure of $\scell\lam$.
+The \textbf{Schubert Variety} $\svar\lam$ is the closure of $\scell\lam$.
 
 $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater than} $r+1-i+\lam_i$
 \end{dfn}
@@ -202,19 +200,22 @@ $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater th
     \begin{example}
         $\lam = (k)$ for some $k\in \N$.
     Then 
-    \[\svar{(k)} = \bigg\{V\in \gr r ~:~ 1\leq \dim (V \cap \spn\{e_{1},\dots, e_{n-r-k+1}\})\bigg\}\]
+    \[\svar{(k)} = \bigg\{V\in \gr r ~:~ 1\leq \dim (V \cap \spn\{e_{r+k},\dots, e_n\})\bigg\}\]
     \end{example} 
+
+    
+    We give $\gr r$ a topological structure such that $\svar\lam$ is the closure of $\scell\lam$
 
 \end{frame}
 
 
 \begin{frame}{Intuition CW-complexs}
-
-A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with 
-    {\cite{hatcher}}\footnote{ \href{https://www.mathphysicsbook.com/mathematics/topological-spaces/constructing-spaces/cell-complexes/}{figures from mathphysicsbook.com}}
+\underline{``Definition:''}{\cite{hatcher}}\footnote{ \href{https://www.mathphysicsbook.com/mathematics/topological-spaces/constructing-spaces/cell-complexes/}{figures from mathphysicsbook.com}} 
+A \textbf{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with 
+    
 
 \begin{itemize}
-    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \emph{cell} $e_\alpha^k$ homeomorphic to an open ball $S^k \subseteq \R^k$.
+    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \textbf{cell} $e_\alpha^k$ homeomorphic to an open ball $S^k \subseteq \R^k$.
     
     \item[(2)] $\partial X^k \subset X^{k-1}$
     \item[(3)] cells are glued together along along thier boundary
@@ -230,8 +231,9 @@ A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \subs
 \begin{frame}{Grassmanian as CW-complex}
     \begin{thm}
         $X=\gr r =
-    \bigsqcup_{\lambda\subseteq r\times(n-r)}
-    \scell\lam$ is a CW-complex
+        = X^0 \sqcup X^2 \sqcup \cdots \sqcup X^{2r(n-r)}
+    %\bigsqcup_{\lambda\subseteq r\times(n-r)}\scell\lam
+    $ is a CW-complex
     \end{thm}
 \begin{itemize}
     \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \emph{cell} $e_\alpha^k$ homeomorphic to an open ball $S^k \subseteq \R^k$.
@@ -265,17 +267,47 @@ A \emph{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \subs
 Let $X=\bigcup_k X^k$ be a CW-complex
 
 \begin{itemize}
-    \item[(i)] A \emph{$k$-cocycle} is a formal linear combination $\sum_\beta \pm [\bar{e_\beta}^k]$ representing a loop.
+    \item[(i)] A \textbf{$k$-cocycle} is a formal linear combination $\sum_\beta \pm [\bar{e_\beta}^k]$ representing a loop.
     
     \[\text{recall: }~ 
     X^k = X^{k-1}\sqcup_\alpha e_\alpha^k\]
 
     \pause
-    \item[(ii)] A \emph{$k$-coboundary} is a $k$-cocycle which loops around the boundary of $(k+1)$-cell
+    \item[(ii)] A \textbf{$k$-coboundary} is a $k$-cocycle which loops around the boundary of $(k+1)$-cell
 
-    \item[(iii)] The $k$-th cohomology group is $H^k X := \frac{\text{$k$-cocycles}}{\text{$k$-coboundaries}}$
+    %\item[(iii)] The $k$-th cohomology group is $H^k X := \frac{\text{$k$-cocycles}}{\text{$k$-coboundaries}}$
 
-    \item[(iv)] The rank of $H^kX$ is the number of $k$-dimensional holes.
+    %\item[(iv)] The rank of $H^kX$ is the number of $k$-dimensional holes.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{example}
+$a-b$, $b-c$, and $c-d$ are all $1$-cocycles.\\
+
+$a-b$ is a $1$-coboundary
+\end{example}
+\end{frame}
+
+%continued
+\begin{frame}{Cohomology is cocycles mod coboundaries}
+\begin{columns}[T] % T aligns tops
+\begin{column}{.3\textwidth}
+    \includegraphics[width=\textwidth]{Figures/cellular-homology-eg.png}
+\end{column}
+\begin{column}{.64\textwidth}
+Let $X=\bigcup_k X^k$ be a CW-complex
+
+\begin{itemize}
+    \item[(i)] A \textbf{$k$-cocycle} is a formal linear combination $\sum_\beta \pm [\bar{e_\beta}^k]$ representing a loop.
+    
+    \[\text{recall: }~ 
+    X^k = X^{k-1}\sqcup_\alpha e_\alpha^k\]
+
+    \item[(ii)] A \textbf{$k$-coboundary} is a $k$-cocycle which loops around the boundary of $(k+1)$-cell
+
+    \item[(iii)] The \textbf{$k$-th cohomology group} is $H^k X := \frac{\text{$k$-cocycles}}{\text{$k$-coboundaries}}$
+
+    \item[(iv)] The rank of $H^kX$ is the number of \emph{$k$-dimensional holes}.
 \end{itemize}
 \end{column}
 \end{columns}
@@ -407,7 +439,7 @@ M=
 \begin{dfn}
     %Let $\lam=(\lam_1,\lam_2,\dots)$ be a Young diagram in the $r\times (n-r)$ grid.
 
-The \emph{Reversed Schubert cell}
+The \textbf{Reversed Schubert cell}
 is the subset $\tscell{\lam} \subseteq\gr r$ such that 
 
 \[\gl \C^r \cdot \tilde M ~\in~ \tscell \lam
@@ -493,7 +525,7 @@ M =
     
 
 \begin{thm}[{\cite[Theorem 3.2]{naughton} }]
-$H^*(\gr r)$ is a graded ring and the \emph{cup product} of two classes 
+$H^*(\gr r)$ is a graded ring and the \textbf{cup product} of two classes 
 $[\svar\lam] \in H^{2|\lam|}(\gr r)$ and 
 $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
 \[
@@ -503,7 +535,8 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
  \]
 \end{thm}
 
-\begin{thm}[{\cite[Theorem~7.17]{3264EH}}]
+\begin{thm}[{\cite[Theorem~5.1]{naughton} }]
+    %[{\cite[Theorem~7.17]{3264EH}}]
     We have a graded ring isomorphism
     \[
     H^*\gr r \cong 
@@ -513,17 +546,17 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
     \,.\]
 \end{thm}
 
-The proof uses Pieri's Formula.
+The proof follows from \emph{Pieri's Formula} by induction.
 \end{frame}
 
 \begin{frame}{Pieri's Formula}
-    \begin{lem}[Pieri's Formula]
+    \begin{lem}[{\cite[Eq.~5.16]{macdonald}}]
         For all $k\in \N$ and $\lam$ a Young diagram 
         $\qquad s_\lam \cdot s_{(k)} = \sum_\nu s_\nu $
 
-        where $\nu$ ranges over all partitions obtained from $\lam$ by adding $k$ boxes to $k$ \emph{distinct columns}.
+        where $\nu$ ranges over all partitions obtained from $\lam$ by adding $k$ boxes to $k$ \textbf{distinct columns}.
     \end{lem}
-This formula is true in $\Lambda$, but we will apply it in the quotient $\frac{\Lambda}{\langle s_\lam : \lam \not\subseteq r\times(n-r)\rangle}$
+Pieri's formula is stated in $\Lambda$, but we will apply it in the quotient $\frac{\Lambda}{\langle s_\lam : \lam \not\subseteq r\times(n-r)\rangle}$
 
     e.g $k=4$
 
@@ -565,40 +598,40 @@ This formula is true in $\Lambda$, but we will apply it in the quotient $\frac{\
 \begin{frame}{Intersection of Schubert Varieties}
 To prove Pieri's formula in coghomology,
 it is sufficient to show that
-\[
+\begin{equation}
 \left([\svar\lam]\smile[\svar{(k)}]\right)\smile[\svar \mu]
- =\left(\sum_{\nu} [\svar\nu] \right)\smile[\svar \mu]\]
+ =\left(\sum_{\nu} [\svar\nu] \right)\smile[\svar \mu]
+ \label{eq:pieri-cohom}
+\end{equation}
 for all $|\mu|= r(n-r)-|\lam| -|(k)|$ 
 %($H^{2m}\gr r =0$ for all $m> r(n-r)$)
 
 \pause
-\begin{thm}[{\cite[Eq.~5.16]{macdonald}}]
+\vspace{.5cm}
+This is equivalent to the following
+\begin{thm}
     Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
-    Suppose $|\mu|= r(n-r)-|\lam| -|(k)|$ 
+    Suppose $|\mu|= r(n-r)-|\lam| -k$.
     Then 
     \[\tsvar{\mu} \cap \svar\lam \cap \svar{(k)}\]
-    contains 1 point if the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
+    is nonempty iff the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
 
-    Otherwise 
-    $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \,=\emptyset$
 \end{thm}
 \end{frame}
 
 \begin{frame}
-    \begin{thm}[{\cite[Eq.~5.16]{macdonald}}]
+    \begin{thm}[{\cite[Section~9.4]{fulton-young}}]
     Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
-    Suppose $|\mu|= r(n-r)-|\lam| -|(k)|$ 
+    Suppose $|\mu|= r(n-r)-|\lam| -k$.
     Then 
     \[\tsvar{\mu} \cap \svar\lam \cap \svar{(k)}\]
-    contains 1 point if the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
+    is nonempty iff the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
 
-    Otherwise 
-    $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \,=\emptyset$
 \end{thm}
 %If $|\mu| = r(n-r) -k - |\lam|$, then the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes
 
 \begin{example}[{$n=12$, $r=4$, $\lam=(4,3,2,2)$, $\mu = (4,4,2,2)$ }]
-    we have $r(n-r)-|\lam|-|\mu|=28-11-12 =5=k$
+    we have $r(n-r)-|\lam|-k=28-11-5=12=|\mu|$
 \end{example}
 
     \begin{align*}
@@ -619,29 +652,27 @@ for all $|\mu|= r(n-r)-|\lam| -|(k)|$
     \end{array}
     \right]
     \end{align*}
-$\gl\C^r M \in \svar{(k)}$ $\iff$ the pivot in the top row is right of $r+1-1+k =9$. 
+$\gl\C^r M \in \svar{(k)}$ $\iff$ the pivot in the top row is at least $r+1-1+k =9$. 
 
 Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \neq \emptyset$
 \end{frame}
 
 
 \begin{frame}
-    \begin{thm}[{\cite[Eq.~5.16]{macdonald}}]
+    \begin{thm}[{\cite[Section~9.4]{fulton-young}}]
     Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
-    Suppose $|\mu|= r(n-r)-|\lam| -|(k)|$ 
+    Suppose $|\mu|= r(n-r)-|\lam| -k$.
     Then 
     \[\tsvar{\mu} \cap \svar\lam \cap \svar{(k)}\]
-    contains 1 point if the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
+    is nonempty iff the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
 
-    Otherwise 
-    $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \,=\emptyset$
 \end{thm}
 %If $|\mu| = r(n-r) -k - |\lam|$, then the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes
 
 \begin{example}[{$\mu = (6,3,1,0)$,$\lam=(4,3,2,2)$}]
-    we have $r(n-r)-|\lam|-|\mu|=28-11-10 =7=k$
+    we have $r(n-r)-|\lam|-k=28-11-7=10=|\mu|$
 \end{example}
-
+Then $\lam$ and $\tilde \mu$ overlap:
     \begin{align*}
     \tsvar{\mu} \cap \svar\lam =
     \left[
@@ -658,7 +689,7 @@ Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} \neq \emptyset$
     \end{array}
     \right]
     \end{align*}
-$\gl\C^r M \in \tsvar{(k)}$ $\iff$ the pivot in the bottom row the far right, which is impossible
+$\gl\C^r M \in \tsvar{(k)}$ $\iff$ the pivot in the bottom row is the far right, which is impossible.
 
 Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} = \emptyset$
 \end{frame}
@@ -727,7 +758,7 @@ $L_i :=\spn\{e_{n-i+1},\dots,e_n\}$ is the span of the last $i$ standard basis v
 \end{frame}
 
 \begin{frame}{Cell Complex}
-    Cohomology is computed by associating a \emph{cochain complex} of $\Z$-modules with the space $X$.
+    Cohomology is computed by associating a \textbf{cochain complex} of $\Z$-modules with the space $X$.
 
     \[\cdots \xrightarrow{d^{k-1}} C^k X
 \xrightarrow{d^{k}} C^{k+1}X
