@@ -78,11 +78,12 @@ Thus, the Grassmannian is the set of orbits
 \]
 \end{frame}
 
-\begin{frame}{Schubert Cells}
+\begin{frame}{Schubert Cells!}
     Given and orbit $\gl \C^r \cdot M $ in $ \gr r$, we can find the unique (bottom-right) reduced row echelon of $M$.
 
     e.g. $r=5$, $n-r = 12 -5=7$
     \[
+M=
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
 \rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
@@ -110,7 +111,7 @@ Thus, the Grassmannian is the set of orbits
 \bb{1}&\wb*&\wb*&\wb*&\wb*&\wb*&\wb*\\
 \end{array}
 \]
-$\lam_i=$ distance from the left staircase to the pivot in row $i$ 
+$\lam_i=$ distance from the left staircase to the pivot column in row $i$ 
 
 \pause
 \begin{dfn}[{\cite[Def. 2.6]{naughton}}]
@@ -139,7 +140,7 @@ such that $r+1-i+\lam_i$ is the pivot column in row $i$ of the RREF of $M$
     %where the union ranges over all partitions with at most $r$ rows
     %and at most $n-r$ columns.
 \end{prp}
-
+\pause
 \begin{proof}
         Every matrix has a unique RREF
     \end{proof}
@@ -148,10 +149,13 @@ such that $r+1-i+\lam_i$ is the pivot column in row $i$ of the RREF of $M$
 
 
 \begin{frame}{Schubert Varieties}
-\begin{dfn}
+    Each $\scell\lam$ is an open subset of $\gr r$.
 The \textbf{Schubert Variety} $\svar\lam$ is the closure of $\scell\lam$.
+\begin{dfn}
 
-$\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater than} $r+1-i+\lam_i$
+$\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are to the right of the pivots in $\scell\lam$
+
+(\textbf{greater than} $r+1-i+\lam_i$)
 \end{dfn}
 
     e.g. $r=5$, $n-r = 12 -5=7$
@@ -191,8 +195,8 @@ $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater th
 
 
 \begin{frame}{Schubert varieties- Example 2}
-    \begin{dfn}
 The \textbf{Schubert Variety} $\svar\lam$ is the closure of $\scell\lam$.
+    \begin{dfn}
 
 $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater than} $r+1-i+\lam_i$
 \end{dfn}
@@ -203,19 +207,35 @@ $\gl\C^r M ~\in \svar\lam$ $iff$ the pivot columns of $M$ are \textbf{greater th
     \[\svar{(k)} = \bigg\{V\in \gr r ~:~ 1\leq \dim (V \cap \spn\{e_{r+k},\dots, e_n\})\bigg\}\]
     \end{example} 
 
-    
-    We give $\gr r$ a topological structure such that $\svar\lam$ is the closure of $\scell\lam$
-
 \end{frame}
 
 
 \begin{frame}{Intuition CW-complexs}
-\underline{``Definition:''}{\cite{hatcher}}\footnote{ \href{https://www.mathphysicsbook.com/mathematics/topological-spaces/constructing-spaces/cell-complexes/}{figures from mathphysicsbook.com}} 
-A \textbf{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with 
+\underline{``Definition:''}{\cite{hatcher}}
+
+A \textbf{CW-complex} is a union $X= \cup_k X^k$ of topological spaces $X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with 
     
 
 \begin{itemize}
-    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \textbf{cell} $e_\alpha^k$ homeomorphic to an open ball $S^k \subseteq \R^k$.
+    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \textbf{cell} $e_\alpha^k$ homeomorphic to an open ball $B^k$ with $\R$-dimension $k$.
+    \item
+    \item
+\end{itemize}
+
+\includegraphics[width=.8\textwidth]{Figures/cell-complex-2.png}
+
+\includegraphics[width=.8\textwidth]{Figures/cell-complex-3.png}
+\end{frame}
+
+%continued
+\begin{frame}{Intuition CW-complexs}
+\underline{``Definition:''}{\cite{hatcher}}\footnote{ \href{https://www.mathphysicsbook.com/mathematics/topological-spaces/constructing-spaces/cell-complexes/}{figures from mathphysicsbook.com}} 
+
+A \textbf{CW-complex} is a union $X= \cup_k X^k$ of topological spaces $X^0 \subseteq X^1 \subseteq X^2 \subseteq \cdots$ with 
+    
+
+\begin{itemize}
+    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \textbf{cell} $e_\alpha^k$ homeomorphic to an open ball $B^k$ with $\R$-dimension $k$.
     
     \item[(2)] $\partial X^k \subset X^{k-1}$
     \item[(3)] cells are glued together along along thier boundary
@@ -229,19 +249,20 @@ A \textbf{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \su
 
 
 \begin{frame}{Grassmanian as CW-complex}
-    \begin{thm}
+    \begin{thm}[{\cite[Section~3]{naughton}}]
         $X=\gr r =
-        = X^0 \sqcup X^2 \sqcup \cdots \sqcup X^{2r(n-r)}
+        X^0 \sqcup X^2 \sqcup \cdots \sqcup X^{2r(n-r)}
     %\bigsqcup_{\lambda\subseteq r\times(n-r)}\scell\lam
     $ is a CW-complex
     \end{thm}
 \begin{itemize}
-    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \emph{cell} $e_\alpha^k$ homeomorphic to an open ball $S^k \subseteq \R^k$.
+    \item[(1)] $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$, with each \emph{cell} $e_\alpha^k$ homeomorphic to an open ball $B^k \subseteq \R^k$.
+    \footnote{Alternatively $\gr{r}$ can be viewed as an $r(n-r)$-dimensional complex manifold, or as an algebraic variety}
     
     \[
     X^{2k} = \bigsqcup_{|\lam|=r(n-r)-k} \scell \lam
     \qquad \text{and} \qquad
-    \scell\lam \cong S^{2 r(n-r) - 2|\lam|}
+    \scell\lam \cong B^{2 r(n-r) - 2|\lam|}
     \]
     
     \pause
@@ -252,13 +273,13 @@ A \textbf{CW-complex} is a union $X= \cup_n X^k$ of topological spaces %$X^0 \su
     \bigsqcup_{\mu \supseteq \lambda}
     \scell\mu ,
     \]
-    \item[(3)] cells are glued together along along thier boundary
+    %\item[(3)] cells are glued together along along thier boundary
     %\item[(4)] $U\subseteq X$ open $\iff$ $U\cap X^k$ is open in $X^k$ for all $k\in \N$.
 \end{itemize}
 \end{frame}
 
 
-\begin{frame}{Cohomology is cocycles mod coboundaries}
+\begin{frame}{The rank of $H^kX$ is the number of \emph{$k$-dimensional holes}}
 \begin{columns}[T] % T aligns tops
 \begin{column}{.3\textwidth}
     \includegraphics[width=\textwidth]{Figures/cellular-homology-eg.png}
@@ -273,8 +294,9 @@ Let $X=\bigcup_k X^k$ be a CW-complex
     X^k = X^{k-1}\sqcup_\alpha e_\alpha^k\]
 
     \pause
-    \item[(ii)] A \textbf{$k$-coboundary} is a $k$-cocycle which loops around the boundary of $(k+1)$-cell
+    \item[(ii)] A \textbf{$k$-coboundary} is a $k$-cocycle which loops around the boundary of $(k-1)$-cell
 
+    \item 
     %\item[(iii)] The $k$-th cohomology group is $H^k X := \frac{\text{$k$-cocycles}}{\text{$k$-coboundaries}}$
 
     %\item[(iv)] The rank of $H^kX$ is the number of $k$-dimensional holes.
@@ -289,7 +311,7 @@ $a-b$ is a $1$-coboundary
 \end{frame}
 
 %continued
-\begin{frame}{Cohomology is cocycles mod coboundaries}
+\begin{frame}{The rank of $H^kX$ is the number of \emph{$k$-dimensional holes}}
 \begin{columns}[T] % T aligns tops
 \begin{column}{.3\textwidth}
     \includegraphics[width=\textwidth]{Figures/cellular-homology-eg.png}
@@ -307,7 +329,6 @@ Let $X=\bigcup_k X^k$ be a CW-complex
 
     \item[(iii)] The \textbf{$k$-th cohomology group} is $H^k X := \frac{\text{$k$-cocycles}}{\text{$k$-coboundaries}}$
 
-    \item[(iv)] The rank of $H^kX$ is the number of \emph{$k$-dimensional holes}.
 \end{itemize}
 \end{column}
 \end{columns}
@@ -317,6 +338,7 @@ $a-b$, $b-c$, and $c-d$ are all $1$-cocycles.\\
 $a-b$ is a $1$-coboundary
 \end{example}
 \end{frame}
+
 
 \begin{frame}{Grassmannian Cohomology Basis}
 \begin{thm}[{\cite[Excercise~9.4.13]{fulton-young}}]
@@ -331,11 +353,11 @@ $a-b$ is a $1$-coboundary
 \end{thm}
 \pause
 \begin{proof}
-    A $d$-boundary is a linear combination $\sum_\lam [\svar \lam]$ with $d=2r(n-r) - 2|\lam|$.
+    A \emph{$d$-coboundary} is a linear combination $\sum_\lam [\svar \lam]$ with $d=2r(n-r) - 2|\lam|$.
 
-    So there are no $(2k+1)$-cells, hence no $(2k+1)$-boundaries
+    So there are no $(2k+1)$-cells, hence no $(2k+1)$-coboundaries
 
-    Shen there are no $2k$-boundaries which are $(2k+1)$-cells
+    Then there are no $2k$-coboundaries which are \emph{$(2k+1)$-cocycles}
 \end{proof}
 \pause
 $H^{2m}\gr r =0$ for all $m> r(n-r)$ since there are no cells of higher dimension
@@ -346,13 +368,14 @@ $H^{2m}\gr r =0$ for all $m> r(n-r)$ since there are no cells of higher dimensio
 \begin{thm}[{\cite[Theorem 3.2]{naughton} }]
     We have a graded ring
 \[
-    H^*\gr r =
+    H^*\gr r := 
+    \bigoplus_{k} H^{2k}\gr r =
     \bigoplus_{\lambda\subseteq r\times(n-r)}
     \Z[\svar \lambda],
     \qquad
     \deg[\svar \lambda]=2|\lambda|~.
     \] 
-
+\pause
 For all
 $[\svar\lam] \in H^{2|\lam|}(\gr r)$ and 
 $[\svar\mu] \in H^{2|\mu|}(\gr r)$ the cup product is given by
@@ -703,26 +726,5 @@ Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} = \emptyset$
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-\begin{frame}{Cell Complex}
-    Cohomology is computed by associating a \textbf{cochain complex} of $\Z$-modules with the space $X$.
-
-    \[\cdots \xrightarrow{d^{k-1}} C^k X
-\xrightarrow{d^{k}} C^{k+1}X
-\xrightarrow{d^{k+1}}\cdots \]
-
-\begin{lem}[{\cite[Lemma~2.34]{hatcher}}]
-    If $X=\bigcup_k X^k$ is a CW-complex with $X^k= X^{k-1} \sqcup \bigsqcup_\alpha e_\alpha^k$
-    then $C^k X$ is the free  $\Z$-module generated by the symbols $[\bar e^k_\alpha]$
-    
-\end{lem}
-
-e.g.
-
-\[C^{2k}\gr r = \bigoplus_{k = r(n-r) -|\lam|} \Z[\svar\lam]  \]
-\[C^{2k+1}\gr r =0\]
-
-\end{frame}
 
 \end{document} 
