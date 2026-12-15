@@ -833,7 +833,6 @@ To show it is ring isomorphism, it is sufficient to show that $H^*(\gr r)$ satis
 \lemref{lem:pieri-schur} also holds in $\Lambda(j)$ for $j \geq |\lam|+k$ sufficiently large.
 
 To 
-
 \comment{
 \justin{this doesn't work because $\svar{\mu\vee \lam}$ does not have homological dimension $|\lam|+\mu$}
 Now let $\mu,\lam$ be young diagrams in $(n-r)^r$.
@@ -847,10 +846,13 @@ We have
     \nonumber\\
     & = \bigsqcup_{\lam \subseteq \nu \supseteq \mu} \scell \nu
     \nonumber\\
-    & = \svar{\lam \vee \mu}
+    & = \bigcup_{\lam \subseteq \nu \supseteq \mu} \svar \nu
 \end{align}
 where $\lam \vee \mu$ is the smallest young diagram containing both $\lam$ and $\mu$.
-In particular, consider the case $\mu = (r)$.
+
+Taking cohomology classes, we must restrict to $\svar\nu$ with $|\nu| = r(n-r)-|\lam|-|\mu|$.
+In particular, consider the case $\mu = (k)$.
+Then $\nu$ is obtained from $\lam$ by adding $k$ boxes.
 }
 
 %%%%%%%%%%%%%%%%
