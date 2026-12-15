@@ -8,7 +8,7 @@
 /*.out
 /*.synctex.gz
 *.blg
-*.pdf
+main.pdf
 .vscode/ltex.dictionary.en-CA.txt
 slides.nav
 slides.toc

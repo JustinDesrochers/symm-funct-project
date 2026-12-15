@@ -704,58 +704,6 @@ Thus $\tsvar{\mu} \cap \svar\lam \cap \svar{(k)} = \emptyset$
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{frame}{Schur polynomials arise from schubert Varieties}
-\justin{How???
-probably giambelli's formula?}
-
-\end{frame}
-
-\begin{frame}{Another Description of Schubert Cells}
-    e.g. $\scell{(5,3,2,2,1)}$ in $\grof{5}{\C^{12}}$ is $\gl\C^5$ orbits of
-    \[
-\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb0&\bb1&\wb*&*
-\\
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&\wb*&\wb*&0   &\wb*&*
-\\
-\rb0&\rb0&\rb0&\bb0&\bb1&*  &
-0   &\wb*&\wb*&0   &\wb*&*
-\\
-\rb0&\rb0&\bb0&\bb1&0   &\wb*&
-0   &\wb*&\wb*&0   &\wb*&*
-\\
-\rb0&\bb1&  * &0   &0   &\wb*&
-0   &*  &*    &0   &\wb*&*
-\end{array}
-\right]
-\qquad
-\begin{array}{cccccccc}
-\bb~&\bb~&\bb~&\bb~&\bb5&\wb*&\wb*\\
-\bb~&\bb~&\bb3&\wb*&\wb*&\wb*&\wb*\\
-\bb~&\bb2&\wb*&\wb*&\wb*&\wb*&*\\
-\bb~&\bb2&\wb*&\wb*&\wb*&\wb*&*\\
-\bb{1}&\wb*&\wb*&\wb*&\wb*&\wb*&\wb*\\
-\end{array}
-\]
-
-$L_i :=\spn\{e_{n-i+1},\dots,e_n\}$ is the span of the last $i$ standard basis vectors for $\C^n$.
-    \begin{align}
-        \scell\lam F_\bullet & = 
-    \{V\in \gr r:\, i= \dim(V \cap L_{n-r+i - \lam_i}) \text{ for } 1\leq i\leq r\}.
-    \end{align}
-
-    $n-r+i - \lam_i$ is the $i$-th pivot column from the left
-    
-    \justin{maybe cut this}
-\end{frame}
-
-
-\begin{frame}{Cohomology counts the number of holes in each dimension}
-    
-\end{frame}
 
 \begin{frame}{Cell Complex}
     Cohomology is computed by associating a \textbf{cochain complex} of $\Z$-modules with the space $X$.
@@ -775,70 +723,6 @@ e.g.
 \[C^{2k}\gr r = \bigoplus_{k = r(n-r) -|\lam|} \Z[\svar\lam]  \]
 \[C^{2k+1}\gr r =0\]
 
-\end{frame}
-
-
-
-% proof pieri's
-\begin{frame}{Can't Overlap}
-    \begin{lem}
-        If $\lam$ and $\tilde \mu$ overlap, then $\svar\lam \cap \tsvar\mu = \emptyset$.
-    \end{lem}
-    If there is overlap, then some row would not a pivot, contradicting rank$M=r$.
-    e.g. $k=3$
-\begin{align*}
-\svar{\lam}:
-\left[
-\begin{array}{ccc|ccc|cc}
-\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb*&\wb*
-\\
-\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb*&\wb*&*   
-\\
-\rb0&\rb0&\bb0&\bb*&*  &
-*   &\wb*&*   
-\\
-\rb0&\bb0&\bb*&\wb*&\wb*&
-*   &\wb*&*   
-\end{array}
-\right]
-& 
-\\
-\tsvar{\mu}:
-\left[
-\begin{array}{ccc|ccc|cc}
-\wb*&\wb0&\wb*&*   &
-\wb*&\wb*&\wb0&\rb1
-\\
-\wb*&\wb0&\wb*&*   &
-\wb*&\wb*&\rb1&\rb0
-\\
-\wb*&\wb0&*   &\wb*&
-\wb*&\rb1&\rb0&\rb0
-\\
-\wb*&\gb1&\gb0&\gb0&
-\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-&
-\\\svar{\lam}:
-\left[
-\begin{array}{ccc|ccc|cc}
-\rb0&\rb0&\rb0&\rb0&
-\bb0&\bb0&\bb0&\rb1
-\\
-\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\rb1&\rb0  
-\\
-\rb0&\rb0&\bb0&\bb*&
-*   &\rb1&\rb0&\rb0  
-\\
-\rb0&\gb{????}&\gb0&\gb0&
-\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]
-\end{align*}
 \end{frame}
 
 \end{document} 
