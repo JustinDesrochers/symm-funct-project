@@ -244,6 +244,159 @@ they also give several examples}
 The corresponding Schubert cell is the locus where all the
 inequalities in the definition of the Schubert variety are equalities.
 
+
+
+\subsection{Column Operations and Young Diagrammes}
+%%%%%%%%
+
+    There is a bijection between $\binom{[n]}{r}$ and young diagrams (i.e. partitions) with at most $r$ rows and $n-r$ columns, given by 
+    \justin{should it be $n$ columns?}
+    \begin{equation}
+    I=\{i_r > \cdots >i_2> i_1\}
+    ~\mapsto~
+    \Lambda^I := (i_r -r,\dots, i_2 -2, i_1-1).
+    \label{eq:set-young-bijection}
+    \end{equation}
+
+\begin{lem}\label{lem:scell-pivot}
+    \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
+    Let $L_\bullet$ be the last vectors flag on $E$. 
+    Then $\scell{\Lambda^I}L_\bullet$ is the set of orbits $\gl \C^r \cdot M$ in $ \grof{r}{E}$ 
+    such that $q_i:=i+\lam_{r+1-i}$ is the  
+    pivot column for the $i$-th row in the reduced row echelon form.
+\end{lem}
+
+\begin{proof}
+    \justin{check this before push}
+    Our proof is adapted from \cite[Theorem~3.1]{3264EH}.
+%Choose a basis $\{f_1,\dots,f_n\}$ for $F_n =E$ such that $F_i = \spn \{f_{n-i+1},\dots, f_n\}$.
+Recall $L_j = \spn \{e_{n-j+1},\dots, e_n\}$ is the last $j$ columns of the identity matrix.
+In the sequence 
+%from \eqref{eq:subspace-cap-flag},
+\begin{equation}
+    0= (V \cap L_0) \subseteq (V \cap L_1) \subseteq \cdots \subseteq (V\cap L_{n-1}) \subseteq (V \cap L_n) =\C^n \,.
+\end{equation}
+%the left-most nonzero subspace is $V_{n-r+1-\lam_1}$.
+The right-most proper subspace is $V\cap L_{n-r+1-\lam_r}$, 
+the next is $V\cap L_{n-r+2-\lam_{r-2}}$, and so on.
+Choose a basis $\{v_1,\dots,v_r\}$ for $V$ such that $v_{r-i+1},\dots,v_r\, \in L_{n-r+i-\lam_i}$.
+
+Suppose $M\in \mat_{r\times n}$ has row space $V$.
+Let $1\leq q_1<\cdots<q_r \leq n$ be the pivot columns.
+Then $V\cap L_j$ is spanned by the last $j$ pivot 
+
+
+Let $M$ be a reduced row echelon matrix with pivot columns
+$1\leq q_1<\cdots<q_r \leq n$, and let $V$ be its row space. 
+Since the pivot columns of $M$ are the columns of the
+identity matrix. 
+
+Then $e_{q_i}$ is not in the kernel of the surjection $M: E\to V$.
+Therefore, $V \cap L_{j} = \spn \{e_{q_i}:q_i\geq n-j+1\}$
+
+
+It follows that
+\[
+\dim(V\cap L_j)
+=
+\#\{i:q_i\geq n-j+1\}.
+\]
+\justin{check this against \cite[2.17 and 2.20]{WY23}}
+In particular, for $1\leq i\leq r$, taking
+\[
+j=n-r+i-\lambda_i
+\]
+gives
+\[
+n-j+1=r-i+\lambda_i+1
+=q_{r+1-i}.
+\]
+There are exactly $i$ pivot columns greater than or equal to
+$q_{r+1-i}$. Hence
+\[
+\dim\bigl(V\cap F_{n-r+i-\lambda_i}\bigr)=i.
+\]
+Thus $V\in \scell\lam F_\bullet$.
+
+Conversely, the dimensions of the intersections $V\cap F_j$
+determine the pivot columns of the reduced row echelon form of $V$.
+The equalities defining $\scell\lam F_\bullet$ therefore force
+the pivot columns to be $q_i=i+\lambda_{r+1-i}$.
+\end{proof}
+
+\begin{rmk}
+    We can generalize \lemref{lem:scell-pivot} to other flags, 
+    \justin{not sure how this work. could probably just cut this rmk}
+    %$\scell{\lam_I}F_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{F_n}$ such that $M_{I,\bullet}$
+\end{rmk}
+
+
+For a partition $\lambda$ with at most $r$ rows and $n-r$ columns, the
+pivot in row $i$ occurs in column
+\[
+q_i=i+\lambda_{r+1-i}.
+\]
+\justin{by \eqref{eq:lam-pivot}}
+
+The number of free entries in row $i$ is
+\[
+n-q_i-(r-i)
+=
+n-r-\lambda_{r+1-i}.
+\]
+Consequently, the total number of free entries is
+\[
+\sum_{i=1}^r
+\bigl(n-r-\lambda_{r+1-i}\bigr)
+=
+r(n-r)-|\lambda|.
+\]
+This gives the dimension of the Schubert cell.
+
+\begin{ex}
+Take $n=12$, $r=7$, and
+\[
+\lambda=(5,3,2,2,1,0,0).
+\]
+The pivot columns are
+\begin{align}
+q_1&=1+\lambda_7=1,\\
+q_2&=2+\lambda_6=2,\\
+q_3&=3+\lambda_5=4,\\
+q_4&=4+\lambda_4=6,\\
+q_5&=5+\lambda_3=7,\\
+q_6&=6+\lambda_2=9,\\
+q_7&=7+\lambda_1=12.
+\end{align}
+A reduced row echelon matrix representing a point in
+$\scell\lam F_\bullet$ therefore has the form
+\comment{
+\begin{align}
+\begin{bmatrix}
+1&0&*&0&*&0&*&0&*&0&*&0\\
+0&1&*&0&*&0&*&0&*&0&*&0\\
+0&0&0&1&*&0&*&0&*&0&*&0\\
+0&0&0&0&0&1&*&0&*&0&*&0\\
+0&0&0&0&0&0&1&0&*&0&*&0\\
+0&0&0&0&0&0&0&0&1&0&*&0\\
+0&0&0&0&0&0&0&0&0&0&0&1
+\end{bmatrix}.
+\end{align}
+}\justin{fix me!}
+There are
+\[
+7\cdot5-|\lambda|
+=35-15=20
+\]
+free entries, so
+\[
+\scell\lam F_\bullet\cong\C^{20}.
+\]
+\end{ex}
+
+
+
+
 \subsection{The Grassmannian as a CW-complex}
 %%%%%%%%
 
@@ -497,157 +650,6 @@ so
 $X^{2r(n-r)-2}= \scell{(1,0,\dots,0)}$
 and 
 $X= X^{2r(n-r)}= \scell{(0^r)} = \gr r $.
-
-
-\subsection{Column Operations and Young Diagrammes}
-%%%%%%%%
-
-    There is a bijection between $\binom{[n]}{r}$ and young diagrams (i.e. partitions) with at most $r$ rows and $n-r$ columns, given by 
-    \justin{should it be $n$ columns?}
-    \begin{equation}
-    I=\{i_r > \cdots >i_2> i_1\}
-    ~\mapsto~
-    \Lambda^I := (i_r -r,\dots, i_2 -2, i_1-1).
-    \label{eq:set-young-bijection}
-    \end{equation}
-
-\begin{lem}\label{lem:scell-pivot}
-    \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
-    Let $L_\bullet$ be the last vectors flag on $E$. 
-    Then $\scell{\Lambda^I}L_\bullet$ is the set of orbits $\gl \C^r \cdot M$ in $ \grof{r}{E}$ 
-    such that $q_i:=i+\lam_{r+1-i}$ is the  
-    pivot column for the $i$-th row in the reduced row echelon form.
-\end{lem}
-
-\begin{proof}
-    \justin{check this before push}
-    Our proof is adapted from \cite[Theorem~3.1]{3264EH}.
-%Choose a basis $\{f_1,\dots,f_n\}$ for $F_n =E$ such that $F_i = \spn \{f_{n-i+1},\dots, f_n\}$.
-Recall $L_j = \spn \{e_{n-j+1},\dots, e_n\}$ is the last $j$ columns of the identity matrix.
-In the sequence 
-%from \eqref{eq:subspace-cap-flag},
-\begin{equation}
-    0= (V \cap L_0) \subseteq (V \cap L_1) \subseteq \cdots \subseteq (V\cap L_{n-1}) \subseteq (V \cap L_n) =\C^n \,.
-\end{equation}
-%the left-most nonzero subspace is $V_{n-r+1-\lam_1}$.
-The right-most proper subspace is $V\cap L_{n-r+1-\lam_r}$, 
-the next is $V\cap L_{n-r+2-\lam_{r-2}}$, and so on.
-Choose a basis $\{v_1,\dots,v_r\}$ for $V$ such that $v_{r-i+1},\dots,v_r\, \in L_{n-r+i-\lam_i}$.
-
-Suppose $M\in \mat_{r\times n}$ has row space $V$.
-Let $1\leq q_1<\cdots<q_r \leq n$ be the pivot columns.
-Then $V\cap L_j$ is spanned by the last $j$ pivot 
-
-
-Let $M$ be a reduced row echelon matrix with pivot columns
-$1\leq q_1<\cdots<q_r \leq n$, and let $V$ be its row space. 
-Since the pivot columns of $M$ are the columns of the
-identity matrix. 
-
-Then $e_{q_i}$ is not in the kernel of the surjection $M: E\to V$.
-Therefore, $V \cap L_{j} = \spn \{e_{q_i}:q_i\geq n-j+1\}$
-
-
-It follows that
-\[
-\dim(V\cap L_j)
-=
-\#\{i:q_i\geq n-j+1\}.
-\]
-\justin{check this against \cite[2.17 and 2.20]{WY23}}
-In particular, for $1\leq i\leq r$, taking
-\[
-j=n-r+i-\lambda_i
-\]
-gives
-\[
-n-j+1=r-i+\lambda_i+1
-=q_{r+1-i}.
-\]
-There are exactly $i$ pivot columns greater than or equal to
-$q_{r+1-i}$. Hence
-\[
-\dim\bigl(V\cap F_{n-r+i-\lambda_i}\bigr)=i.
-\]
-Thus $V\in \scell\lam F_\bullet$.
-
-Conversely, the dimensions of the intersections $V\cap F_j$
-determine the pivot columns of the reduced row echelon form of $V$.
-The equalities defining $\scell\lam F_\bullet$ therefore force
-the pivot columns to be $q_i=i+\lambda_{r+1-i}$.
-\end{proof}
-
-\begin{rmk}
-    We can generalize \lemref{lem:scell-pivot} to other flags, 
-    \justin{not sure how this work. could probably just cut this rmk}
-    %$\scell{\lam_I}F_\bullet$ is the set of orbits $M\cdot \gl\C^k$ in $ \grof{k}{F_n}$ such that $M_{I,\bullet}$
-\end{rmk}
-
-
-For a partition $\lambda$ with at most $r$ rows and $n-r$ columns, the
-pivot in row $i$ occurs in column
-\[
-q_i=i+\lambda_{r+1-i}.
-\]
-\justin{by \eqref{eq:lam-pivot}}
-
-The number of free entries in row $i$ is
-\[
-n-q_i-(r-i)
-=
-n-r-\lambda_{r+1-i}.
-\]
-Consequently, the total number of free entries is
-\[
-\sum_{i=1}^r
-\bigl(n-r-\lambda_{r+1-i}\bigr)
-=
-r(n-r)-|\lambda|.
-\]
-This gives the dimension of the Schubert cell.
-
-\begin{ex}
-Take $n=12$, $r=7$, and
-\[
-\lambda=(5,3,2,2,1,0,0).
-\]
-The pivot columns are
-\begin{align}
-q_1&=1+\lambda_7=1,\\
-q_2&=2+\lambda_6=2,\\
-q_3&=3+\lambda_5=4,\\
-q_4&=4+\lambda_4=6,\\
-q_5&=5+\lambda_3=7,\\
-q_6&=6+\lambda_2=9,\\
-q_7&=7+\lambda_1=12.
-\end{align}
-A reduced row echelon matrix representing a point in
-$\scell\lam F_\bullet$ therefore has the form
-\comment{
-\begin{align}
-\begin{bmatrix}
-1&0&*&0&*&0&*&0&*&0&*&0\\
-0&1&*&0&*&0&*&0&*&0&*&0\\
-0&0&0&1&*&0&*&0&*&0&*&0\\
-0&0&0&0&0&1&*&0&*&0&*&0\\
-0&0&0&0&0&0&1&0&*&0&*&0\\
-0&0&0&0&0&0&0&0&1&0&*&0\\
-0&0&0&0&0&0&0&0&0&0&0&1
-\end{bmatrix}.
-\end{align}
-}\justin{fix me!}
-There are
-\[
-7\cdot5-|\lambda|
-=35-15=20
-\]
-free entries, so
-\[
-\scell\lam F_\bullet\cong\C^{20}.
-\]
-\end{ex}
-
-
 
 \subsection{Geometry of Schubert varieties}
 %%%%%%%%%%%
