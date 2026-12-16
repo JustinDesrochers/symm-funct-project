@@ -31,7 +31,7 @@ All vector spaces are over $\C$.
 We will provide citations for relevant background throughout. 
 We will assume basic familiarity with symmetric functions \cite{macdonald}.
 
-\section{Flags and Grassmannians}
+\section{Grassmannians}
 %%%%%%%%%%%%%%%%
 
 \begin{ex}
@@ -53,14 +53,14 @@ We may therefore identify the Grassmanian with the set of orbits
 \end{equation}
 
 We want to endow $\gr r$ with the topology of a $r(n-r)$-dimensional \emph{smooth complex manifold}.
-\justin{sheaf might be easier than manifold}
 That is, we want \emph{charts} $U_I$, each homeomorphic to the Euclidean space $\C^{n(n- r)}$,
 which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr r$.
 
 
 Following \cite[Section~2]{WY23}, 
-every matrix $M\in \mat_{r\times n}$ of rank $r$ has a unique \emph{reduced row echelon form}, of the form 
+every matrix $M\in \mat_{r\times n}$ of rank $r$ has a unique \emph{reduced row echelon form}.
 \comment{
+, of the form 
 $\left[\begin{smallmatrix}
     \id_{r\times r} \\ \tilde M_{r \times (n-r)}
 \end{smallmatrix}\right],$ 
@@ -81,10 +81,15 @@ up to a unique permutation of the rows,
     \end{bmatrix}
 \end{equation}
 }
-The following shows that each choice of pivot rows determines a chart of $\gr r$.
 Write $\binom{[n]}{r}$ for the set of $r$-element subsets of $[n]:=\{1,\dots,n\}$.
-\begin{prp}\label{prp:pivot-atlas-gr}
+\begin{dfn}\cite[Section~2.2.2]{3264EH}
     For each $I\in \binom{[n]}{r}$, let $U_I \subset \gr r$ of orbits with pivot rows $I$.
+    i.e. 
+    \[ U_I = \{V \in \gr r ~:~ e_i \not\in V, \text{ for all } i\in I\}.\]
+\end{dfn}
+
+The following shows that each choice of pivot rows determines a chart of $\gr r$.
+\begin{prp}\label{prp:pivot-atlas-gr}
     Then, $U_I \cong \C^{(n-r)r}$ and $\{U_I ~:~ I\in \binom{[n]}{r}\}$ is an atlas for $\gr r$.
 \end{prp}
 \begin{rmk}\label{rmk:grass-zariski}
@@ -162,37 +167,35 @@ the sets $U_I$ are affine open charts, whereas the reduced row
 echelon forms will describe the Schubert cells below.
 \end{rmk}
 
-\subsection{Flags}
-%%%%%%%%
-A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
-\begin{equation}
-    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{n-1} \subset F_n =
-    \label{eq:complete-flag}
-\end{equation}
-such that $i=\dim F_i$.
-\begin{ex}\label{ex-standard-flag}
-    The \emph{last vectors flag} $L_\bullet$ is given by $L_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
-\end{ex}
 
-
-
-\subsection{Bundles}
-\justin{maybe}
-%%%%%%%
 
 \section{Schubert Varieties}
 %%%%%%%%%%%%%%%%
 
 Throughout this section, let $E=\C^n$, and consider the Grassmannian $\gr r$. 
 %\subsection{Schubert varieties and cells}
-Fix a complete flag $F_\bullet$ on $E:=\C^n$.
+
+
+%\subsection{Flags}
+%%%%%%%%
+\begin{dfn}
+A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
+\begin{equation}
+    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{n-1} \subset F_n =
+    \label{eq:complete-flag}
+\end{equation}
+such that $i=\dim F_i$.
+\end{dfn}
+\begin{ex}\label{ex-standard-flag}
+    The \emph{last vectors flag} $L_\bullet$ is given by $L_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
+\end{ex}
+
 
 \begin{dfn}\cite[Section~9.4]{fulton-young}\cite[Section~3.1]{3264EH}
+    Let $F_\bullet$ be a complete flag  on $E:=\C^n$.
 For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n-r$ columns,
 define the \emph{Schubert cell}
-as the set of all $\gl E \cdot M$ in $\gr r$ 
-such that the pivot columns in the (bottom-right) reduced row echelon form of $M$
-have indices $\lam_r , \lam_{r-1}, \dots, \lam_1 $.
+as the subset
 \begin{align}
         \scell\lam F_\bullet & = 
     \{V\in \gr r:\, i= \dim(V \cap F_{n-r+i - \lam_i}) \text{ for } 1\leq i\leq r\}.
@@ -200,6 +203,12 @@ have indices $\lam_r , \lam_{r-1}, \dots, \lam_1 $.
     \label{eq:schu-cell}
     \end{align}
 \end{dfn}
+\begin{lem}
+    Let $L_\bullet$ be the last vectors flag.
+    For each Young diagram $\lam$ with at most $r$ rows and $n-r$ columns, $\scell{\lam}L_\bullet$ is the set of all $\gl E \cdot M$ in $\gr r$ 
+    such that $r+1-i+\lam_i$ is the pivot column in row $i$ of the (bottom-right) reduced row echelon form of $M$.
+\end{lem}
+\justin{the last vectors flag can be defined with respect to any basis of $E$?}
 
 For example, we have 
 \begin{equation}
@@ -222,7 +231,7 @@ The closure of a Schubert cell in $\gr r$ is the corresponding Schubert variety.
 This will be proven in \lemref{lem:closure-scell}.
 \begin{dfn}
     %\cite[Section~9.4]{fulton-young}
-    For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n-r$ columns, the \emph{Schubert variety} is the variety 
+    For each Young diagram $\lam$ with at most $r$ rows and $n-r$ columns, the \emph{Schubert variety} is the variety 
     \begin{equation}
         \svar\lam F_\bullet = 
     \{V\in \gr r~:~ i\leq \dim(V \cap F_{n-r+i - \lam_i}),~ 1\leq i\leq r\}.
@@ -727,11 +736,14 @@ In particular, the Schubert classes form an additive basis for the cohomology of
     }
 \end{proof}
 
-\newpage
 
 \subsection{P\"{u}cker Coordinates}
 \justin{maybe}
 %%%%%%%%
+
+\subsection{Bundles}
+\justin{maybe}
+%%%%%%%
 
 \begin{prp}
     \justin{Conjecture}
@@ -739,15 +751,16 @@ In particular, the Schubert classes form an additive basis for the cohomology of
 \end{prp}
 
 
+\newpage
 \section{Cohomology}
 %%%%%%%%%%%%%%%%
 
 We briefly recall the construction of \emph{cellular cohomology} \cite[Theorem~3.5]{hatcher} of a CW-complex $X = \cup_n X^k$.
 The \emph{cellular cochain complex} is the cochain complex 
-\[\cdots \xrightarrow{d^{k-1}} H^{k}(X^k,X^{k-1})
-\xrightarrow{d^{k}} H^{k+1}(X^k,X^{k-1})
+\[\cdots \xrightarrow{d^{k-1}} C^k X
+\xrightarrow{d^{k}} C^{k+1}X
 \xrightarrow{d^{k+1}}\cdots \]
-By \cite[Lemma~2.34]{hatcher}, each $H^{k}(X^k,X^{k-1})$ is isomorphic to a free $\Z$-module generated by the set of $k$-cells in $X$.
+By \cite[Lemma~2.34]{hatcher}, each $C^k X$ is isomorphic to a free $\Z$-module generated by the set of $k$-cells in $X$.
 By \cite[Theorem~2.35]{hatcher}, the $k$-th cellular and simplical homology groups are isomorphic, with dimension equal to the number of $k$-dimensional holes in $X$.
 
 \subsection{Basis for Grassmannian Cohomology}
@@ -804,18 +817,18 @@ We want to exhibit a graded ring isomorphism between $H^*(\gr r)$ and a quotient
 Recall that $\Lambda$ is the projective limit of the graded rings $\Lambda(m):= \Z[e_0,e_1,\dots,e_m]$ where $e_k$ is the elementary symmetric polynomial.
 
 
-\begin{thm}\label{thm:grass-cohom-ring}
+\begin{thm}
+    \label{thm:grass-cohom-ring}
     \cite[Theorem~7.17]{3264EH}
+    \cite[Theorem~5.1]{naughton} 
+    
     We have a graded ring isomorphism
     \[
-    H^*\cogr k\C^n \cong 
-    \frac{\Lambda}{\langle s_\lam : \lam \not\subseteq (n-r)^r\rangle}
+    H^*\gr r \cong 
+    \frac{\Lambda}{\langle s_\lam : \lam \not\subseteq r\times(n-r)\rangle}
     \qquad\text{via}\qquad
     [\svar\lam] \mapsto s_\lam
     \,.\]
-    %$H^*\cogr k\C^n \cong \Lambda/I(n,k)$
-    %where
-    %\[I(n,k) = \langle h_i, e_j ~:~ ???? \rangle\] 
 \end{thm}
 
 The map in \thmref{thm:grass-cohom-ring} is clearly an isomorphism of graded vector spaces by
