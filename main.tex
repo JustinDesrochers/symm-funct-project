@@ -789,29 +789,10 @@ By \cite[Theorem~2.35]{hatcher}, the $k$-th cellular and simplical homology grou
 \subsection{Cohomology Ring of the Grassmannian}
 %%%%
 
-\begin{thm}\cite[Theorem 3.2]{naughton} 
-    %The classes $[\svar\lam]$ form a Z-basis for the cohomology ring $H^*(\gr r)$. Moreover, 
-$H^*(\gr r)$ is a graded ring and the \emph{cup product} of two classes 
-$[\svar\lam] \in H^{2|\lam|}(\gr r)$ and 
-$[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
-\[
-[\svar\lam]\smile[\svar \mu]
- = [\svar \lam \cap \svar \mu] 
- \qquad\in H^{2|\lam|+2|\mu|}(\gr r)
- \]
-\end{thm}
-
-\begin{rmk}[\textbf{Warning on Grading}]
-    We must compute the intersection 
-    $\svar \lam F_\bullet \cap \svar \mu G_\bullet$ 
-    at the appropriate cohomological degree.
-    In particular, we must choose the flags $F_\bullet$ and $G_\bullet$ such that the intersection is covered by open cells $\scell{\nu}H_\bullet$ of degree $2|\lam|+2|\mu|$, meaning the codimension of the cells is 
-    $|\nu|= |\lam|-|\mu|$.
-\end{rmk}
 
 \begin{dfn}
-Two flags $F_\bullet$ and $G_\bullet$ on $\C^n$ are \emph{transerve} if for all $i$
-\[ \dim (F_i \cap G_i) = \max \{0, \dim F_i +\dim G_i - n\}.\]
+Two flags $F_\bullet$ and $E_\bullet$ on $\C^n$ are \emph{transerve} if for all $i$
+\[ \dim (F_i \cap E_i) = \max \{0, \dim F_i +\dim E_i - n\}.\]
 \end{dfn}
 
 \begin{ex}
@@ -821,6 +802,121 @@ Two flags $F_\bullet$ and $G_\bullet$ on $\C^n$ are \emph{transerve} if for all 
     =\spn \{e_j : 1\leq j +i-n \leq 2i-n\}\]
     which has dimension $0$ if $2i\leq n$ and dimension $2i-n$ otherwise.
 \end{ex}
+
+\begin{rmk}
+    The group $\gl\C^n$ acts transitively on the set of flags.
+    If $E$ and $F$ are transverse flags, then there exists matrices $A,B\in \gl\C^n$ such that 
+    \justin{todo}
+\end{rmk}
+
+\begin{thm}\cite[Theorem 3.2]{naughton} 
+    %The classes $[\svar\lam]$ form a Z-basis for the cohomology ring $H^*(\gr r)$. Moreover, 
+$H^*(\gr r)$ is a graded ring and the \emph{cup product} of two classes 
+$[\svar\lam] \in H^{2|\lam|}(\gr r)$ and 
+$[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
+\[
+[\svar\lam]\smile[\svar \mu]
+ = [\svar \lam E\cap \svar \mu F] 
+ \qquad\in H^{2|\lam|+2|\mu|}(\gr r)
+ \]
+ where $E$ and $F$ are any transverse flags on $\C^n$.
+\end{thm}
+
+\begin{rmk}[\textbf{Warning on Grading}]
+    We must compute the intersection 
+    $\svar \lam F_\bullet \cap \svar \mu E_\bullet$ 
+    at the appropriate cohomological degree.
+    In particular, we must choose the flags $F_\bullet$ and $E_\bullet$ such that the intersection is covered by open cells $\scell{\nu}H_\bullet$ of degree $2|\lam|+2|\mu|$, meaning the codimension of the cells is 
+    $|\nu|= |\lam|-|\mu|$.
+\end{rmk}
+
+\newpage
+%custom colouring
+\begin{ex}\label{ex:cup-prod}
+    Take $n=12$, 
+    $r=5$, 
+    $\lam=(4, 2, 2, 1)$, 
+    and $\mu = (5, 5, 4, 2)$.
+    If $E$ and $F$ are the standard and opposite flags respectively then we have Schubert varieties described by orbits of the following matrices
+
+    \begin{align*}
+    \tsvar{\mu} E:
+    \left[
+    \begin{array}{ccc|ccc|ccc|cc}
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\gb0&\gb0&\rb0
+    \\
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \gb0&\gb0&\gb0&\gb0&\rb0
+    \\
+    \wb*&\wb*&\wb*&\wb*&\gb0&\gb0&
+    \gb0&\gb0&\gb0&\rb0&\rb0
+    \\
+    \wb*&\wb*&\wb*&\gb0&\gb0&\gb0&
+    \gb0&\gb0&\rb0&\rb0&\rb0
+    \end{array}
+    \right]
+    \\
+    \svar\lam F:
+    \left[
+    \begin{array}{ccc|ccc|ccc|cc}
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+    \bb0&\wb*&\wb*&\wb*&\wb*
+    \\
+    \rb0&\rb0&\bb0&\bb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*
+    \\
+    \rb0&\bb0&\bb0&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*
+    \\
+    \bb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*
+    \end{array}
+    \right]
+    \end{align*}
+    \justin{update $\tsvar{}$ notation}
+
+The intersection consists of the orbits of rank $r$ matrices of the form:
+\begin{align}
+    \tsvar{\mu}E \cap \svar\lam F:
+\left[
+\begin{array}{ccc|c|cc|ccc|cc}
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+    \bb0&\wb*&\wb*&\gb0&\gb0
+    \\
+    \rb0&\rb0&\bb0&\bb0&\wb*&\wb*&
+    \gb0&\gb0&\gb0&\gb0&\rb0
+    \\
+    \rb0&\bb0&\bb0&\wb*&\gb0&\gb0&
+    \gb0&\gb0&\gb0&\rb0&\rb0
+    \\
+    \bb0&\wb*&\wb*&\gb0&\gb0&\gb0&
+    \gb0&\gb0&\rb0&\rb0&\rb0
+\end{array}
+\right]
+\end{align}
+Let $C_i = F_{n-r-\lam_i+i} \cap \tilde F_{n+1-i -\mu_{r+1-i}}$.
+    Then each $C_i$ is spanned by the matrices with *'s in the $i$-th row between the partitions $\lam$ and $\mu$.
+    Note that the spaces $C_i$ are linearly independent, since no two stars appear in the same column.
+
+    Each $C_i$ is parameterized by choosing a nonzero vector for the stars up to scalar multiple. 
+    Therefore, we have an isomorphism of varieties
+    \[ \svar{\lam}E \cap \tsvar\mu F \cong \bbp C_1 \times \cdots \times \bbp C_r
+    \cong \bbp^{c_1-1} \times \cdots \times \bbp^{c_5-1}
+    \] 
+    where $c_i$ is the nuber of stars in row $i$ of \eqref{eq:intersect-svar}.
+    In particular, the dimension of the intersection is 
+    \[ \dim (\svar{\lam}E \cap \tsvar\mu F )
+    =\sum_{i=1}^r (c_i-1) = r(n-r)-|\lam|-|\mu|\]
+    which in this example is $28-9-16=3$.
+
+    Note that $\dim (\svar{\lam}E \cap \tsvar\mu F )$ is equal to the number of boxes in the $r\times(n-r)$ grid, between $\lam$ and $\tilde \mu$.
+    This in turn is equal the number of stars in \eqref{eq:intersect-svar} minus the rank (since we must choose pivots in each block).
+
+\end{ex}
+
+\subsection{The Isomorphism}
+%%%%%%
 
 We want to exhibit a graded ring isomorphism between $H^*(\gr r)$ and a quotient of the ring $\Lambda$ of symmetric functions.
 Recall that $\Lambda$ is the projective limit of the graded rings $\Lambda(m):= \Z[e_0,e_1,\dots,e_m]$ where $e_k$ is the elementary symmetric polynomial.
@@ -854,7 +950,107 @@ To show it is ring isomorphism, it is sufficient to show that $H^*(\gr r)$ satis
 
 \lemref{lem:pieri-schur} also holds in $\Lambda(j)$ for $j \geq |\lam|+k$ sufficiently large.
 
-To 
+\section{Pieri's Formula for Schubert Varieties}
+%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{thm}\label{thm:pieri-svar}
+    For all partitions $\lam \subseteq r\times (n-r)$ and all $k\in \N$ the following equation holds in $\Lambda$:
+    \[ [\svar\lam]\smile[\svar{(k)}] = \sum_{\nu} [\svar\nu]\] 
+    where the sum ranges over all partitions obtained from $\lambda$ by adding $k$ boxes to $k$ distinct columns.
+\end{thm}
+\begin{proof}
+    To prove Pieri's formula in coghomology,
+it is sufficient to show that
+\begin{equation}
+\left([\svar\lam]\smile[\svar{(k)}]\right)\smile[\svar \mu]
+ =\left(\sum_{\nu} [\svar\nu] \right)\smile[\svar \mu]
+ \label{eq:pieri-cohom}
+\end{equation}
+for all $|\mu|= r(n-r)-|\lam| -|(k)|$.
+\justin{todo}
+\end{proof}
+
+Recall that choice of points from a variety is called \emph{generic} is they belong to Zariski-open dense subset. 
+\begin{prp}
+    \label{prp:generic-triple-cup}
+    \cite[Section~9.4]{fulton-young}
+
+    Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
+    Suppose $|\mu|= r(n-r)-|\lam| -k$.
+    Let $F$ and $E$ be the standard and opposite flags respectively.
+    Then for a generic flag $H$
+    \[\svar\lam E\cap \tsvar{\mu}F \cap \svar{(k)}H\]
+    contains a single point when the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
+    
+    Otherwise, the intersection empty.
+\end{prp}
+
+
+\begin{lem}
+    Suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
+    Suppose the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
+    Let $F$ and $E$ be the standard and opposite flags respectively.
+    Then for a generic flag $H$,
+    \[\svar\lam E\cap \tsvar{\mu}F \cap \svar{(k)}H\]
+    contains a single point.
+\end{lem}
+
+The following fact of linear algebra will be useful for computing the intersection in \prpref{prp:generic-triple-cup}.
+\begin{lem}
+    For any $M\in \mat_{r\times n}$, the row space is the orthogonal complement of the kernel, with respect to the usual inner product on $\C^n$.
+\end{lem}
+\begin{ex}\label{ex:pieri-nonempty}
+    Continuing \exref{ex:cup-prod},
+    we have $k = r(n-r)-|\lam|-|\mu|=28-9-16=3$.
+    From \exref{ex:cup-prod}, element $ \svar{\lam}E \cap \tsvar\mu F$ is the rowspace of a rank $r$ matrix $M$ of the form:
+
+\begin{align}
+    M=
+\left[
+\begin{array}{ccc|c|cc|ccc|cc}
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+    \bb0&\wb*&\wb*&\gb0&\gb0
+    \\
+    \rb0&\rb0&\bb0&\bb0&\wb*&\wb*&
+    \gb0&\gb0&\gb0&\gb0&\rb0
+    \\
+    \rb0&\bb0&\bb0&\wb*&\gb0&\gb0&
+    \gb0&\gb0&\gb0&\rb0&\rb0
+    \\
+    \bb0&\wb*&\wb*&\gb0&\gb0&\gb0&
+    \gb0&\gb0&\rb0&\rb0&\rb0
+\end{array}
+\right].
+\label{eq:intersect-svar}
+\end{align}
+
+Now $V \in \svar{H}$ if and only if there exists a vector $h\neq 0$ in $V\cap H_{n-r+1-k}$.
+Note that the generic flag $H$ depends only on the subspace $H_5 = H_{n-r+1-k}$ of dimension $5$.
+
+We construct a Zariski-dense open set $U \subseteq \grof{5}{\C^n}$ such that for all $H_5\in U$, there is exactly one $V \in \svar{\lam}E \cap \tsvar\mu F$ such that $V\cap H_5\neq 0$.
+
+Let $M_i$ be the set of columns with $*$'s in row $i$.
+Consider the set 
+%The kernel of $M$ is contained in 
+\[ K:=
+%\spn\{ e_1,e_7,e_{10},e_{11}\} \sqcup 
+\bigsqcup \{w \in \C^n ~:~ w|_{M_i} =0 \}\]
+Then $U := \{H_5 \in \grof{5}{\C^n} ~:~ K\cap H_5 = 0\}$ is a Zariski-open subset. 
+It is dense/generic since $\gr 5$ is irreducible.
+
+Now fix $H_5 \in U$.
+   
+\end{ex}
+
+\begin{proof}
+    The set  
+    \[U = \{ H\subset \C^n ~:~ \]
+
+    
+\end{proof}
+
+
 \comment{
 \justin{this doesn't work because $\svar{\mu\vee \lam}$ does not have homological dimension $|\lam|+\mu$}
 Now let $\mu,\lam$ be young diagrams in $(n-r)^r$.
