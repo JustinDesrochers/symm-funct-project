@@ -90,15 +90,16 @@ Write $\binom{[n]}{r}$ for the set of $r$-element subsets of $[n]:=\{1,\dots,n\}
 
 The following shows that each choice of pivot rows determines a chart of $\gr r$.
 \begin{prp}\label{prp:pivot-atlas-gr}
-    Then, $U_I \cong \C^{(n-r)r}$ and $\{U_I ~:~ I\in \binom{[n]}{r}\}$ is an atlas for $\gr r$.
+    Then, $U_I \cong \C^{r(n-r)}$ and $\{U_I ~:~ I\in \binom{[n]}{r}\}$ is an atlas for $\gr r$.
 \end{prp}
 \begin{rmk}\label{rmk:grass-zariski}
-    The isomorphism $U_I \cong \C^{(n-r)r}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
-    Throughout, we choose to view it as a homeomorphism onto the Euclidean topology of $\C^{(n-r)r}$, e.g., with the $2$-norm.
+    The isomorphism $U_I \cong \C^{r(n-r)}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
+    Throughout, we choose to view it as a homeomorphism onto the Euclidean topology of $\C^{r(n-r)}$, e.g., with the $2$-norm.
     The Grassmanian therefore becomes a smooth complex manifold.
     \justin{todo}
 
-    However, if the reader prefers, $U_I \cong \C^{(n-r)r}$ is also a homeomorphism onto the Zariski topology for the affine variety $\C^{(n-r)r}$.
+    However, if the reader prefers, $U_I \cong \C^{r(n-r)}$ is also a homeomorphism onto the Zariski topology for the affine variety $\C^{r(n-r)}$.
+    Under this perspective, $\gr r$ is a \emph{complex projective variety} of dimension $r(n-r)$
     This is the approach taken in \cite[Section~2.2.2]{3264EH} and \cite[Chapter 9]{fulton-young}.
 
     Everything we say in this text, will be true regardless of the chosen topology for the Grassmanian.
@@ -257,6 +258,12 @@ inequalities in the definition of the Schubert variety are equalities.
     \Lambda^I := (i_r -r,\dots, i_2 -2, i_1-1).
     \label{eq:set-young-bijection}
     \end{equation}
+
+\begin{ex}
+    Consider the Young diagram $\lam = (k)$ for some $k\in \N$.
+    Then 
+    \[\svar{(k)} = \bigg\{V\in \gr r ~:~ 1\leq \dim (V \cap \spn\{e_{r+k},\dots, e_n\})\bigg\}.\]
+\end{ex}
 
 \begin{lem}\label{lem:scell-pivot}
     \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
