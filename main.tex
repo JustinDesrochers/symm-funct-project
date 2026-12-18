@@ -723,8 +723,7 @@ The proof of \thmref{thm:cup-prod} follows from \emph{Kleiman's theorem}, see \c
     \end{array}
     \right]
     \end{align*}
-    \justin{update $\tsvar{}$ notation}
-
+    
 The intersection consists of the orbits of rank $r$ matrices of the form:
 \begin{align}
     \svar{\mu}E \cap \svar\lam F:
@@ -794,7 +793,8 @@ Recall that $\Lambda$ is the projective limit of the graded rings $\Lambda(m):= 
 The map in \thmref{thm:grass-cohom-ring} is clearly an isomorphism of graded vector spaces by
 \thmref{thm:grass-cohom-basis}. 
 To show it is ring isomorphism, it is sufficient to show that $H^*(\gr r)$ satisfies Pieri's formula, stated as follows for Schur polynomials.
-\justin{Explain why this is sufficient}
+The reason is that the 
+\emph{complete homogeneous symmetric functions} $h_k =s_{(k)}$ generate $\Lambda$.
 
 \begin{lem}\label{lem:pieri-schur}\cite[Eq.~5.16]{macdonald}
     For all partitions $\lam$ and all $k\in \N$ the following equation holds in $\Lambda$:
@@ -814,23 +814,26 @@ To show it is ring isomorphism, it is sufficient to show that $H^*(\gr r)$ satis
     \[ [\svar\lam]\smile[\svar{(k)}] = \sum_{\nu} [\svar\nu]\] 
     where the sum ranges over all partitions obtained from $\lambda$ by adding $k$ boxes to $k$ distinct columns.
 \end{thm}
+The proof follows from \prpref{prp:generic-triple-cup} in the next subsection.
 \begin{proof}
-Write the desired identity as
-\[ [\Omega_\lambda]\smile[\Omega_{(k)}] =\sum_{\nu}c_\nu[\Omega_\nu], \]
+Write the desired identity as (for some $a_\nu \in \Z$)
+\[ [\Omega_\lambda]\smile[\Omega_{(k)}] =\sum_{\nu}a_\nu[\Omega_\nu], \]
 where \(\nu\) ranges over partitions of size \(|\lambda|+k\) fitting inside the \(r\times(n-r)\) rectangle.
 We want to prove that
-\[ c_\nu= \begin{cases} 1 & \text{if }\nu/\lambda\text{ is a horizontal strip},\\ 0 & \text{otherwise}. \end{cases} \]
+\[ a_\nu= \begin{cases} 1 & \text{if }\nu/\lambda\text{ is a horizontal strip},\\ 0 & \text{otherwise}. \end{cases} \]
 
 By the duality \cite[Theorem 5.4]{naughton}, $\Omega_\nu F \cap \Omega_\mu E$ is 1 if $\nu=\mu^c$ and empty otherwise, where $E$ and $F$ are transverse flags. 
 we therefore have for all $\mu$ with $r(n-r)=|\mu|+|\lam|+k$
 \begin{align*}
     [\Omega_\lambda]\smile[\Omega_{(k)}]\smile[\Omega_\mu] 
-    &=\sum_{\nu}c_\nu[\Omega_\nu]\smile[\Omega_\mu] 
-    \\&=c_{\mu^c}[\Omega_{\mu^c} F \cap \Omega_\mu E] =1
+    &=\sum_{\nu}a_\nu[\Omega_\nu]\smile[\Omega_\mu] 
+    \\&=a_{\mu^c}[\Omega_{\mu^c} F \cap \Omega_\mu E] =1
 \end{align*}
-The result then follows from \prpref{prp:generic-triple-cup}.
+The result then follows from \prpref{prp:generic-triple-cup} in the next section.
 \end{proof}
 
+\subsection{The Triple Intersection}
+%%%%%
 Recall that choice of points from a variety is called \emph{generic} is they belong to Zariski-open dense subset. 
 \begin{prp}
     \label{prp:generic-triple-cup}
@@ -838,7 +841,7 @@ Recall that choice of points from a variety is called \emph{generic} is they bel
 
     Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
     Suppose $|\mu|= r(n-r)-|\lam| -k$.
-    Let $F$ and $E$ be the standard and opposite flags respectively.
+    Let $E$ and $F$ be the standard and opposite flags respectively.
     Then for a generic flag $H$
     \[\svar\lam F\cap \svar{\mu}E \cap \svar{(k)}H\]
     contains a single point when the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
@@ -848,7 +851,7 @@ Recall that choice of points from a variety is called \emph{generic} is they bel
 
 
 \begin{lem}
-    Let $F$ and $E$ be the standard and opposite flags respectively.
+    Let $E$ and $F$ be the standard and opposite flags respectively.
     Suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
     Suppose the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
     Then for a generic flag $H$,
@@ -860,10 +863,11 @@ The following fact of linear algebra will be useful for computing the intersecti
 \begin{lem}
     For any $M\in \mat_{r\times n}$, the row space is the orthogonal complement of the kernel, with respect to the usual inner product on $\C^n$.
 \end{lem}
+
 \begin{ex}\label{ex:pieri-nonempty}
     Continuing \exref{ex:cup-prod},
     we have $k = r(n-r)-|\lam|-|\mu|=28-9-16=3$.
-    From \exref{ex:cup-prod}, element $ \svar\lam F \cap \svar\mu E$ is the rowspace of a rank $r$ matrix $M$ of the form:
+    From \exref{ex:cup-prod}, an element of $ \svar\lam F \cap \svar\mu E$ is the rowspace of a rank $r$ matrix $M$ of the form:
 
 \begin{align}
     M=
@@ -884,6 +888,50 @@ The following fact of linear algebra will be useful for computing the intersecti
 \right].
 \label{eq:intersect-svar}
 \end{align}
+
+By \exref{ex:svar-vert-bar}, $V \in \svar{(k)}H$ if and only if $0\neq V\cap H_{n-r+1-k}$.
+Choose a flag $H$ from the generic set such that $H_{n-r+1-k}=H_5=\spn\{e_1,e_7,e_{10},e_{11},\ e_2+e_4+e_5+e_8\}$. 
+The first four vectors belong to $C^\bot$ and the last vector projects onto the left-most $*$ in each row.
+
+The unique $V=\spn\{e_2,e_4,e_5,e_8\}$ is the unique vector space in the intersection $\svar\lam F\cap \svar\mu E \cap \svar{(k)}H$.
+\end{ex}
+
+\begin{ex}\label{ex:pieri-bad-columns}
+    Take $n=11$, 
+    $r=4$, 
+    $\lam=(4, 2, 2, 1)$, 
+    and $\mu = (6, 4, 4, 2)$.
+    We still have 
+    $k = r(n-r)-|\lam|-|\mu|=28-9-16=3$.
+    An element of $ \svar\lam F \cap \svar\mu E$ is the rowspace of a rank $r$ matrix $N$ of the form:
+%\justin{$n+1-i-\lam_{r+1-i}$}
+\begin{align}
+    N=
+\left[
+\begin{array}{ccc|c|cc|ccc|cc}
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+    \bb0&\wb*&\wb*&\gb0&\gb0
+    \\
+    \rb0&\rb0&\bb0&\bb0&\wb*&\wb*&
+    \gb0&\gb0&\gb0&\gb0&\rb0
+    \\
+    \rb0&\bb0&\bb0&\wb*&\wb*&\gb0&
+    \gb0&\gb0&\gb0&\rb0&\rb0
+    \\
+    \bb0&\wb*&\gb0&\gb0&\gb0&\gb0&
+    \gb0&\gb0&\rb0&\rb0&\rb0
+\end{array}
+\right].
+\label{eq:intersect-svar}
+\end{align}
+
+Note there are two $*$'s in column $5$.
+We claim that the intersection 
+$\svar\lam F\cap \svar\mu E \cap \svar{(k)}H$ is empty.
+Indeed, the row space of $N$ is contained in 6 dimensional space $\spn\{ e_2, e_4, e_5, e_6, e_8, e_9\}$.
+However, the dimension of $H_{n-r+1-k} = H_5$ is $5$.
+Since $5 + 6 = 11 =n$, a generic choice of $H_5$ has trivial intersection with the rowspace.
+
 \end{ex}
 \begin{proof}
 By \exref{ex:svar-vert-bar}, $V \in \svar{(k)}H$ if and only if there exists a vector $h\neq 0$ in $V\cap H_{n-r+1-k}$.
@@ -967,73 +1015,4 @@ Then $\nu$ is obtained from $\lam$ by adding $k$ boxes.
 \bibliographystyle{alpha}
 
 
-\begin{ex}
-    
-    custom colouring
-example: $n=12$, $k=5$, $\lam=(5, 3, 2, 2, 1)$, $\mu = (5, 5, 4, 2, 0)$ 
-    we have $k(n-k)-|\lam|-|\mu|=35-13-16=6 =r$
-
-
-    \begin{align*}
-    \svar\lam F \cap \svar{\mu}E =
-    \left[
-    \begin{array}{ccc|c|cc|ccc|ccc}
-    \rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-    \bb0&\bb0&\bb0&\wb*&\wb*&\wb*
-    \\
-    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
-    \wb*&\wb*&\wb*&\gb0&\gb0&\rb0
-    \\
-    \rb0&\rb0&\bb0&\bb0&\wb*&\wb*&
-    \gb0&\gb0&\gb0&\gb0&\rb0&\rb0
-    \\
-    \rb0&\bb0&\bb0&\wb*&\gb0&\gb0&
-    \gb0&\gb0&\gb0&\rb0&\rb0&\rb0
-    \\
-    \bb0&\wb*&\wb*&\gb0&\gb0&\gb0&
-    \gb0&\gb0&\rb0&\rb0&\rb0&\rb0
-    \end{array}
-    \right]
-    \\
-    \svar{\mu} E=
-    \left[
-    \begin{array}{ccc|ccc|ccc|ccc}
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
-    \\
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
-    \wb*&\wb*&\wb*&\gb0&\gb0&\rb0
-    \\
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
-    \gb0&\gb0&\gb0&\gb0&\rb0&\rb0
-    \\
-    \wb*&\wb*&\wb*&\wb*&\gb0&\gb0&
-    \gb0&\gb0&\gb0&\rb0&\rb0&\rb0
-    \\
-    \wb*&\wb*&\wb*&\gb0&\gb0&\gb0&
-    \gb0&\rb0&\rb0&\rb0&\rb0&\rb0
-    \end{array}
-    \right]
-    \\
-    \svar\lam F=
-    \left[
-    \begin{array}{ccc|ccc|ccc|ccc}
-    \rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-    \bb0&\bb0&\bb0&\wb*&\wb*&\wb*
-    \\
-    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
-    \\
-    \rb0&\rb0&\bb0&\bb*&\wb*&\wb*&
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
-    \\
-    \rb0&\bb0&\bb0&\wb*&\wb*&\wb*&
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
-    \\
-    \bb*&\wb*&\wb*&\wb*&\wb*&\wb*&
-    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
-    \end{array}
-    \right]
-    \end{align*}
-\end{ex}
 \end{document}
