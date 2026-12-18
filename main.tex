@@ -35,7 +35,7 @@ We will assume basic familiarity with symmetric functions \cite{macdonald}.
 %%%%%%%%%%%%%%%%
 
 \begin{ex}
-Let $e_1,\dots, e_n$ be the standard basis for $E=\C^n$. The \emph{standard flag} $E_\bullet$ is given by $E_i = \spn\{e_1,\dots,e_i\}$ for all $1\leq i\leq n$.
+Let $e_1,\dots, e_n$ be the standard basis for $E=\C^n$. The \emph{standard flag} $E$ is given by $E_i = \spn\{e_1,\dots,e_i\}$ for all $1\leq i\leq n$.
 \end{ex}
 \subsection{Grassmanians}
 %%%%%%%%
@@ -180,25 +180,25 @@ Throughout this section, let $E=\C^n$, and consider the Grassmannian $\gr r$.
 %\subsection{Flags}
 %%%%%%%%
 \begin{dfn}
-A \emph{complete flag} $F_\bullet$ on $E\cong \C^n$ is an increasing sequence of vector spaces
+A \emph{complete flag} $F$ on $E\cong \C^n$ is an increasing sequence of vector spaces
 \begin{equation}
-    F_\bullet:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{n-1} \subset F_n =
+    F:\qquad 0=F_0 \subset F_1 \subset \cdots \subset F_{n-1} \subset F_n =
     \label{eq:complete-flag}
 \end{equation}
 such that $i=\dim F_i$.
 \end{dfn}
 \begin{ex}\label{ex-standard-flag}
-    The \emph{last vectors flag} $L_\bullet$ is given by $L_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
+    The \emph{last vectors flag} $F$ is given by $F_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
 \end{ex}
 
 
 \begin{dfn}\cite[Section~9.4]{fulton-young}\cite[Section~3.1]{3264EH}
-    Let $F_\bullet$ be a complete flag  on $E:=\C^n$.
+    Let $F$ be a complete flag  on $E:=\C^n$.
 For each \emph{Young diagram} $\lam$ with at most $r$ rows and $n-r$ columns,
 define the \emph{Schubert cell}
 as the subset
 \begin{align}
-        \scell\lam F_\bullet 
+        \scell\lam F 
     %=\{V\in \gr r:\, i= \dim(V \cap F_{k}) \text{ for } n-r+i - \lam_i\leq k \leq n+i - \lam_{i+1},\, 1\leq i\leq r\}
     =\{V : \dim(V\cap F_{n-r+i-\lam_i})
     = i >
@@ -214,7 +214,7 @@ To give intuition for the definition of Schubert cell, consider the sequence
 \end{equation}
 Each ``$\subseteq$'' in this sequence is either an equality, or decreases dimension by 1.
 Since $r=\dim V$, the dimension decreases exactly $r$ times.
-$V \in\,\scell\lam F_\bullet$ if and only if each $F_{n-r+i-\lam_i}$ has strictly greater dimension than the earlier subspaces.
+$V \in\,\scell\lam F$ if and only if each $F_{n-r+i-\lam_i}$ has strictly greater dimension than the earlier subspaces.
 
 The closure of a Schubert cell in $\gr r$ is the corresponding Schubert variety.
 This will be proven in \lemref{lem:closure-scell}.
@@ -222,7 +222,7 @@ This will be proven in \lemref{lem:closure-scell}.
     %\cite[Section~9.4]{fulton-young}
     For each Young diagram $\lam$ with at most $r$ rows and $n-r$ columns, the \emph{Schubert variety} is the variety 
     \begin{equation}
-        \svar\lam F_\bullet = 
+        \svar\lam F = 
     \{V\in \gr r~:~ i\leq \dim(V \cap F_{n-r+i - \lam_i}),~ 1\leq i\leq r\}.
     \label{eq:schu-var}
     \end{equation}
@@ -272,12 +272,12 @@ they also give several examples}
 
 \begin{lem}\label{lem:svar-pivot}
     \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
-    Let $L_\bullet$ be the last vectors flag.
+    Let $F$ be the last vectors flag.
     Let $\lam$ be a Young diagram  with at most $r$ rows and $n-r$ columns.
     The following are equivalent:
 \begin{enumerate}[(i)]
-    \item $V \in\svar{\lam}L_\bullet$
-    \item $V$ has a basis $v_1,\dots,v_r$ with $v_i\in L_{n-r+i-\lambda_i}$.
+    \item $V \in\svar\lam F$
+    \item $V$ has a basis $v_1,\dots,v_r$ with $v_i\in F_{n-r+i-\lambda_i}$.
     \item $V$ is the row space of a matrix $M$
     such that $r+1-i+\lam_i$ is the leftmost nonzero column in row $i$ of $M$.
 \end{enumerate}
@@ -285,29 +285,29 @@ they also give several examples}
 
 \begin{proof}
     $(ii)\implies (i)$
-    The $L_{n-r+j-\lambda_j}$ are nested, so $v_1,\dots,v_i\in L_{n-r+j-\lambda_j}$. 
-    They are linearly independent, so $\dim(V\cap L_{n-r+i-\lambda_i})\ge i$.
+    The $F_{n-r+j-\lambda_j}$ are nested, so $v_1,\dots,v_i\in F_{n-r+j-\lambda_j}$. 
+    They are linearly independent, so $\dim(V\cap F_{n-r+i-\lambda_i})\ge i$.
 
     $(i)\implies (ii)$
     Inductively,
     suppose $v_1,\dots,v_{i-1}$ are independent with 
-    $v_j\in L_{n-r+j-\lambda_j}\subseteq L_{n-r+i-\lambda_i}$. 
-    Then $\spn\{v_1,\dots,v_{i-1}\}$ is an $(i-1)$-dimensional subspace of $V\cap L_{n-r+i-\lambda_i}$, which has dimension $\geq i$. 
-    So we can choose $v_i\in V\cap L_{d_i}$ outside that span.
+    $v_j\in F_{n-r+j-\lambda_j}\subseteq F_{n-r+i-\lambda_i}$. 
+    Then $\spn\{v_1,\dots,v_{i-1}\}$ is an $(i-1)$-dimensional subspace of $V\cap F_{n-r+i-\lambda_i}$, which has dimension $\geq i$. 
+    So we can choose $v_i\in V\cap F_{}$ outside that span.
     The result is $r$ independent vectors in $V$, hence a basis. 
     
     $(iii)\iff (ii)$
     This follows from the fact that 
-    \[L_{n-r+i-\lambda_i}
+    \[F_{n-r+i-\lambda_i}
     =\spn \{e_{n-(r-i+\lambda_i)+1},\dots, e_n\}
     = \{w\in V: w_j=0 \text{ for } j<r-i+\lam_i+1\}.\]
 \end{proof}
 
 \begin{cor}\label{cor:scell-pivot}
     \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
-    Let $L_\bullet$ be the last vectors flag.
+    Let $F$ be the last vectors flag.
     Let $\lam$ be a Young diagram  with at most $r$ rows and $n-r$ columns.
-    Then $\scell{\lam}L_\bullet$ is the set of all orbits $\gl \C^r \cdot M$ 
+    Then $\scell{\lam}F$ is the set of all orbits $\gl \C^r \cdot M$ 
     such that $r+1-i+\lam_i$ is the pivot column in row $i$ of the (bottom-right) reduced row echelon form of $M$.
 \end{cor}
 
@@ -315,11 +315,11 @@ they also give several examples}
 \comment{
 \begin{ex}[fulton's convention standard flag]
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}E_\bullet$ in $\grof{5}{\C^12}$.
+    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
     In the $i$-th row (from the top), 
     the pivot column has column index $p_i=n-r-\lam_i+i$ (from the left).
     In this case, the pivots are in columns $3,6,8,9,11$.
-    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
 \[\left[\begin{array}{ccc|ccc|ccc|ccc}
 *   &*   &\bb1&\bb0&\bb0&\bb0&
 \bb0&\rb0&\rb0&\rb0&\rb0&\rb0
@@ -342,15 +342,15 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 \end{ex}
 
 \begin{ex}[fulton's convention reverse flag]
-    Let $L_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
+    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}E_\bullet$ in $\grof{5}{\C^12}$.
+    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
     In the $i$-th row (from the top), 
     the pivot column has column index $i+\lam_{r+1-i}$ (from the left).
 
     In this case, the pivots are in columns $2,4,5,7,10$.
 
-    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
 \[\left[
 \begin{array}{ccc|ccc|ccc|ccc}
 \rb0&\bb1&  * &0   &*   &0   &
@@ -379,7 +379,7 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 \begin{ex}[naughton's convention standard flag]
     Let $E_i = \spn\{e_{1},\dots,e_i\}$ be the standard flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}E_\bullet$ in $\grof{5}{\C^12}$.
+    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
     In the $i$-th row (from the top), 
     the pivot column has column index $n+1-i-\lam_{r+1-i}$ (from the left).
     %Equivalently, the pivot in the $k$-th row from the bottom has a pivot in the $p_i=n-r-\lam_i+i$ 
@@ -393,7 +393,7 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 
     In this case, the pivots are in columns $11,9,8,6,3$.
 
-    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
 \[\left[
 \begin{array}{ccc|ccc|ccc|ccc}
 *   &*   &0   &*   &*   &0   &
@@ -419,13 +419,13 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 \end{ex}
 
 \begin{ex}[naughton's convention reverse flag]
-    Let $L_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
+    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}L_\bullet$ in $\grof{5}{\C^12}$.
+    Consider $\scell{(5,3,2,2,1)}F$ in $\grof{5}{\C^12}$.
     In the $i$-th row (from the top), 
     the pivot column has column index $r+1-i+\lam_i$ (from the left).
     In this case, the pivots are in columns $3,6,8,9,11$.
-    Then $\scell{(5,3,2,2,1)}E_\bullet$ contains all $\gl\C^r$-orbits of matrices of the form 
+    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
 \[
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
@@ -570,58 +570,40 @@ $X= X^{2r(n-r)}= \scell{(0^r)} = \gr r $.
 \subsection{Geometry of Schubert varieties}
 %%%%%%%%%%%
 
-
+Every matrix has a unique reduced row echelon form.
+Since the pivots in the RREF determine a unique Young diagram, we have the following.
 
 \begin{prp}
     \label{prp:grass-union-of-scell}
+    Let $F$ be a complete flag on $\C^n$.
     The Grassmannian admits a decomposition into Schubert cells:
     \[
     \gr r=
     \bigsqcup_{\lambda\subseteq(n-r)^r}
-    \scell\lam F_\bullet,
+    \scell\lam F,
     \]
     where the union ranges over all partitions with at most $r$ rows
     and at most $n-r$ columns.
 \end{prp}
 
-\begin{proof}
-    Every $r$-dimensional subspace has a unique reduced row echelon
-    matrix. Its pivot columns form a strictly increasing sequence of indices 
-    $1\leq q_1<\cdots<q_r\leq n$.
-    Consider the partition $\lam = (\lam_1,\lam_2,\dots)$ with 
-    \begin{equation}
-        \lambda_{r+1-i}=q_i-i.
-        \label{eq:lam-pivot}
-    \end{equation}
-    The inequalities on the pivot columns imply
-    $n-r\geq\lambda_1\geq\cdots\geq\lambda_r\geq0$.
-    
-    Thus the pivot columns determine a unique partition with at most $r$ rows and $n-r$ columns.
-    By Lemma~\ref{lem:scell-pivot}, the
-    corresponding subspace belongs to $\scell\lam F_\bullet$.
-    Uniqueness of reduced row echelon form shows that the cells are
-    pairwise disjoint.
-    \justin{need explanation}
-\end{proof}
-
-
-
+The set of Young diagrams is a poset under inclusion
+($\lam \subseteq \mu~\iff$ $\lam_i\leq \mu_i$ for all rows $i$).
 \begin{lem}
     \label{lem:closure-scell}
     \cite[Excercise~9.4.13]{fulton-young}
-    The closure of $\scell\lam F_\bullet$ is the variety $\svar \lam F_\bullet$.
+    The closure of $\scell\lam F$ is the variety $\svar \lam F$.
     In particular
-    \[ \svar\lam F_\bullet = \bigsqcup_{\nu \supseteq \lam} \scell \nu F_\bullet\]
+    \[ \svar\lam F = \bigsqcup_{\nu \supseteq \lam} \scell \nu F\]
 \end{lem}
 
 \newpage
 
 Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr{n-r}$ depends only on $\lambda$.
 \justin{since $\gl$ acts transitively on the set of flags.}
-We write $\svar\lam$ instead of $\svar\lam F_\bullet$ when the choice of flag does not matter.
+We write $\svar\lam$ instead of $\svar\lam F$ when the choice of flag does not matter.
 
 \begin{lem}\cite[Section~9.4]{fulton-young}
-    $\svar \lam F_\bullet$ is an irreducible closed subvariety of $\cogr{n-r}$ with codimension $|\lam|$.
+    $\svar \lam F$ is an irreducible closed subvariety of $\cogr{n-r}$ with codimension $|\lam|$.
 \end{lem}
 
 \begin{cor}\cite[Excercise~9.4.13]{fulton-young}
@@ -663,12 +645,12 @@ By \cite[Theorem~2.35]{hatcher}, the $k$-th cellular and simplical homology grou
 
 
 \begin{dfn}
-Two flags $F_\bullet$ and $E_\bullet$ on $\C^n$ are \emph{transerve} if for all $i$
+Two flags $F$ and $E$ on $\C^n$ are \emph{transerve} if for all $i$
 \[ \dim (F_i \cap E_i) = \max \{0, \dim F_i +\dim E_i - n\}.\]
 \end{dfn}
 
 \begin{ex}
-    The standard flag $E_\bullet$ and the reverse standard flag $\tilde E_\bullet$ are transverse.
+    The standard flag $E$ and the reverse standard flag $\tilde E$ are transverse.
     Indeed, for all $i$ we have 
     \[\spn\{e_1,\dots,e_i\} \cap \spn\{e_{n-i+1},\dots,e_{n}\}
     =\spn \{e_j : 1\leq j +i-n \leq 2i-n\}\]
@@ -681,26 +663,21 @@ Two flags $F_\bullet$ and $E_\bullet$ on $\C^n$ are \emph{transerve} if for all 
     \justin{todo}
 \end{rmk}
 
-\begin{thm}\cite[Theorem 3.2]{naughton} 
+\begin{thm}\label{thm:cup-prod}
     %The classes $[\svar\lam]$ form a Z-basis for the cohomology ring $H^*(\gr r)$. Moreover, 
 $H^*(\gr r)$ is a graded ring and the \emph{cup product} of two classes 
 $[\svar\lam] \in H^{2|\lam|}(\gr r)$ and 
 $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
 \[
 [\svar\lam]\smile[\svar \mu]
- = [\svar \lam E\cap \svar \mu F] 
+ = [\svar \lam F\cap \svar \mu E] 
  \qquad\in H^{2|\lam|+2|\mu|}(\gr r)
  \]
  where $E$ and $F$ are any transverse flags on $\C^n$.
 \end{thm}
-
-\begin{rmk}[\textbf{Warning on Grading}]
-    We must compute the intersection 
-    $\svar \lam F_\bullet \cap \svar \mu E_\bullet$ 
-    at the appropriate cohomological degree.
-    In particular, we must choose the flags $F_\bullet$ and $E_\bullet$ such that the intersection is covered by open cells $\scell{\nu}H_\bullet$ of degree $2|\lam|+2|\mu|$, meaning the codimension of the cells is 
+Intuitively, the transverse assumption in \thmref{thm:cup-prod} ensures that the intersection is covered by open cells $\scell{\nu}H$ of degree $2|\lam|+2|\mu|$, meaning the codimension of the cells is 
     $|\nu|= |\lam|-|\mu|$.
-\end{rmk}
+The proof of \thmref{thm:cup-prod} follows from \emph{Kleiman's theorem}, see \cite[Theorem~7.1]{3264EH} for details.
 
 \newpage
 %custom colouring
@@ -712,7 +689,7 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
     If $E$ and $F$ are the standard and opposite flags respectively then we have Schubert varieties described by orbits of the following matrices
 
     \begin{align*}
-    \tsvar{\mu} E:
+    \svar{\mu} E:
     \left[
     \begin{array}{ccc|ccc|ccc|cc}
     \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
@@ -750,7 +727,7 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
 
 The intersection consists of the orbits of rank $r$ matrices of the form:
 \begin{align}
-    \tsvar{\mu}E \cap \svar\lam F:
+    \svar{\mu}E \cap \svar\lam F:
 \left[
 \begin{array}{ccc|c|cc|ccc|cc}
     \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
@@ -771,7 +748,7 @@ We have $r(n-r)-|\lam|-|\mu|=28-9-16=3$.
 
 \end{ex}
 
-    Note that $\dim (\svar{\lam}E \cap \tsvar\mu F )$ is equal to the number of boxes in the $r\times(n-r)$ grid, between $\lam$ and $\tilde \mu$.
+    Note that $\dim (\svar\lam F \cap \svar\mu E )$ is equal to the number of boxes in the $r\times(n-r)$ grid, between $\lam$ and $\tilde \mu$.
     This in turn is equal the number of stars in \eqref{eq:intersect-svar} minus the rank (since we must choose pivots in each block).
 
 \begin{rmk}\label{rmk:dim-intersect}
@@ -781,13 +758,13 @@ We have $r(n-r)-|\lam|-|\mu|=28-9-16=3$.
 
     Each $C_i$ is parameterized by choosing a nonzero vector for the stars up to scalar multiple. 
     Therefore, we have an isomorphism of varieties
-    \[ \svar{\lam}E \cap \tsvar\mu F \cong \bbp C_1 \times \cdots \times \bbp C_r
+    \[ \svar\lam F \cap \svar\mu E \cong \bbp C_1 \times \cdots \times \bbp C_r
     \cong \bbp^{\dim C_1-1} \times \cdots \times \bbp^{\dim C_r-1}
     \] 
     where $\dim C_i$ is the nuber of stars in row $i$ of \eqref{eq:intersect-svar}.
     In particular, the dimension of the intersection is 
     \begin{equation}
-        \dim (\svar{\lam}E \cap \tsvar\mu F )
+        \dim (\svar\lam F \cap \svar\mu E )
         =\sum_{i=1}^r (\dim C_i-1) = r(n-r)-|\lam|-|\mu|
         \label{eq:dim-transerve-svar}
     \end{equation}
@@ -844,12 +821,12 @@ where \(\nu\) ranges over partitions of size \(|\lambda|+k\) fitting inside the 
 We want to prove that
 \[ c_\nu= \begin{cases} 1 & \text{if }\nu/\lambda\text{ is a horizontal strip},\\ 0 & \text{otherwise}. \end{cases} \]
 
-By the duality \cite[Theorem 5.4]{naughton}, $\Omega_\nu E \cap \Omega_\mu F$ is 1 if $\nu=\mu^c$ and empty otherwise, where $E$ and $F$ are transverse flags. 
+By the duality \cite[Theorem 5.4]{naughton}, $\Omega_\nu F \cap \Omega_\mu E$ is 1 if $\nu=\mu^c$ and empty otherwise, where $E$ and $F$ are transverse flags. 
 we therefore have for all $\mu$ with $r(n-r)=|\mu|+|\lam|+k$
 \begin{align*}
     [\Omega_\lambda]\smile[\Omega_{(k)}]\smile[\Omega_\mu] 
     &=\sum_{\nu}c_\nu[\Omega_\nu]\smile[\Omega_\mu] 
-    \\&=c_{\mu^c}[\Omega_{\mu^c} E \cap \Omega_\mu F] =1
+    \\&=c_{\mu^c}[\Omega_{\mu^c} F \cap \Omega_\mu E] =1
 \end{align*}
 The result then follows from \prpref{prp:generic-triple-cup}.
 \end{proof}
@@ -863,7 +840,7 @@ Recall that choice of points from a variety is called \emph{generic} is they bel
     Suppose $|\mu|= r(n-r)-|\lam| -k$.
     Let $F$ and $E$ be the standard and opposite flags respectively.
     Then for a generic flag $H$
-    \[\svar\lam E\cap \tsvar{\mu}F \cap \svar{(k)}H\]
+    \[\svar\lam F\cap \svar{\mu}E \cap \svar{(k)}H\]
     contains a single point when the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
     
     Otherwise, the intersection empty.
@@ -875,7 +852,7 @@ Recall that choice of points from a variety is called \emph{generic} is they bel
     Suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
     Suppose the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
     Then for a generic flag $H$,
-    \[\svar\lam E\cap \tsvar{\mu}F \cap \svar{(k)}H\]
+    \[\svar\lam F\cap \svar\mu E \cap \svar{(k)}H\]
     contains a single point.
 \end{lem}
 
@@ -886,7 +863,7 @@ The following fact of linear algebra will be useful for computing the intersecti
 \begin{ex}\label{ex:pieri-nonempty}
     Continuing \exref{ex:cup-prod},
     we have $k = r(n-r)-|\lam|-|\mu|=28-9-16=3$.
-    From \exref{ex:cup-prod}, element $ \svar{\lam}E \cap \tsvar\mu F$ is the rowspace of a rank $r$ matrix $M$ of the form:
+    From \exref{ex:cup-prod}, element $ \svar\lam F \cap \svar\mu E$ is the rowspace of a rank $r$ matrix $M$ of the form:
 
 \begin{align}
     M=
@@ -914,7 +891,7 @@ Note that the generic flag $H$ depends only on the subspace $L = H_{n-r+1-k}$ of
 
 
 
-We construct a Zariski-dense open set $U \subseteq \grof{n-r+1-k}{\C^n}$ such that for all $L\in U$, there is exactly one $V \in \svar{\lam}E \cap \tsvar\mu F$ such that $V\cap L\neq 0$.
+We construct a Zariski-dense open set $U \subseteq \grof{n-r+1-k}{\C^n}$ such that for all $L\in U$, there is exactly one $V \in \svar\lam F \cap \svar\mu E$ such that $V\cap L\neq 0$.
 Following \cite[Theorem~5.7]{naughton}, 
     let $C=C_1\oplus \cdots \oplus C_r$ as in \rmkref{rmk:dim-intersect}.
     We want:
@@ -949,10 +926,10 @@ We also have that $L \cap C \cap C_i^\bot =0 $, so there is a nonzero projection
 %Moreover, $v_i \in \spn\{ e_1,e_7,e_{10},e_{11}\}^\bot$.
 
 Now consider $V = \spn \{v_i :~ 1\leq i\leq r\}$ in $\gr r$.
-Then $V \in \svar{\lam}E \cap \tsvar\mu F$ and $v=\sum_i v_i$ is contained in $V\cap L$.
+Then $V \in \svar\lam F \cap \svar\mu E$ and $v=\sum_i v_i$ is contained in $V\cap L$.
 Thus, $V\cap L$ is nonzero.
 
-Lastly, to show uniqueness, suppose $W \in \svar{\lam}E \cap \tsvar\mu F$
+Lastly, to show uniqueness, suppose $W \in \svar\lam F \cap \svar\mu E$
 and $w \in W\cap L$ is nonzero.
 Let $w_i\in C_i$ be the rows of $W$, so $W=\spn\{w_i:~ 1\leq i\leq r\} \subseteq C$.
 We have $w \in L\cap C = \spn \{v\}$,
@@ -965,7 +942,7 @@ Thus, $V =\spn\{w_i\} =W$.
 \comment{
 \justin{this doesn't work because $\svar{\mu\vee \lam}$ does not have homological dimension $|\lam|+\mu$}
 Now let $\mu,\lam$ be young diagrams in $(n-r)^r$.
-We compute the intersection $\svar{\lam} \cap \svar\mu$.
+We compute the intersection $\svar\lam  \cap \svar\mu$.
 We have 
 \begin{align}
     \svar\lam \cap \svar\mu 
@@ -988,4 +965,75 @@ Then $\nu$ is obtained from $\lam$ by adding $k$ boxes.
 \newpage
 \bibliography{bib}
 \bibliographystyle{alpha}
+
+
+\begin{ex}
+    
+    custom colouring
+example: $n=12$, $k=5$, $\lam=(5, 3, 2, 2, 1)$, $\mu = (5, 5, 4, 2, 0)$ 
+    we have $k(n-k)-|\lam|-|\mu|=35-13-16=6 =r$
+
+
+    \begin{align*}
+    \svar\lam F \cap \svar{\mu}E =
+    \left[
+    \begin{array}{ccc|c|cc|ccc|ccc}
+    \rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
+    \bb0&\bb0&\bb0&\wb*&\wb*&\wb*
+    \\
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+    \wb*&\wb*&\wb*&\gb0&\gb0&\rb0
+    \\
+    \rb0&\rb0&\bb0&\bb0&\wb*&\wb*&
+    \gb0&\gb0&\gb0&\gb0&\rb0&\rb0
+    \\
+    \rb0&\bb0&\bb0&\wb*&\gb0&\gb0&
+    \gb0&\gb0&\gb0&\rb0&\rb0&\rb0
+    \\
+    \bb0&\wb*&\wb*&\gb0&\gb0&\gb0&
+    \gb0&\gb0&\rb0&\rb0&\rb0&\rb0
+    \end{array}
+    \right]
+    \\
+    \svar{\mu} E=
+    \left[
+    \begin{array}{ccc|ccc|ccc|ccc}
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
+    \\
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\gb0&\gb0&\rb0
+    \\
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \gb0&\gb0&\gb0&\gb0&\rb0&\rb0
+    \\
+    \wb*&\wb*&\wb*&\wb*&\gb0&\gb0&
+    \gb0&\gb0&\gb0&\rb0&\rb0&\rb0
+    \\
+    \wb*&\wb*&\wb*&\gb0&\gb0&\gb0&
+    \gb0&\rb0&\rb0&\rb0&\rb0&\rb0
+    \end{array}
+    \right]
+    \\
+    \svar\lam F=
+    \left[
+    \begin{array}{ccc|ccc|ccc|ccc}
+    \rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
+    \bb0&\bb0&\bb0&\wb*&\wb*&\wb*
+    \\
+    \rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
+    \\
+    \rb0&\rb0&\bb0&\bb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
+    \\
+    \rb0&\bb0&\bb0&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
+    \\
+    \bb*&\wb*&\wb*&\wb*&\wb*&\wb*&
+    \wb*&\wb*&\wb*&\wb*&\wb*&\wb*
+    \end{array}
+    \right]
+    \end{align*}
+\end{ex}
 \end{document}
