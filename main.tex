@@ -760,21 +760,8 @@ In particular, the Schubert classes form an additive basis for the cohomology of
 \end{proof}
 
 
-\subsection{P\"{u}cker Coordinates}
-\justin{maybe}
-%%%%%%%%
-
-\subsection{Bundles}
-\justin{maybe}
-%%%%%%%
-
-\begin{prp}
-    \justin{Conjecture}
-    $s_\lam(x_1,\dots,x_n) = \frac{\det [x_i^{\lam_j+n-j}]}{\det[x_i^{n-j}]}$ is a ratio of plucker coordinates.
-\end{prp}
 
 
-\newpage
 \section{Cohomology}
 %%%%%%%%%%%%%%%%
 
@@ -977,15 +964,20 @@ To show it is ring isomorphism, it is sufficient to show that $H^*(\gr r)$ satis
     where the sum ranges over all partitions obtained from $\lambda$ by adding $k$ boxes to $k$ distinct columns.
 \end{thm}
 \begin{proof}
-    To prove Pieri's formula in coghomology,
-it is sufficient to show that
-\begin{equation}
-\left([\svar\lam]\smile[\svar{(k)}]\right)\smile[\svar \mu]
- =\left(\sum_{\nu} [\svar\nu] \right)\smile[\svar \mu]
- \label{eq:pieri-cohom}
-\end{equation}
-for all $|\mu|= r(n-r)-|\lam| -|(k)|$.
-\justin{todo}
+Write the desired identity as
+\[ [\Omega_\lambda]\smile[\Omega_{(k)}] =\sum_{\nu}c_\nu[\Omega_\nu], \]
+where \(\nu\) ranges over partitions of size \(|\lambda|+k\) fitting inside the \(r\times(n-r)\) rectangle.
+We want to prove that
+\[ c_\nu= \begin{cases} 1 & \text{if }\nu/\lambda\text{ is a horizontal strip},\\ 0 & \text{otherwise}. \end{cases} \]
+
+By the duality \cite[Theorem 5.4]{naughton}, $\Omega_\nu E \cap \Omega_\mu F$ is 1 if $\nu=\mu^c$ and empty otherwise, where $E$ and $F$ are transverse flags. 
+we therefore have for all $\mu$ with $r(n-r)=|\mu|+|\lam|+k$
+\begin{align*}
+    [\Omega_\lambda]\smile[\Omega_{(k)}]\smile[\Omega_\mu] 
+    &=\sum_{\nu}c_\nu[\Omega_\nu]\smile[\Omega_\mu] 
+    \\&=c_{\mu^c}[\Omega_{\mu^c} E \cap \Omega_\mu F] =1
+\end{align*}
+The result then follows from \prpref{prp:generic-triple-cup}.
 \end{proof}
 
 Recall that choice of points from a variety is called \emph{generic} is they belong to Zariski-open dense subset. 
