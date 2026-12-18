@@ -259,10 +259,24 @@ inequalities in the definition of the Schubert variety are equalities.
     \label{eq:set-young-bijection}
     \end{equation}
 
-\begin{ex}
+\begin{ex}\label{ex:svar-vert-bar}
     Consider the Young diagram $\lam = (k)$ for some $k\in \N$.
     Then 
     \[\svar{(k)} = \bigg\{V\in \gr r ~:~ 1\leq \dim (V \cap \spn\{e_{r+k},\dots, e_n\})\bigg\}.\]
+\end{ex}
+
+
+\begin{ex}\label{ex:svar-rectangle}
+    \cite[Section~3.1]{3264EH}
+    Let $1\leq r\leq m$ and consider rectangle $(n-m)^r$ with $r$ rows and $n-m$ columns.
+    The Schubert variety
+    \begin{align*}
+         \svar{(n-m)^r} F_\bullet 
+         &= 
+        \{V\in \gr r~:~ i\leq \dim(V \cap F_{m-r+i }),~ 1\leq i\leq r\}.
+        \\&=\{V\in \gr r~:~ V \subseteq F_m\}.
+        \\& =\grof{r}{F_m}.
+    \end{align*}
 \end{ex}
 
 \begin{lem}\label{lem:scell-pivot}
@@ -833,8 +847,8 @@ $[\svar\mu] \in H^{2|\mu|}(\gr r)$ is given by
 \newpage
 %custom colouring
 \begin{ex}\label{ex:cup-prod}
-    Take $n=12$, 
-    $r=5$, 
+    Take $n=11$, 
+    $r=4$, 
     $\lam=(4, 2, 2, 1)$, 
     and $\mu = (5, 5, 4, 2)$.
     If $E$ and $F$ are the standard and opposite flags respectively then we have Schubert varieties described by orbits of the following matrices
@@ -906,8 +920,11 @@ Let $C_i = F_{n-r-\lam_i+i} \cap \tilde F_{n+1-i -\mu_{r+1-i}}$.
     \] 
     where $c_i$ is the nuber of stars in row $i$ of \eqref{eq:intersect-svar}.
     In particular, the dimension of the intersection is 
-    \[ \dim (\svar{\lam}E \cap \tsvar\mu F )
-    =\sum_{i=1}^r (c_i-1) = r(n-r)-|\lam|-|\mu|\]
+    \begin{equation}
+        \dim (\svar{\lam}E \cap \tsvar\mu F )
+        =\sum_{i=1}^r (c_i-1) = r(n-r)-|\lam|-|\mu|
+        \label{eq:dim-transerve-svar}
+    \end{equation}
     which in this example is $28-9-16=3$.
 
     Note that $\dim (\svar{\lam}E \cap \tsvar\mu F )$ is equal to the number of boxes in the $r\times(n-r)$ grid, between $\lam$ and $\tilde \mu$.
@@ -1028,19 +1045,51 @@ The following fact of linear algebra will be useful for computing the intersecti
 Now $V \in \svar{H}$ if and only if there exists a vector $h\neq 0$ in $V\cap H_{n-r+1-k}$.
 Note that the generic flag $H$ depends only on the subspace $H_5 = H_{n-r+1-k}$ of dimension $5$.
 
+
+
 We construct a Zariski-dense open set $U \subseteq \grof{5}{\C^n}$ such that for all $H_5\in U$, there is exactly one $V \in \svar{\lam}E \cap \tsvar\mu F$ such that $V\cap H_5\neq 0$.
+Following \cite[Theorem~5.7]{naughton}, we want the generic subspace $H_5$ to intersect $C=\bigoplus_i C_i$ in a single line.
+For this to happen we need:
+\begin{enumerate}
+    \item $ H_5 \cap C = \spn \{h\}$ for some nonzero vector $h$.
+    \item $h$ has a nonzero projection to each $C_i$.
+\end{enumerate}
 
-Let $M_i$ be the set of columns with $*$'s in row $i$.
-Consider the set 
-%The kernel of $M$ is contained in 
-\[ K:=
-%\spn\{ e_1,e_7,e_{10},e_{11}\} \sqcup 
-\bigsqcup \{w \in \C^n ~:~ w|_{M_i} =0 \}\]
-Then $U := \{H_5 \in \grof{5}{\C^n} ~:~ K\cap H_5 = 0\}$ is a Zariski-open subset. 
-It is dense/generic since $\gr 5$ is irreducible.
+%Let $M_i$ be the set of columns with $*$'s in row $i$.
 
-Now fix $H_5 \in U$.
-   
+
+By \exref{ex:svar-rectangle} and \exref{ex:svar-vert-bar}, we have proper closed subsets
+\begin{align*}
+    \svar{(1,1)}D_0 
+    &=\{W \in \gr 5 ~:2 \leq \dim W\cap C\}
+    \\
+    \bigcup_i \svar{(c_i)}D_i
+    &= \bigcup_{i=1}^4\{W \in \gr 5 ~:1\leq W\cap C\cap C_i^\bot \}.
+\end{align*}
+for some flags $D_0,\dots, D_4$.
+Define $U$ to be the nonempty Zariski-open subset
+\begin{equation}
+    \gr 5 \setminus \left(\svar{(1,1)}D_0 \cup \bigcup_i \svar{(c_i)}D_i \right).
+\end{equation} 
+$U$ is dense/generic, since $\gr 5$ is irreducible.
+
+Now fix $H_5 \in U$. We have $\dim H_5 \cap C= 1$.
+Choose $0\neq h \in H_5 \cap C$. 
+We also have that $H_5 \cap C \cap C_i^\bot =0 $, so there is a nonzero projection $h_i \in C_i$ of $h$.
+
+%Moreover, $h_i \in \spn\{ e_1,e_7,e_{10},e_{11}\}^\bot$.
+
+Now consider $V = \spn \{h_i ~:~ 1\leq i\leq r\}$ in $\gr r$.
+Then $V \in \svar{\lam}E \cap \tsvar\mu F$ and $h=\sum_i h_i$ is contained in $V\cap H_5$.
+Thus, $V\cap H_5$ is nonzero.
+
+Lastly, to show uniqueness, suppose $V' \in \svar{\lam}E \cap \tsvar\mu F$
+and $w \in V'\cap H_5$ is nonzero.
+Let $v_i\in C_i$ be the rows of $V'$, so $V'=\spn\{v_1,\dots,v_4\} \subseteq C$.
+We have $w \in H_5\cap C = \spn \{h\}$,
+so $w$ is proportional to $h$. 
+Writing $w$ as a linear combination of $v_i$, we see that $h_i$ is proportial to $v_i$ by linear independence.
+Thus, $V =\spn\{v_1,\dots,v_4\} =V'$.
 \end{ex}
 
 \begin{proof}
