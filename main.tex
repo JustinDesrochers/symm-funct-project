@@ -259,112 +259,6 @@ An alternative description by orbits is given in the next subsetion.
 \end{cor}
 
 
-\comment{
-\begin{ex}[fulton's convention standard flag]
-    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
-    In the $i$-th row (from the top), 
-    the pivot column has column index $p_i=n-r-\lam_i+i$ (from the left).
-    In this case, the pivots are in columns $3,6,8,9,11$.
-    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
-\[\left[\begin{array}{ccc|ccc|ccc|ccc}
-*   &*   &\wb1&\bb0&\bb0&\bb0&
-\bb0&\bb0&\rb0&\rb0&\rb0&\rb0
-\\
-*   &*   &0  &*   &*   &\wb1&
-\bb0&\bb0&\bb0&\rb0&\rb0&\rb0
-\\
-*   &*   &0   &*   &*   &0   &
-*   &\wb1&\bb0&\bb0&\rb0&\rb0
-\\
-*   &*   &0   &*   &*   &0   &
-*   &0   &\wb1&\bb0&\rb0&\rb0
-\\
-*   &*   &0   &*   &*   &0   &
-*   &0   &0   &0   &\wb1&\rb0
-\end{array}\right]\]
-
-where the $*$s can be any complex number.
-There are $n-r-\lam_i$ stars in the $i$-th row.
-\end{ex}
-
-\begin{ex}[fulton's convention opposite flag]
-    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the opposite flag.
-    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
-    In the $i$-th row (from the top), 
-    the pivot column has column index $i+\lam_{r+1-i}$ (from the left).
-
-    In this case, the pivots are in columns $2,4,5,7,10$.
-
-    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
-\[\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\wb1&  * &0   &*   &0   &
-0   &*  &*    &0   &*   &*
-\\
-\rb0&\rb0&\bb0&\wb1&*   &0   &
-0   &*   &*   &0   &*   &*
-\\
-\rb0&\rb0&\rb0&\rb0&\bb0&\wb1&
-0   &*   &*   &0   &*   &*
-\\
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-\wb1&*   &*   &0   &*   &*
-\\
-\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb0&\wb1&*   &*
-\end{array}
-\right]\]
-where the $*$s can be any complex number.
-There are $n-r-\lam_i$ stars in the $i$-th row.
-
-
-\end{ex}
-}
-
-\begin{ex}[naughton's convention standard flag]
-    Let $E_i = \spn\{e_{1},\dots,e_i\}$ be the standard flag.
-    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
-    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
-    In the $i$-th row (from the top), 
-    the pivot column has column index $n+1-i-\lam_{r+1-i}$ (from the left).
-    %Equivalently, the pivot in the $k$-th row from the bottom has a pivot in the $p_i=n-r-\lam_i+i$ 
-
-    \comment{
-    $j=r+1-i$ so $i=r+1-j$ and 
-    $n+1-i-\lam_{r+1-i} 
-    = n+1-(r+1-j)-\lam_{r+1-(r+1-j)}
-    = n-r+j-\lam_{j}$
-    }
-
-    In this case, the pivots are in columns $11,9,8,6,3$.
-
-    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
-\[\left[
-\begin{array}{ccc|ccc|ccc|ccc}
-*   &*   &0   &*   &*   &0   &
-*   &0   &0   &0   &\wb1&\bb0
-\\
-*   &*   &0   &*   &*   &0   &
-*   &0   &\wb1&\bb0&\bb0&\rb0
-\\
-*   &*   &0   &*   &*   &0   &
-*   &\wb1&\bb0&\bb0&\rb0&\rb0
-\\
-*   &*   &0  &*   &*   &\wb1&
-\bb0&\bb0&\bb0&\rb0&\rb0&\rb0
-\\
-*   &*   &\wb1&\bb0&\bb0&\bb0&
-\bb0&\bb0&\rb0&\rb0&\rb0&\rb0
-\end{array}
-\right]\]
-where the $*$s can be any complex number.
-There are $n-r-\lam_i$ stars in the $i$-th row.
-
-
-\end{ex}
-
 \begin{ex}[Opposite Flag]\label{ex:naugton-conv-op}
     Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the opposite flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
@@ -393,12 +287,12 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 \end{array}
 \right]
 \qquad
-\begin{array}{cccccccc}
-5&\bb{~}&\bb{~}&\bb{~}&\bb{~}&\bb{~}&*&*\\
-3&\bb{~}&\bb{~}&\bb{~}&*&*&*&*\\
-2&\bb{~}&\bb{~}&*&*&*&*&*\\
-2&\bb{~}&\bb{~}&*&*&*&*&*\\
-1&\bb{~}&*&*&*&*&*&*\\
+\lam =\begin{array}{cccccccc}
+\bb{~}&\bb{~}&\bb{~}&\bb{~}&\bb{~}&*&*\\
+\bb{~}&\bb{~}&\bb{~}&*&*&*&*\\
+\bb{~}&\bb{~}&*&*&*&*&*\\
+\bb{~}&\bb{~}&*&*&*&*&*\\
+\bb{~}&*&*&*&*&*&*\\
 \end{array}
 \]
 where the $*$s can be any complex number.
@@ -408,6 +302,54 @@ In particular $\lam_i$ is the
 \textbf{number of $0$'s between the pivot in the $i$-th row and the $(r-1)\times (r-1)$ staircase} 
 in the top right.
 \end{ex}
+
+For any partition $\lambda$ in the $r\times(n-r)$ grid, we denote by $\tilde{\lam}$ the $180^\circ$-rotation of $\lam$.
+This is useful for visualizing Schubert cells/varieties with respect to the standard flag.
+$\tilde\lam$ will also be needed for intersections in \secref{sec:pieri}.
+\begin{ex}[Standard flag]
+    Let $E_i = \spn\{e_{1},\dots,e_i\}$ be the standard flag.
+    Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
+    Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
+    In the $i$-th row (from the top), 
+    the pivot column has column index $n+1-i-\lam_{r+1-i}$ (from the left).
+
+    In this case, the pivots are in columns $11,9,8,6,3$.
+    Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
+\[\left[
+\begin{array}{ccc|ccc|ccc|ccc}
+*   &*   &0   &*   &*   &0   &
+*   &0   &0   &0   &\wb1&\bb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &0   &\wb1&\bb0&\bb0&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &\wb1&\bb0&\bb0&\rb0&\rb0
+\\
+*   &*   &0  &*   &*   &\wb1&
+\bb0&\bb0&\bb0&\rb0&\rb0&\rb0
+\\
+*   &*   &\wb1&\bb0&\bb0&\bb0&
+\bb0&\bb0&\rb0&\rb0&\rb0&\rb0
+\end{array}
+\right]
+\qquad
+\tilde \lam =
+\begin{array}{cccccccc}
+*&*&*&*&*&*&\bb{~}&\\
+*&*&*&*&*&\bb{~}&\bb{~}&\\
+*&*&*&*&*&\bb{~}&\bb{~}&\\
+*&*&*&*&\bb{~}&\bb{~}&\bb{~}&\\
+*&*&\bb{~}&\bb{~}&\bb{~}&\bb{~}&\bb{~}&\\
+\end{array}\]
+where the $*$s can be any complex number.
+There are $n-r-\lam_i$ stars in the $i$-th row.
+
+
+\end{ex}
+
+
+
 
 
 \subsection{The Grassmannian as a CW-complex}
