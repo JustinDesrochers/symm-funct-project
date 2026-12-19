@@ -47,86 +47,69 @@ Some familiarity with algebraic geometry \cite{EH00} is required for section \se
 The \emph{Grassmannian} 
 $\gr r = \cogr{n-r}$
 is the parameter space of $r$-dimensional subspaces of $ \C^n$.
-Such a subspace $V\subseteq$ corresponds to choosing an $r\times n$-matrix whose rows are a basis for $V$.
-The choice of matrix is unique up to rows operations.
-We may therefore identify the Grassmanian with the set of orbits 
-%(i.e. \emph{moduli space})
+Such a subspace $V\subseteq \C^n$ corresponds to choosing an $r\times n$-matrix whose rows are a basis for $V$.
+The choice of matrix is unique up to row operations.
+We may therefore identify the Grassmannian with the set of orbits 
 \begin{equation}
     \gr r \cong \{ \gl \C^r \cdot M ~:~ M\in \mat_{r\times n} ~\text{of rank } r \}.
 \end{equation}
 
-We want to endow $\gr r$ with the topology of a $r(n-r)$-dimensional \emph{smooth complex manifold}.
-That is, we want \emph{charts} $U_I$, each homeomorphic to the Euclidean space $\C^{n(n- r)}$,
-which can be glued together to form an \emph{atlas} $\{U_I\}_I$ for $\gr r$.
+We want to endow $\gr r$ with the topology of an $r(n-r)$-dimensional \emph{smooth complex manifold}.
+That is, we want \emph{charts} $U_\lam$, each homeomorphic to the Euclidean space $\C^{r(n-r)}$,
+which can be glued together to form an \emph{atlas} $\{U_\lam\}_\lam$ for $\gr r$.
 
-
-Following \cite[Section~2]{WY23}, 
-every matrix $M\in \mat_{r\times n}$ of rank $r$ has a unique \emph{reduced row echelon form}.
-
-Write $\binom{[n]}{r}$ for the set of $r$-element subsets of $[n]:=\{1,\dots,n\}$.
 \begin{dfn}\cite[Section~2.2.2]{3264EH}
-    For each $I\in \binom{[n]}{r}$, let $U_I \subset \gr r$ of orbits with pivot rows $I$.
-    i.e. 
-    \[ U_I = \{V \in \gr r ~:~ e_i \not\in V, \text{ for all } i\in I\}.\]
+    Let $\lam=(\lam_1\geq\dots\geq\lam_r\geq 0)$ be a Young diagram
+    with at most $r$ rows and at most $n-r$ columns (see \exref{ex:naugton-conv-op}).
+    Let $U_\lam$ be the subset of orbits $\gl\C^r\cdot M \in \gr r$ 
+    such that column $r+1-i+\lam_i$ of $M$ is the $i$-th standard basis vector $e_i\in\C^r$, for each $1\leq i \leq r$.
+    Equivalently,
+    \[ U_\lam = \big\{V \in \gr r ~:~ V\cap \spn\{e_j : j\neq r+1-i+\lam_i\} = 0\big\}. \]
 \end{dfn}
 
-The following shows that each choice of pivot rows determines a chart of $\gr r$.
+Note that these columns $r+1-i+\lam_i$ are exactly the pivot columns appearing in \lemref{lem:svar-pivot}(iii).
+
+The following shows that each choice of pivot columns determines a chart of $\gr r$.
 \begin{prp}\label{prp:pivot-atlas-gr}
-    Then, $U_I \cong \C^{r(n-r)}$ and $\{U_I ~:~ I\in \binom{[n]}{r}\}$ is an atlas for $\gr r$.
+    For each $\lam$ in the $r\times (n-r)$ grid, $U_\lam \cong \C^{r(n-r)}$.
+    Furthermore, $\{U_\lam \}$ is an atlas for $\gr r$.
 \end{prp}
 \begin{rmk}\label{rmk:grass-zariski}
-    The isomorphism $U_I \cong \C^{r(n-r)}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
-    Throughout, we choose to view it as a homeomorphism onto the Euclidean topology of $\C^{r(n-r)}$, e.g., with the $2$-norm.
-    The Grassmanian therefore becomes a smooth complex manifold.
+    The isomorphism $U_\lam \cong \C^{r(n-r)}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
+    We primarily view it as a homeomorphism onto the 
+    Zariski topology for the affine variety $\C^{r(n-r)}$.
+    Under this perspective, $\gr r$ is a \emph{complex projective variety} of dimension $r(n-r)$.
+    This is the approach taken in \cite[Section~2.2.2]{3264EH} and \cite[Chapter 9]{fulton-young}.
+    
+    
     \justin{todo}
 
-    However, if the reader prefers, $U_I \cong \C^{r(n-r)}$ is also a homeomorphism onto the Zariski topology for the affine variety $\C^{r(n-r)}$.
-    Under this perspective, $\gr r$ is a \emph{complex projective variety} of dimension $r(n-r)$
-    This is the approach taken in \cite[Section~2.2.2]{3264EH} and \cite[Chapter 9]{fulton-young}.
+    However, if the reader prefers, $U_\lam \cong \C^{r(n-r)}$ is also a homeomorphism onto the 
+    Euclidean topology of $\C^{r(n-r)}$, e.g., with the $2$-norm.
+    The Grassmannian therefore becomes a \emph{smooth complex manifold}.
+    Moreover, we will later show that the Grassmanian has the structure of a \emph{CW-complex}
 
-    Everything we say in this text, will be true regardless of the chosen topology for the Grassmanian.
-    \cite{todo}.
+   The results in this text are true regardless of the chosen topology for the Grassmannian.
+   However, our proof in \secref{sec:pieri} uses the Zariski topology.
 \end{rmk}
 \begin{proof}[{\textit{Proof. \prpref{prp:pivot-atlas-gr}.}}]
+Fix $\lam$ and let $M\in\mat_{r\times n}$ have rank $r$.
+Let $M_\lam$ is the submatrix in columns $\{r+1-i+\lam_i\}_{i=1}^r$.
+The orbit $\gl\C^r\cdot M$ lies in $U_\lam$ if and only if $M_\lam$ is invertible.
+In that case, multiplying $M$ on the left by the inverse of $M_\lam$ gives the unique representative 
+whose columns $\{r+1-i+\lam_i\}_{i=1}^r$ form the identity matrix.
+The remaining $r(n-r)$ entries of this representative are arbitrary, and so determine a bijection $U_\lam\to\C^{r(n-r)}$.
 
-Selecting and orbit $\gl \C^r \cdot M$ in $\gr r$ is equivalent to selecting a subset $I\in \binom{[n]}{r}$ of indices for the pivot rows and selecting an $(n-r)\times r$ matrix for the remaining entries in the echelon form.
+Now let $\mu,\lam$ be Young diagrams and let $\gl\C^r \cdot N$ be an orbit in $ U_\mu$ described above.
 
-Now $U_I \cap U_J\neq \emptyset$ if and only if $I \cap J\neq \emptyset$.
-In this case, the transition maps are the bijections $U_I\to U_J$ given by permuting the pivot rows of each orbit.
-These bijections are clearly rational functions, and are therefore smooth.
+Then $V\in U_\mu\cap U_\lam$ if and only if the $r\times r$ minor $\det N_\lam$ of $N$ is nonzero.
+This is an open condition.
+On the intersection, the transition map $U_\mu\to U_\lam$ is
+\[ N \longmapsto \big(N_\lam\big)^{-1} N .\]
+By Cramer's rule, this is a rational function in the entries of $N$ whose denominator is $\det N_\lam\neq 0$.
+Therefore, the transition maps are smooth
 \end{proof}
 
-\comment{
-
-!!!!!!!!!
-
-Following \cite[Section~2.2.2]{3264EH}, these charts are indexed by the $(n-r)$-dimensional subspaces $\bgam$ of $E$.
-Consider the set of $r$-dimensional subspaces complement to $\bgam$:
-\begin{equation}
-    U_\bgam := \{\blam \in \gr r ~:~ \bom \cap \bgam = 0\} .
-    %= \grof{r}{(\bgam^\bot)} ?????
-    \label{eq:chart-gr}
-\end{equation}
-Let $v_{r+1},\dots,v_n\in V$ be a basis for $\bgam$.
-Then a subspace $\blam\in U_\bgam$ is determined by a choice of vectors $v_1,\dots,v_r\in V$ which 
-and a basis $v_{r+1},\dots,v_n\in V$ for $\bgam$.
-}
-
-
-
-\begin{rmk}
-    The atlas in \prpref{prp:pivot-atlas-gr} contains $\binom{n}{r}$ charts.
-\end{rmk}
-\begin{rmk}
-    For each $I\in \binom{[n]}{r}$, and any $M\in \mat_{r\times n}$ let $M_{I,\bullet}$ denote the submatrix of rows with index contained in $I$.
-    Define a function $p_I:\mat_{r\times n} \to \C$ via 
-    \[M ~\mapsto~ 
-    \frac{\det M_{I,\bullet}}{\det M_{\{1,\dots,r\},\bullet}}\,.\]
-    Then $p_I$ is clearly constant on orbits $\gl \C^r \cdot M$ and $M\cdot \gl \C^n$.
-\end{rmk}
-
-\justin{use the interpretation in \cite[section 2.2]{3264EH}. 
-save plucker coordinates for a differrent section, if we include them at all}
 \begin{rmk}
 The matrices used to describe the charts $U_I$ are not, in general,
 in reduced row echelon form. They are normalized so that the columns
@@ -232,13 +215,6 @@ An alternative description by orbits is given in the next subsetion.
 \subsection{Row Operations and Young Diagrams}
 %%%%%%%%
 
-    There is a bijection between $\binom{[n]}{r}$ and young diagrams (i.e. partitions) with at most $r$ rows and $n-r$ columns, given by 
-    \begin{equation}
-    I=\{i_r > \cdots >i_2> i_1\}
-    ~\mapsto~
-    \Lambda^I := (i_r -r,\dots, i_2 -2, i_1-1).
-    \label{eq:set-young-bijection}
-    \end{equation}
 
 
 \begin{lem}\label{lem:svar-pivot}
