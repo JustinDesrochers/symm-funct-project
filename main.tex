@@ -350,6 +350,41 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 
 
 
+\subsection{Geometry of Schubert varieties}
+%%%%%%%%%%%
+
+Every matrix has a unique reduced row echelon form.
+Since the pivots in the RREF determine a unique Young diagram, we have the following.
+
+\begin{prp}
+    \label{prp:grass-union-of-scell}
+    Let $F$ be a complete flag on $\C^n$.
+    The Grassmannian admits a decomposition into Schubert cells:
+    \[
+    \gr r=
+    \bigsqcup_{\lambda\subseteq(n-r)^r}
+    \scell\lam F,
+    \]
+    where the union ranges over all partitions with at most $r$ rows
+    and at most $n-r$ columns.
+\end{prp}
+The following two results are useful to endow $\gr r$ with the structure of a $CW$-complex.
+The set of Young diagrams is a poset under inclusion
+($\lam \subseteq \mu~\iff$ $\lam_i\leq \mu_i$ for all rows $i$).
+\begin{lem}
+    \label{lem:closure-scell}
+    \cite[Excercise~9.4.13]{fulton-young}
+    The closure of $\scell\lam F$ is the variety $\svar \lam F$.
+    In particular
+    \[ \svar\lam F = \bigsqcup_{\nu \supseteq \lam} \scell \nu F\]
+\end{lem}
+
+\begin{cor}\cite[Section~9.4]{fulton-young}
+    $\svar \lam F$ is an irreducible closed subvariety of $\cogr{n-r}$ with codimension $|\lam|$.
+\end{cor}
+
+In the next section, we will see that
+the Schubert classes form an additive basis for the cohomology of the Grassmannian.
 
 
 \subsection{The Grassmannian as a CW-complex}
@@ -363,43 +398,6 @@ For the Grassmannian $X=\gr r$, the open cells are the Schubert cells.
 Since $\gr r$ is a complex manifold, there are no cells of odd dimension over the reals.
 A detailed construction of the CW-complex structure for the Grassmannian can be found in \cite{Tajakka2015}.
 
-\comment{
-\begin{align}
-X^0 =\scell{(n-r)^r} \qquad& 
-X^2 =\scell{(n-r,\dots,n-r,n-r-1)} &X^4 
-\nonumber\\
-\tableau{
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\}
-&
-\tableau{
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&\\}
-&
-\tableau{
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&\\} \cup
-\tableau{
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&~&\\
-~&~&~&\\
-~&~&~&\\}
-\end{align}
-}
 
 \begin{align}
 X^0 =\scell{(n-r)^r} \qquad
@@ -459,49 +457,6 @@ In general
 X^{2k} = \bigsqcup_{|\lam|=r(n-r)-k} \scell \lam\,.
 \end{equation}
 
-
-
-\subsection{Geometry of Schubert varieties}
-%%%%%%%%%%%
-
-Every matrix has a unique reduced row echelon form.
-Since the pivots in the RREF determine a unique Young diagram, we have the following.
-
-\begin{prp}
-    \label{prp:grass-union-of-scell}
-    Let $F$ be a complete flag on $\C^n$.
-    The Grassmannian admits a decomposition into Schubert cells:
-    \[
-    \gr r=
-    \bigsqcup_{\lambda\subseteq(n-r)^r}
-    \scell\lam F,
-    \]
-    where the union ranges over all partitions with at most $r$ rows
-    and at most $n-r$ columns.
-\end{prp}
-
-The set of Young diagrams is a poset under inclusion
-($\lam \subseteq \mu~\iff$ $\lam_i\leq \mu_i$ for all rows $i$).
-\begin{lem}
-    \label{lem:closure-scell}
-    \cite[Excercise~9.4.13]{fulton-young}
-    The closure of $\scell\lam F$ is the variety $\svar \lam F$.
-    In particular
-    \[ \svar\lam F = \bigsqcup_{\nu \supseteq \lam} \scell \nu F\]
-\end{lem}
-
-\newpage
-
-\begin{lem}\cite[Section~9.4]{fulton-young}
-    $\svar \lam F$ is an irreducible closed subvariety of $\cogr{n-r}$ with codimension $|\lam|$.
-\end{lem}
-
-\begin{cor}\cite[Excercise~9.4.13]{fulton-young}
-$\svar \lam \supset \svar \mu$ if and only if $\lam \subset \mu$.
-\end{cor}
-
-In the next section, we will see that
-the Schubert classes form an additive basis for the cohomology of the Grassmannian.
 
 
 \section{Cohomology}
@@ -659,25 +614,6 @@ We have $r(n-r)-|\lam|-|\mu|=28-9-16=3$.
     Note that $\dim (\svar\lam F \cap \svar\mu E )$ is equal to the number of boxes in the $r\times(n-r)$ grid, between $\lam$ and $\tilde \mu$.
     This in turn is equal the number of stars in \eqref{eq:intersect-svar} minus the rank (since we must choose pivots in each block).
 
-\begin{rmk}\label{rmk:dim-intersect}
-    Let $C_i = F_{n-r-\lam_i+i} \cap \tilde F_{n+1-i -\mu_{r+1-i}}$.
-    Then each $C_i$ is spanned by the matrices with *'s in the $i$-th row between the partitions $\lam$ and $\mu$.
-    Note that the spaces $C_i$ are linearly independent, since no two stars appear in the same column.
-
-    Each $C_i$ is parameterized by choosing a nonzero vector for the stars up to scalar multiple. 
-    Therefore, we have an isomorphism of varieties
-    \[ \svar\lam F \cap \svar\mu E \cong \bbp C_1 \times \cdots \times \bbp C_r
-    \cong \bbp^{\dim C_1-1} \times \cdots \times \bbp^{\dim C_r-1}
-    \] 
-    where $\dim C_i$ is the nuber of stars in row $i$ of \eqref{eq:intersect-svar}.
-    In particular, the dimension of the intersection is 
-    \begin{equation}
-        \dim (\svar\lam F \cap \svar\mu E )
-        =\sum_{i=1}^r (\dim C_i-1) = r(n-r)-|\lam|-|\mu|
-        \label{eq:dim-transerve-svar}
-    \end{equation}
-\end{rmk}
-
 \subsection{The Isomorphism}
 %%%%%%
 
@@ -759,20 +695,29 @@ Recall that choice of points from a variety is called \emph{generic} is they bel
     Otherwise, the intersection empty.
 \end{prp}
 
+    %For any $M\in \mat_{r\times n}$, the row space is the orthogonal complement of the kernel, with respect to the usual inner product on $\C^n$.
 
-\begin{lem}
-    Let $E$ and $F$ be the standard and opposite flags respectively.
-    Suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
-    Suppose the space between $\lam $ and $ \tilde\mu$ consist of $k$ boxes in $k$ distinct columns.
-    Then for a generic flag $H$,
-    \[\svar\lam F\cap \svar\mu E \cap \svar{(k)}H\]
-    contains a single point.
-\end{lem}
 
-The following fact of linear algebra will be useful for computing the intersection in \prpref{prp:generic-triple-cup}.
-\begin{lem}
-    For any $M\in \mat_{r\times n}$, the row space is the orthogonal complement of the kernel, with respect to the usual inner product on $\C^n$.
-\end{lem}
+\begin{rmk}\label{rmk:dim-intersect}
+    Let $C_i = F_{n-r-\lam_i+i} \cap \tilde F_{n+1-i -\mu_{r+1-i}}$.
+    Then each $C_i$ is spanned by the matrices with *'s in the $i$-th row between the partitions $\lam$ and $\mu$.
+
+    Suppose the space between $\lam$ and $\tilde \mu$ does not contain two boxes in the same column (as in \exref{ex:pieri-nonempty}).
+    Then the spaces $C_i$ are linearly independent, since no two stars appear in the same column.
+    Each $C_i$ is parameterized by choosing a nonzero vector for the stars up to scalar multiple. 
+    Therefore, we have an isomorphism of varieties
+    \[ \svar\lam F \cap \svar\mu E \cong \bbp C_1 \times \cdots \times \bbp C_r
+    \cong \bbp^{\dim C_1-1} \times \cdots \times \bbp^{\dim C_r-1}
+    \] 
+    where $\dim C_i$ is the nuber of stars in row $i$ of \eqref{eq:intersect-svar}.
+    In particular, the dimension of the intersection is 
+    \begin{equation}
+        \dim (\svar\lam F \cap \svar\mu E )
+        =\sum_{i=1}^r (\dim C_i-1) = r(n-r)-|\lam|-|\mu|
+        \label{eq:dim-transerve-svar}
+    \end{equation}
+\end{rmk}
+
 
 \begin{ex}\label{ex:pieri-nonempty}
     Continuing \exref{ex:cup-prod},
