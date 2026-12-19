@@ -58,7 +58,7 @@ We want to endow $\gr r$ with the topology of an $r(n-r)$-dimensional \emph{smoo
 That is, we want \emph{charts} $U_\lam$, each homeomorphic to the Euclidean space $\C^{r(n-r)}$,
 which can be glued together to form an \emph{atlas} $\{U_\lam\}_\lam$ for $\gr r$.
 
-\begin{dfn}\cite[Section~2.2.2]{3264EH}
+\begin{dfn}\cite[Section~2.1]{WY23}
     Let $\lam=(\lam_1\geq\dots\geq\lam_r\geq 0)$ be a Young diagram
     with at most $r$ rows and at most $n-r$ columns (see \exref{ex:naugton-conv-op}).
     Let $U_\lam$ be the subset of orbits $\gl\C^r\cdot M \in \gr r$ 
@@ -68,11 +68,10 @@ which can be glued together to form an \emph{atlas} $\{U_\lam\}_\lam$ for $\gr r
 \end{dfn}
 
 Note that these columns $r+1-i+\lam_i$ are exactly the pivot columns appearing in \lemref{lem:svar-pivot}(iii).
-
 The following shows that each choice of pivot columns determines a chart of $\gr r$.
 \begin{prp}\label{prp:pivot-atlas-gr}
     For each $\lam$ in the $r\times (n-r)$ grid, $U_\lam \cong \C^{r(n-r)}$.
-    Furthermore, $\{U_\lam \}$ is an atlas for $\gr r$.
+    Furthermore, $\{U_\lam \}_\lam$ is an atlas for $\gr r$.
 \end{prp}
 \begin{rmk}\label{rmk:grass-zariski}
     The isomorphism $U_\lam \cong \C^{r(n-r)}$ in \prpref{prp:pivot-atlas-gr} is deliberately ambiguous.
@@ -87,7 +86,7 @@ The following shows that each choice of pivot columns determines a chart of $\gr
     However, if the reader prefers, $U_\lam \cong \C^{r(n-r)}$ is also a homeomorphism onto the 
     Euclidean topology of $\C^{r(n-r)}$, e.g., with the $2$-norm.
     The Grassmannian therefore becomes a \emph{smooth complex manifold}.
-    Moreover, we will later show that the Grassmanian has the structure of a \emph{CW-complex}
+    We will later show that the Grassmanian has the structure of a \emph{CW-complex}
 
    The results in this text are true regardless of the chosen topology for the Grassmannian.
    However, our proof in \secref{sec:pieri} uses the Zariski topology.
@@ -111,10 +110,11 @@ Therefore, the transition maps are smooth
 \end{proof}
 
 \begin{rmk}
-The matrices used to describe the charts $U_I$ are not, in general,
+The matrices used to describe the charts $U_\lam$ are not, in general,
 in reduced row echelon form. They are normalized so that the columns
-indexed by $I$ form the identity matrix. The distinction is useful:
-the sets $U_I$ are affine open charts, whereas the reduced row
+indexed by $\lam$ form are invertible. 
+The distinction is useful:
+the sets $U_\lam$ are affine open charts, whereas the reduced row
 echelon forms will describe the Schubert cells below.
 \end{rmk}
 
@@ -515,7 +515,7 @@ Two flags $F$ and $E$ on $\C^n$ are \emph{transerve} if for all $i$
 \end{dfn}
 
 \begin{ex}
-    The standard flag $E$ and the opposite standard flag $\tilde E$ are transverse.
+    The standard and the opposite flags are transverse.
     Indeed, for all $i$ we have 
     \[\spn\{e_1,\dots,e_i\} \cap \spn\{e_{n-i+1},\dots,e_{n}\}
     =\spn \{e_j : 1\leq j +i-n \leq 2i-n\}\]
@@ -543,7 +543,7 @@ Intuitively, the transverse assumption in \thmref{thm:cup-prod} ensures that the
     $|\nu|= |\lam|-|\mu|$.
 The proof of \thmref{thm:cup-prod} follows from \emph{Kleiman's theorem}, see \cite[Theorem~7.1]{3264EH} for details.
 
-\newpage
+
 %custom colouring
 \begin{ex}\label{ex:cup-prod}
     Take $n=11$, 
