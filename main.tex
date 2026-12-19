@@ -292,20 +292,20 @@ An alternative description by orbits is given in the next subsetion.
     In this case, the pivots are in columns $3,6,8,9,11$.
     Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
 \[\left[\begin{array}{ccc|ccc|ccc|ccc}
-*   &*   &\bb1&\bb0&\bb0&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0&\rb0
-\\
-*   &*   &0  &*   &*   &\bb1&
+*   &*   &\wb1&\bb0&\bb0&\bb0&
 \bb0&\bb0&\rb0&\rb0&\rb0&\rb0
 \\
-*   &*   &0   &*   &*   &0   &
-*   &\bb1&\bb0&\rb0&\rb0&\rb0
+*   &*   &0  &*   &*   &\wb1&
+\bb0&\bb0&\bb0&\rb0&\rb0&\rb0
 \\
 *   &*   &0   &*   &*   &0   &
-*   &0   &\bb1&\bb0&\rb0&\rb0
+*   &\wb1&\bb0&\bb0&\rb0&\rb0
 \\
 *   &*   &0   &*   &*   &0   &
-*   &0   &0   &0   &\bb1&\rb0
+*   &0   &\wb1&\bb0&\rb0&\rb0
+\\
+*   &*   &0   &*   &*   &0   &
+*   &0   &0   &0   &\wb1&\rb0
 \end{array}\right]\]
 
 where the $*$s can be any complex number.
@@ -324,20 +324,20 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
     Then $\scell{(5,3,2,2,1)}E$ contains all $\gl\C^r$-orbits of matrices of the form 
 \[\left[
 \begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\bb1&  * &0   &*   &0   &
+\rb0&\wb1&  * &0   &*   &0   &
 0   &*  &*    &0   &*   &*
 \\
-\rb0&\rb0&\bb0&\bb1&*   &0   &
+\rb0&\rb0&\bb0&\wb1&*   &0   &
 0   &*   &*   &0   &*   &*
 \\
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb1&
+\rb0&\rb0&\rb0&\rb0&\bb0&\wb1&
 0   &*   &*   &0   &*   &*
 \\
 \rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&*   &*   &0   &*   &*
+\wb1&*   &*   &0   &*   &*
 \\
 \rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb0&\bb1&*   &*
+\bb0&\bb0&\bb0&\wb1&*   &*
 \end{array}
 \right]\]
 where the $*$s can be any complex number.
@@ -368,19 +368,19 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 \[\left[
 \begin{array}{ccc|ccc|ccc|ccc}
 *   &*   &0   &*   &*   &0   &
-*   &0   &0   &0   &\bb1&\rb0
+*   &0   &0   &0   &\wb1&\bb0
 \\
 *   &*   &0   &*   &*   &0   &
-*   &0   &\bb1&\bb0&\rb0&\rb0
+*   &0   &\wb1&\bb0&\bb0&\rb0
 \\
 *   &*   &0   &*   &*   &0   &
-*   &\bb1&\bb0&\rb0&\rb0&\rb0
+*   &\wb1&\bb0&\bb0&\rb0&\rb0
 \\
-*   &*   &0  &*   &*   &\bb1&
+*   &*   &0  &*   &*   &\wb1&
+\bb0&\bb0&\bb0&\rb0&\rb0&\rb0
+\\
+*   &*   &\wb1&\bb0&\bb0&\bb0&
 \bb0&\bb0&\rb0&\rb0&\rb0&\rb0
-\\
-*   &*   &\bb1&\bb0&\bb0&\bb0&
-\bb0&\rb0&\rb0&\rb0&\rb0&\rb0
 \end{array}
 \right]\]
 where the $*$s can be any complex number.
@@ -400,19 +400,19 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 \[
 \left[
 \begin{array}{ccc|ccc|ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\rb0&\bb0&
-\bb0&\bb0&\bb0&\bb1&*   &*
-\\
 \rb0&\rb0&\rb0&\rb0&\bb0&\bb0&
-\bb1&*   &*   &0   &*   &*
+\bb0&\bb0&\bb0&\wb1&*   &*
 \\
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb1&
+\rb0&\rb0&\rb0&\bb0&\bb0&\bb0&
+\wb1&*   &*   &0   &*   &*
+\\
+\rb0&\rb0&\bb0&\bb0&\bb0&\wb1&
 0   &*   &*   &0   &*   &*
 \\
-\rb0&\rb0&\bb0&\bb1&*   &0   &
+\rb0&\bb0&\bb0&\wb1&*   &0   &
 0   &*   &*   &0   &*   &*
 \\
-\rb0&\bb1&  * &0   &*   &0   &
+\bb0&\wb1&  * &0   &*   &0   &
 0   &*  &*    &0   &*   &*
 \end{array}
 \right]
@@ -428,6 +428,9 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 where the $*$s can be any complex number.
 On the right, we see that 
 $\lambda$ is the Young diagram whose complement in the $r\times(n-r)$ grid is the set of $*$s in reduced row echelon form.
+In particular $\lam_i$ is the 
+\textbf{number of $0$'s between the pivot in the $i$-th row and the $(r-1)\times (r-1)$ staircase} 
+in the top right.
 \end{ex}
 
 
@@ -484,51 +487,51 @@ X^2 =\scell{(n-r,\dots,n-r,n-r-1)} &X^4
 X^0 =\scell{(n-r)^r} \qquad
 &\left[
 \begin{array}{ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\rb0&\rb0&\rb0&\bb0&\wb1
 \\
-\rb0&\rb0&\rb0&\bb0&\bb1&0
+\rb0&\rb0&\bb0&\wb1&0
 \\
-\rb0&\rb0&\bb0&\bb1&0&0
+\rb0&\bb0&\wb1&0&0
 \\
-\rb0&\bb0&\bb1&0&0&0
+\bb0&\wb1&0&0&0
 \end{array}
 \right]
 \nonumber\\
 X^2 =\scell{(n-r,\dots,n-r,n-r-1)}&
 \left[
 \begin{array}{ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\rb0&\rb0&\rb0&\bb0&\wb1
 \\
-\rb0&\rb0&\rb0&\bb0&\bb1&0
+\rb0&\rb0&\bb0&\wb1&0
 \\
-\rb0&\rb0&\bb0&\bb1&0&0
+\rb0&\bb0&\wb1&0&0
 \\
-\rb0&\bb1&*&0&0&0
+\wb1&*&0&0&0
 \end{array}
 \right]
 \nonumber\\
 X^4 =&
 \left[
 \begin{array}{ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\rb0&\rb0&\rb0&\bb0&\wb1
 \\
-\rb0&\rb0&\rb0&\bb0&\bb1&0
+\rb0&\rb0&\bb0&\wb1&0
 \\
-\rb0&\rb0&\bb0&\bb1&0&0
+\rb0&\bb0&\wb1&0&0
 \\
-\rb1&*&*&0&0&0
+\wb1&*&*&0&0&0
 \end{array}
 \right]
 \cup
 \left[
 \begin{array}{ccc|ccc}
-\rb0&\rb0&\rb0&\rb0&\bb0&\bb1
+\rb0&\rb0&\rb0&\bb0&\wb1
 \\
-\rb0&\rb0&\rb0&\bb0&\bb1&0
+\rb0&\rb0&\bb0&\wb1&0
 \\
-\rb0&\rb0&\bb1&*&0&0
+\rb0&\wb1&*&0&0
 \\
-\rb0&\bb1&0&*&0&0
+\wb1&0&*&0&0
 \end{array}
 \right]
 \end{align}
@@ -681,7 +684,7 @@ The proof of \thmref{thm:cup-prod} follows from \emph{Kleiman's theorem}, see \c
     \left[
     \begin{array}{ccc|ccc|ccc|cc}
     \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
-    \wb*&\wb*&\gb0&\gb0&\rb0
+    \wb*&\wb*&\wb*&\gb0&\gb0
     \\
     \wb*&\wb*&\wb*&\wb*&\wb*&\wb*&
     \gb0&\gb0&\gb0&\gb0&\rb0
