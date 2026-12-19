@@ -188,7 +188,7 @@ A \emph{complete flag} $F$ on $E\cong \C^n$ is an increasing sequence of vector 
 such that $i=\dim F_i$.
 \end{dfn}
 \begin{ex}\label{ex-standard-flag}
-    The \emph{last vectors flag} $F$ is given by $F_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
+    The \emph{opposite flag} $F$ is given by $F_j=\spn \{e_{n-j+1},\ldots,e_n \,:\,0\leq j\leq n\}$.
 \end{ex}
 
 
@@ -228,8 +228,9 @@ This will be proven in \lemref{lem:closure-scell}.
     \end{equation}
 \end{dfn}
 
-\justin{\cite[Section~3.1]{3264EH} give some geometric intuition. understanding and explaining this would be good.
-they also give several examples}
+An alternative description by orbits is given in the next subsetion.
+
+%\justin{\cite[Section~3.1]{3264EH} give some geometric intuition. understanding and explaining this would be good.they also give several examples}
 
 
 
@@ -261,7 +262,6 @@ they also give several examples}
 %%%%%%%%
 
     There is a bijection between $\binom{[n]}{r}$ and young diagrams (i.e. partitions) with at most $r$ rows and $n-r$ columns, given by 
-    \justin{should it be $n$ columns?}
     \begin{equation}
     I=\{i_r > \cdots >i_2> i_1\}
     ~\mapsto~
@@ -272,7 +272,7 @@ they also give several examples}
 
 \begin{lem}\label{lem:svar-pivot}
     \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
-    Let $F$ be the last vectors flag.
+    Let $F$ be the opposite flag.
     Let $\lam$ be a Young diagram  with at most $r$ rows and $n-r$ columns.
     The following are equivalent:
 \begin{enumerate}[(i)]
@@ -305,7 +305,7 @@ they also give several examples}
 
 \begin{cor}\label{cor:scell-pivot}
     \cite[Theorem~3.1]{3264EH}\cite[Section~9.4]{fulton-young}
-    Let $F$ be the last vectors flag.
+    Let $F$ be the opposite flag.
     Let $\lam$ be a Young diagram  with at most $r$ rows and $n-r$ columns.
     Then $\scell{\lam}F$ is the set of all orbits $\gl \C^r \cdot M$ 
     such that $r+1-i+\lam_i$ is the pivot column in row $i$ of the (bottom-right) reduced row echelon form of $M$.
@@ -341,8 +341,8 @@ where the $*$s can be any complex number.
 There are $n-r-\lam_i$ stars in the $i$-th row.
 \end{ex}
 
-\begin{ex}[fulton's convention reverse flag]
-    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
+\begin{ex}[fulton's convention opposite flag]
+    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the opposite flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
     Consider $\scell{(5,3,2,2,1)}E$ in $\grof{5}{\C^12}$.
     In the $i$-th row (from the top), 
@@ -418,8 +418,8 @@ There are $n-r-\lam_i$ stars in the $i$-th row.
 
 \end{ex}
 
-\begin{ex}[naughton's convention reverse flag]
-    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the reverse flag.
+\begin{ex}[naughton's convention opposite flag]
+    Let $F_i = \spn\{e_{n-i+1},\dots,e_n\}$ be the opposite flag.
     Let $\lam = (5,3,2,2,1)$, $r=5$, and $n=12$.
     Consider $\scell{(5,3,2,2,1)}F$ in $\grof{5}{\C^12}$.
     In the $i$-th row (from the top), 
@@ -469,7 +469,8 @@ These cells are glued together along continuos maps $\phi^k_\alpha: \partial \ba
 
 For the Grassmannian $X=\gr r$, the open cells are the Schubert cells. 
 Since $\gr r$ is a complex manifold, there are no cells of odd dimension over the reals.
-\justin{do these as highlighted matrices instead}
+A detailed construction of the CW-complex structure for the Grassmannian can be found in \cite{Tajakka2015}.
+
 \comment{
 \begin{align}
 X^0 =\scell{(n-r)^r} \qquad& 
@@ -598,10 +599,6 @@ The set of Young diagrams is a poset under inclusion
 
 \newpage
 
-Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr{n-r}$ depends only on $\lambda$.
-\justin{since $\gl$ acts transitively on the set of flags.}
-We write $\svar\lam$ instead of $\svar\lam F$ when the choice of flag does not matter.
-
 \begin{lem}\cite[Section~9.4]{fulton-young}
     $\svar \lam F$ is an irreducible closed subvariety of $\cogr{n-r}$ with codimension $|\lam|$.
 \end{lem}
@@ -610,23 +607,30 @@ We write $\svar\lam$ instead of $\svar\lam F$ when the choice of flag does not m
 $\svar \lam \supset \svar \mu$ if and only if $\lam \subset \mu$.
 \end{cor}
 
-Let $Z \subseteq Y$ be an irreducible subvariety of codimension $d$.
-Then $Z$ determines a cohomology class $[Z]$ in $H^{2d}Y$ via \justin{todo}
-In particular, the Schubert classes form an additive basis for the cohomology of the Grassmannian.
+In the next section, we will see that
+the Schubert classes form an additive basis for the cohomology of the Grassmannian.
 
 
 \section{Cohomology}
 %%%%%%%%%%%%%%%%
 
-We briefly recall the construction of \emph{cellular cohomology} \cite[Theorem~3.5]{hatcher} of a CW-complex $X = \cup_n X^k$.
-The \emph{cellular cochain complex} is the cochain complex 
-\[\cdots \xrightarrow{d^{k-1}} C^k X
-\xrightarrow{d^{k}} C^{k+1}X
-\xrightarrow{d^{k+1}}\cdots \]
-By \cite[Lemma~2.34]{hatcher}, each $C^k X$ is isomorphic to a free $\Z$-module generated by the set of $k$-cells in $X$.
-By \cite[Theorem~2.35]{hatcher}, the $k$-th cellular and simplical homology groups are isomorphic, with dimension equal to the number of $k$-dimensional holes in $X$.
+By \cite[Theorem~2.35]{hatcher}, the $k$-th \emph{cellular cohomology} and \emph{simplical cohomology} groups are isomorphic, with rank equal to the number of $k$-dimensional holes in $X$.
+The construction of cellular cohomology of a CW-complex is outlined in \cite[Theorem~3.5]{hatcher}.
+
+For a variety (or more generally a \emph{scheme}) $Y$, the analog of cohomology is the \emph{Chow groups}, see \cite[Theorem~1.18]{3264EH}.
+For the Grassmannian, the Chow groups are isomorphic to the cellular homology groups (both are generated by $[\svar\lam]$).
+By abuse of notation, we will $H^k \gr{r}$ for all three of these constructions.
+
+We will use the CW-complex perspective of the Grassmannian to give a basis for the cohomology.
+However, in section 5, we will only use the algebraic geometry perspective of the Grassmannian.
+
 
 \subsection{Basis for Grassmannian Cohomology}
+%%%%%%
+
+Although the Schubert variety depends on the choice of flag, its class in the cohomology group $H^{2|\lam|}\cogr{n-r}$ depends only on $\lambda$.
+%\justin{since $\gl$ acts transitively on the set of flags.}
+We write $\svar\lam$ instead of $\svar\lam F$ when the choice of flag does not matter.
 
 \begin{thm}\label{thm:grass-cohom-basis}
     \cite[Excercise~9.4.13]{fulton-young}
@@ -639,6 +643,19 @@ By \cite[Theorem~2.35]{hatcher}, the $k$-th cellular and simplical homology grou
     \deg[\svar \lambda]=2|\lambda|
     \]
 \end{thm}
+\begin{proof}
+    Let $X=\gr r = \sqcup_k X^{2k}$.
+    By \cite[Lemma~2.34]{hatcher}, each $C^k X$ is isomorphic to a free $\Z$-module generated by the set of $k$-cells in $X$.
+    Therefore, the \emph{cellular cochain cocomplex}
+    \footnote{The Chow group version of this result is \cite[Theorem~1.18]{3264EH}.}
+    of $X$ is
+    \[\cdots \to C^{2k-2}X\xrightarrow{d^{2k-2}} 0 \xrightarrow{d^{2k-1}} C^{2k} X
+\xrightarrow{d^{2k}} 0 \xrightarrow{d^{2k+1}} C^{2k+2}X
+\to\cdots \]
+so 
+\[H^{2k} := \frac{\ker d^{2k}}{\im d^{2k-1}} = \frac{C^{2k}X}{0}\,.\]
+\end{proof}
+
 
 \subsection{Cohomology Ring of the Grassmannian}
 %%%%
@@ -650,7 +667,7 @@ Two flags $F$ and $E$ on $\C^n$ are \emph{transerve} if for all $i$
 \end{dfn}
 
 \begin{ex}
-    The standard flag $E$ and the reverse standard flag $\tilde E$ are transverse.
+    The standard flag $E$ and the opposite standard flag $\tilde E$ are transverse.
     Indeed, for all $i$ we have 
     \[\spn\{e_1,\dots,e_i\} \cap \spn\{e_{n-i+1},\dots,e_{n}\}
     =\spn \{e_j : 1\leq j +i-n \leq 2i-n\}\]
@@ -659,8 +676,7 @@ Two flags $F$ and $E$ on $\C^n$ are \emph{transerve} if for all $i$
 
 \begin{rmk}
     The group $\gl\C^n$ acts transitively on the set of flags.
-    If $E$ and $F$ are transverse flags, then there exists matrices $A,B\in \gl\C^n$ such that 
-    \justin{todo}
+    If $E$ and $F$ are transverse flags, then we can base change to get the standard and opposite flags.
 \end{rmk}
 
 \begin{thm}\label{thm:cup-prod}
