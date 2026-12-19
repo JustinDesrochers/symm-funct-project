@@ -606,9 +606,10 @@ The intersection consists of the orbits of rank $r$ matrices of the form:
     \gb0&\gb0&\rb0&\rb0&\rb0
 \end{array}
 \right]
+\label{eq:intersection-mat}
 \end{align}
 We have $r(n-r)-|\lam|-|\mu|=28-9-16=3$.
-
+We call \eqref{eq:intersection-mat} the \textbf{intersection matrix}.
 \end{ex}
 
     Note that $\dim (\svar\lam F \cap \svar\mu E )$ is equal to the number of boxes in the $r\times(n-r)$ grid, between $\lam$ and $\tilde \mu$.
@@ -684,6 +685,7 @@ Recall that choice of points from a variety is called \emph{generic} is they bel
 \begin{prp}
     \label{prp:generic-triple-cup}
     \cite[Section~9.4]{fulton-young}
+    \cite[Theorem~5.7]{naughton}
 
     Let $k\in \N$ and suppose $\lam,\mu$ are Young diagrams in the $r\times (n-r)$ grid.
     Suppose $|\mu|= r(n-r)-|\lam| -k$.
@@ -788,7 +790,8 @@ However, the dimension of $H_{n-r+1-k} = H_5$ is $5$.
 Since $5 + 6 = 11 =n$, a generic choice of $H_5$ has trivial intersection with the rowspace.
 
 \end{ex}
-\begin{proof}
+\begin{proof}[{Proof \prpref{prp:generic-triple-cup}}]
+We begin with the nonempty case.
 By \exref{ex:svar-vert-bar}, $V \in \svar{(k)}H$ if and only if there exists a vector $h\neq 0$ in $V\cap H_{n-r+1-k}$.
 Note that the generic flag $H$ depends only on the subspace $L = H_{n-r+1-k}$ of dimension $n-r+1-k$.
 
@@ -838,31 +841,22 @@ Let $w_i\in C_i$ be the rows of $W$, so $W=\spn\{w_i:~ 1\leq i\leq r\} \subseteq
 We have $w \in L\cap C = \spn \{v\}$,
 so $w$ is proportional to $h$. 
 Writing $w$ as a linear combination of the $w_i$, we see that each $v_j$ is proportional to $w_j$ by linear independence.
-Thus, $V =\spn\{w_i\} =W$.
+Thus, $V =\spn\{w_i\} =W$.\\
+
+Now for the case where the space between $\lam$ and $\mu$ is not formed from $k$ boxes in $k$ distinct columns.
+If $\lam$ and $\tilde \mu$ overlap, then $\svar\lam F \cap \svar\mu E$ is empty.
+Indeed, any matrix $N$ with $\gl\C^r\cdot N\in \svar\lam F \cap \svar\mu E$ would be missing a pivot in the overlapping row, which is a contradiction.
+
+Otherwise, there is a column in the $r\times(n-r)$ grid containing two boxes between $\tilde\mu$ and $\lam$.
+In this case the subspaces $C_i$ are not linearly independent, as the intersection matrix will have two stars in the same column (see \exref{ex:pieri-bad-columns}).
+Then the dimension of $C=\sum_i C_i$ is strictly smaller than the number of stars in the intersection matrix.
+By \cite[Lemma~5.10]{naughton}, there are $k+r$ stars.
+Now a generic subspace $L = H_{n-r+1-k}$ of dimension $n-r+1-k$ will $C$ trivially, since 
+\[ \dim C + \dim L < k+r + (n-r+1-k) = n.\]
+Thus, $\svar\lam F\cap \svar{\mu}E \cap \svar{(k)}H$ is empty.
 \end{proof}
 
 
-\comment{
-\justin{this doesn't work because $\svar{\mu\vee \lam}$ does not have homological dimension $|\lam|+\mu$}
-Now let $\mu,\lam$ be young diagrams in $(n-r)^r$.
-We compute the intersection $\svar\lam  \cap \svar\mu$.
-We have 
-\begin{align}
-    \svar\lam \cap \svar\mu 
-    & = \left(\bigsqcup_{\nu \supseteq \lam} \scell \nu \right)\cap \left(\bigsqcup_{\nu' \supseteq \mu} \scell{\nu'} \right)
-    \nonumber\\
-    & = \bigsqcup_{\nu \supseteq \lam} \left(\scell \nu \cap \bigsqcup_{\nu' \supseteq \mu} \scell{\nu'} \right)
-    \nonumber\\
-    & = \bigsqcup_{\lam \subseteq \nu \supseteq \mu} \scell \nu
-    \nonumber\\
-    & = \bigcup_{\lam \subseteq \nu \supseteq \mu} \svar \nu
-\end{align}
-where $\lam \vee \mu$ is the smallest young diagram containing both $\lam$ and $\mu$.
-
-Taking cohomology classes, we must restrict to $\svar\nu$ with $|\nu| = r(n-r)-|\lam|-|\mu|$.
-In particular, consider the case $\mu = (k)$.
-Then $\nu$ is obtained from $\lam$ by adding $k$ boxes.
-}
 
 %%%%%%%%%%%%%%%%
 \newpage
